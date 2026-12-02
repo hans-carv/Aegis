@@ -9,6 +9,7 @@ import {
   descargarContratoPdfController,
   subirContratoFirmadoController,
 } from '../controllers/contratoAdopcion.controller';
+import { descargarCarnetMedicoPdfController } from '../controllers/carnetMedico.controller';
 import { authenticateJWT, authorizeRole } from '../middlewares/auth.middleware';
 
 const router = Router();
@@ -51,6 +52,12 @@ router.post(
   authorizeRole('ADMIN'),
   uploadContrato.single('contrato'),
   subirContratoFirmadoController
+);
+
+router.get(
+  '/adopciones/:id/carnet-medico-pdf',
+  authenticateJWT,
+  descargarCarnetMedicoPdfController
 );
 
 export default router;
