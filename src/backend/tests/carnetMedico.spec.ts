@@ -23,6 +23,15 @@ describe('SCRUM-98 / SCRUM-99: Carnet médico resumido en PDF', () => {
     res.on('end', () => callback(null, Buffer.concat(chunks)));
   };
 
+  const decodePdfText = (buf: Buffer): string => {
+    const raw = buf.toString('latin1');
+    const hexTokens = raw.match(/<[0-9a-fA-F]+>/g) || [];
+    const decoded = hexTokens
+      .map((t) => Buffer.from(t.slice(1, -1), 'hex').toString('latin1'))
+      .join('');
+    return `${raw}\n${decoded}`;
+  };
+
   beforeAll(async () => {
     const usersRes = await query('SELECT id, email FROM public.usuarios ORDER BY id ASC LIMIT 2');
     adoptanteId = usersRes.rows[0].id;
@@ -127,7 +136,7 @@ describe('SCRUM-98 / SCRUM-99: Carnet médico resumido en PDF', () => {
 
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toMatch(/application\/pdf/);
-    const pdfText = res.body.toString('latin1');
+    const pdfText = decodePdfText(res.body);
     expect(pdfText.startsWith('%PDF-')).toBe(true);
     expect(pdfText).toContain('Milo Carnet');
     expect(pdfText).toContain('Triple Felina');
@@ -165,7 +174,7 @@ describe('SCRUM-98 / SCRUM-99: Carnet médico resumido en PDF', () => {
 
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toMatch(/application\/pdf/);
-    const pdfText = res.body.toString('latin1');
+    const pdfText = decodePdfText(res.body);
     expect(pdfText).toContain('Luna SinVacunas');
     expect(pdfText).toContain('Esquema pendiente de inicio');
   });
