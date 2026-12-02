@@ -245,3 +245,21 @@ CREATE TABLE IF NOT EXISTS public.adopciones_formales (
 );
 
 CREATE INDEX IF NOT EXISTS idx_adopciones_formales_gato ON public.adopciones_formales(gato_id);
+
+-- 15. Sprint 4 (SCRUM-103 / SCRUM-104): Tabla seguimientos_post_adopcion
+CREATE TABLE IF NOT EXISTS public.seguimientos_post_adopcion (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    adopcion_id UUID NOT NULL REFERENCES public.adopciones_formales(id) ON DELETE CASCADE,
+    registrado_por UUID NOT NULL REFERENCES public.usuarios(id),
+    observacion TEXT NOT NULL,
+    peso_kg NUMERIC(5,2) CHECK (peso_kg IS NULL OR peso_kg > 0),
+    estado_adaptacion VARCHAR(100),
+    evidencia_url TEXT NOT NULL,
+    calificacion VARCHAR(30) CHECK (calificacion IN ('satisfactorio', 'con_observacion')),
+    calificado_por UUID REFERENCES public.usuarios(id),
+    fecha_calificacion TIMESTAMP WITH TIME ZONE,
+    fecha_control TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_seguimientos_adopcion_id ON public.seguimientos_post_adopcion(adopcion_id);

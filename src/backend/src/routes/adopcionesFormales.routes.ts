@@ -10,6 +10,11 @@ import {
   subirContratoFirmadoController,
 } from '../controllers/contratoAdopcion.controller';
 import { descargarCarnetMedicoPdfController } from '../controllers/carnetMedico.controller';
+import {
+  registrarSeguimientoController,
+  listarSeguimientosController,
+  calificarSeguimientoController,
+} from '../controllers/seguimiento.controller';
 import { authenticateJWT, authorizeRole } from '../middlewares/auth.middleware';
 
 const router = Router();
@@ -58,6 +63,26 @@ router.get(
   '/adopciones/:id/carnet-medico-pdf',
   authenticateJWT,
   descargarCarnetMedicoPdfController
+);
+
+router.post(
+  '/adopciones/:id/seguimientos',
+  authenticateJWT,
+  uploadContrato.single('evidencia'),
+  registrarSeguimientoController
+);
+
+router.get(
+  '/adopciones/:id/seguimientos',
+  authenticateJWT,
+  listarSeguimientosController
+);
+
+router.patch(
+  '/admin/seguimientos/:id/calificacion',
+  authenticateJWT,
+  authorizeRole('ADMIN'),
+  calificarSeguimientoController
 );
 
 export default router;
