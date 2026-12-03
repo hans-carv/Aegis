@@ -263,3 +263,13 @@ CREATE TABLE IF NOT EXISTS public.seguimientos_post_adopcion (
 );
 
 CREATE INDEX IF NOT EXISTS idx_seguimientos_adopcion_id ON public.seguimientos_post_adopcion(adopcion_id);
+
+-- 16. Sprint 4 (SCRUM-111): Índices de optimización para alertas sanitarias
+ALTER TABLE public.gatos ADD COLUMN IF NOT EXISTS fecha_programada_castracion DATE;
+
+CREATE INDEX IF NOT EXISTS idx_controles_inmunologicos_proximo_refuerzo
+    ON public.controles_inmunologicos(fecha_proximo_refuerzo);
+
+CREATE INDEX IF NOT EXISTS idx_gatos_fecha_programada_castracion
+    ON public.gatos(fecha_programada_castracion)
+    WHERE COALESCE(esterilizado, FALSE) = FALSE;
