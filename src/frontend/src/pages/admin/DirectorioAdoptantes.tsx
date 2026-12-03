@@ -3,6 +3,7 @@ import { Award, FileCheck2, Search, Stethoscope, X, HeartPulse } from 'lucide-re
 import TarjetaPropietarioLegal from '../../components/TarjetaPropietarioLegal'
 import CarnetMedicoPreview from '../../components/CarnetMedicoPreview'
 import BitacoraSeguimientoModal from '../../components/BitacoraSeguimientoModal'
+import PanelExportarExcel from '../../components/PanelExportarExcel'
 import { obtenerResumenCarnetMedico } from '../../services/carnetMedicoService'
 import { listarAdopcionesFormales } from '../../services/adopcionesService'
 import type { AdopcionFormalItem } from '../../types/adopcion'
@@ -95,6 +96,17 @@ export default function DirectorioAdoptantes() {
                     <span>{adopciones.length} adopciones formalizadas</span>
                 </div>
             </header>
+
+            {/* Exportación operativa a Excel (.xlsx) */}
+            <PanelExportarExcel
+                modulo="adopciones"
+                tituloModulo="Adopciones"
+                etiquetaFecha="Fecha adopción"
+                opcionesEstado={[
+                    { valor: 'VIGENTE', etiqueta: 'Vínculo vigente' },
+                    { valor: 'REVOCADO', etiqueta: 'Vínculo revocado' },
+                ]}
+            />
 
             {/* Barra de búsqueda y filtro */}
             <div className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-[0_10px_30px_rgba(23,38,65,0.05)] ring-1 ring-beige/70 sm:flex-row sm:items-center sm:justify-between">

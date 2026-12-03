@@ -177,7 +177,7 @@ export default function AdminLayout() {
                 {/* Barra Superior Desktop con Semáforo de Alertas */}
                 <header className="sticky top-0 z-20 hidden items-center justify-between border-b border-beige/70 bg-crema/90 px-8 py-3 backdrop-blur-xs md:flex">
                     <p className="text-xs font-semibold text-marino/65">
-                        Gestión Veterinaria y Adopciones · Teo Cat Café
+                        Gestión Adopciones | Proyecto Teo
                     </p>
                     <CampanaAlertasSanitarias />
                 </header>
