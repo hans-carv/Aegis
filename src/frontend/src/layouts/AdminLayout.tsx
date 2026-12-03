@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router'
 import {
     Award, CalendarClock, Cat, ClipboardList, Home, LogOut, Menu,
-    PanelLeftClose, PanelLeftOpen, PlusSquare, Stethoscope, X, Bell
+    PanelLeftClose, PanelLeftOpen, PlusSquare, Stethoscope, X, Bell, FileSpreadsheet
 } from 'lucide-react'
 import CampanaAlertasSanitarias from '../components/CampanaAlertasSanitarias'
 import { useAuth } from '../hooks/useAuth'
@@ -16,7 +16,8 @@ const navItems = [
     { to: '/admin/horarios', label: 'Horarios de visita y aforo', shortLabel: 'Horarios', end: false, icon: CalendarClock },
     { to: '/admin/postulaciones', label: 'Postulaciones de adopción', shortLabel: 'Postulaciones', end: false, icon: ClipboardList },
     { to: '/admin/adopciones', label: 'Adopciones y contratos', shortLabel: 'Adopciones', end: false, icon: Award },
-    { to: '/admin/alertas-sanitarias', label: 'Alertas sanitarias', shortLabel:'Alertas', end: false, icon: Bell }
+    { to: '/admin/alertas-sanitarias', label: 'Alertas sanitarias', shortLabel:'Alertas', end: false, icon: Bell },
+    { to: '/admin/importar-excel', label: 'Importación masiva', shortLabel: 'Importar', end: false, icon: FileSpreadsheet },
 ] as const
 
 function linkClass(isActive: boolean, collapsed: boolean) {

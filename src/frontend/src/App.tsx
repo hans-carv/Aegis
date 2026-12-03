@@ -23,6 +23,7 @@ const GestionPostulaciones = lazy(() => import('./pages/admin/GestionPostulacion
 const GestionClinica = lazy(() => import('./pages/admin/GestionClinica'))
 const DirectorioAdoptantes = lazy(() => import('./pages/admin/DirectorioAdoptantes'))
 const AlertasSanitarias = lazy(() => import('./pages/admin/AlertasSanitarias'))
+const ImportacionMasiva = lazy(() => import('./pages/admin/ImportacionMasiva'))
 
 function CargandoRuta() {
     return (
@@ -71,6 +72,7 @@ export default function App() {
                                     <Route path="adopciones" element={<DirectorioAdoptantes />} />
                                     <Route path="clinica" element={<GestionClinica />} />
                                     <Route path="alertas-sanitarias" element={<AlertasSanitarias />} />
+                                    <Route path="importar-excel" element={<ImportacionMasiva />} />
                                 </Route>
                             </Route>
 
