@@ -1,19 +1,10 @@
 import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router'
 import {
-    Award,
-    CalendarClock,
-    Cat,
-    ClipboardList,
-    Home,
-    LogOut,
-    Menu,
-    PanelLeftClose,
-    PanelLeftOpen,
-    PlusSquare,
-    Stethoscope,
-    X,
+    Award, CalendarClock, Cat, ClipboardList, Home, LogOut, Menu,
+    PanelLeftClose, PanelLeftOpen, PlusSquare, Stethoscope, X, Bell
 } from 'lucide-react'
+import CampanaAlertasSanitarias from '../components/CampanaAlertasSanitarias'
 import { useAuth } from '../hooks/useAuth'
 import teoLogo from '../assets/teo.jfif'
 
@@ -25,6 +16,7 @@ const navItems = [
     { to: '/admin/horarios', label: 'Horarios de visita y aforo', shortLabel: 'Horarios', end: false, icon: CalendarClock },
     { to: '/admin/postulaciones', label: 'Postulaciones de adopción', shortLabel: 'Postulaciones', end: false, icon: ClipboardList },
     { to: '/admin/adopciones', label: 'Adopciones y contratos', shortLabel: 'Adopciones', end: false, icon: Award },
+    { to: '/admin/alertas-sanitarias', label: 'Alertas sanitarias', shortLabel:'Alertas', end: false, icon: Bell }
 ] as const
 
 function linkClass(isActive: boolean, collapsed: boolean) {
@@ -68,15 +60,19 @@ export default function AdminLayout() {
                     </div>
                 </div>
 
-                <button
-                    type="button"
-                    onClick={() => setMenuMovilAbierto((prev) => !prev)}
-                    aria-label={menuMovilAbierto ? 'Cerrar menú' : 'Abrir menú'}
-                    aria-expanded={menuMovilAbierto}
-                    className="rounded-xl p-2 text-crema hover:bg-white/10 cursor-pointer"
-                >
-                    {menuMovilAbierto ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                </button>
+                <div className="flex items-center gap-2">
+                    <CampanaAlertasSanitarias />
+
+                    <button
+                        type="button"
+                        onClick={() => setMenuMovilAbierto((prev) => !prev)}
+                        aria-label={menuMovilAbierto ? 'Cerrar menú' : 'Abrir menú'}
+                        aria-expanded={menuMovilAbierto}
+                        className="rounded-xl p-2 text-crema hover:bg-white/10 cursor-pointer"
+                    >
+                        {menuMovilAbierto ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                    </button>
+                </div>
             </header>
 
             {/* Backdrop Móvil */}
@@ -178,6 +174,14 @@ export default function AdminLayout() {
 
             {/* Contenedor Principal */}
             <div className="flex min-w-0 flex-1 flex-col">
+                {/* Barra Superior Desktop con Semáforo de Alertas */}
+                <header className="sticky top-0 z-20 hidden items-center justify-between border-b border-beige/70 bg-crema/90 px-8 py-3 backdrop-blur-xs md:flex">
+                    <p className="text-xs font-semibold text-marino/65">
+                        Gestión Veterinaria y Adopciones · Teo Cat Café
+                    </p>
+                    <CampanaAlertasSanitarias />
+                </header>
+
                 <main className="flex-1 px-4 py-6 sm:px-6 md:px-8">
                     <Outlet />
                 </main>
