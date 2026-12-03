@@ -7,12 +7,15 @@ import {
 import { useAuth } from '../../hooks/useAuth'
 import ModalCancelarPostulacion from '../../components/ModalCancelarPostulacion'
 import SubsanacionAdecuacionesBox from '../../components/SubsanacionAdecuacionesBox'
+import CarnetMedicoPreview from '../../components/CarnetMedicoPreview'
+import { listarMisAdopcionesFormales, obtenerResumenCarnetMedico } from '../../services/carnetMedicoService'
+import type { AdopcionConCarnetResumen, CarnetMedicoResumenDto } from '../../types/carnetMedico'
 import { listarMisReservas } from '../../services/reservasService'
 import { listarMisPostulaciones, cancelarPostulacion } from '../../services/postulacionesService'
 import type { EstadoReserva, ReservaUsuario } from '../../types/reserva'
 import type { EstadoPostulacion, PostulacionRegistrada } from '../../types/postulacion'
 
-type TabActiva = 'reservas' | 'postulaciones'
+type TabActiva = 'reservas' | 'postulaciones' | 'adopciones'
 
 const ESTILO_ESTADO_RESERVA: Record<EstadoReserva, { etiqueta: string; clases: string }> = {
     CONFIRMADA: {
@@ -103,6 +106,26 @@ export default function MiPerfil() {
     const [postulacionACancelar, setPostulacionACancelar] = useState<PostulacionRegistrada | null>(null)
     const [mensajePostulacion, setMensajePostulacion] = useState<string | null>(null)
 
+    const [adopcionesFormales, setAdopcionesFormales] = useState<AdopcionConCarnetResumen[]>([])
+    const [cargandoAdopciones, setCargandoAdopciones] = useState(true)
+    const [carnetSeleccionado, setCarnetSeleccionado] = useState<CarnetMedicoResumenDto | null>(null)
+    const [cargandoCarnet, setCargandoCarnet] = useState(false)
+
+    async function abrirCarnetSanitario(adopcion: AdopcionConCarnetResumen) {
+        setCargandoCarnet(true)
+        try {
+            const resumen = await obtenerResumenCarnetMedico(adopcion.adopcionId, {
+                felinoNombre: adopcion.felinoNombre,
+                codigoFelino: adopcion.codigoFelino,
+                adoptanteNombre: adopcion.adoptanteNombre,
+                fechaAdopcion: adopcion.fechaAdopcion,
+            })
+            setCarnetSeleccionado(resumen)
+        } finally {
+            setCargandoCarnet(false)
+        }
+    }
+
     async function confirmarCancelacionUsuario(motivoBaja: string) {
         if (!postulacionACancelar) return
 
@@ -139,6 +162,10 @@ export default function MiPerfil() {
         listarMisPostulaciones(usuario?.email)
             .then(setPostulaciones)
             .finally(() => setCargandoPostulaciones(false))
+
+        listarMisAdopcionesFormales(usuario?.email)
+            .then(setAdopcionesFormales)
+            .finally(() => setCargandoAdopciones(false))
     }, [usuario?.email])
 
     function manejarCerrarSesion() {
@@ -230,6 +257,23 @@ export default function MiPerfil() {
                             {postulaciones.length}
                         </span>
                     </button>
+
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={tabActiva === 'adopciones'}
+                        onClick={() => setTabActiva('adopciones')}
+                        className={`inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold whitespace-nowrap transition cursor-pointer ${tabActiva === 'adopciones'
+                            ? 'border-marino text-marino'
+                            : 'border-transparent text-marino/60 hover:text-marino'
+                        }`}
+                    >
+                        <FileCheck2 className="h-4 w-4" />
+                        <span>Mis adopciones</span>
+                        <span className="rounded-full bg-crema px-2 py-0.5 text-xs font-bold text-cafe ring-1 ring-beige">
+                            {adopcionesFormales.length}
+                        </span>
+                    </button>
                 </div>
 
                 {/* Contenido Tab 1: Mis Reservas */}
@@ -241,7 +285,7 @@ export default function MiPerfil() {
                                     Visitas a la sala de gatos
                                 </h2>
                                 <p className="text-sm text-marino/70">
-                                    Historial y estado de tus turnos agendados en Teo Cat Café.
+                                    Historial y estado de tus turnos agendados en Teo.
                                 </p>
                             </div>
 
@@ -522,6 +566,110 @@ export default function MiPerfil() {
                             onConfirmar={confirmarCancelacionUsuario}
                             identificadorFelino={postulacionACancelar?.gatoId || ''}
                         />
+                    </div>
+                )}
+                {/* Contenido Tab 3: Mis Adopciones */}
+                {tabActiva === 'adopciones' && (
+                    <div role="tabpanel" className="space-y-5">
+                        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                            <div>
+                                <h2 className="font-heading text-xl font-bold text-marino">
+                                    Adopciones formalizadas
+                                </h2>
+                                <p className="text-sm text-marino/70">
+                                    Consulta el carnet sanitario resumido de tus felinos adoptados y descárgalo en PDF.
+                                </p>
+                            </div>
+                        </div>
+
+                        {cargandoAdopciones ? (
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                {[1, 2].map((n) => (
+                                    <div
+                                        key={n}
+                                        className="h-36 animate-pulse rounded-2xl bg-white/80 ring-1 ring-beige/60"
+                                    />
+                                ))}
+                            </div>
+                        ) : adopcionesFormales.length === 0 ? (
+                            <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-beige bg-white p-12 text-center">
+                                <FileCheck2 className="h-12 w-12 text-beige" />
+                                <h3 className="mt-4 font-heading text-lg font-bold text-marino">
+                                    Aún no tienes adopciones formalizadas
+                                </h3>
+                                <p className="mt-1 max-w-md text-sm text-marino/70">
+                                    Cuando tu solicitud sea aprobada y formalizada tras la visita domiciliaria, podrás descargar aquí el carnet médico de tu felino.
+                                </p>
+                            </div>
+                        ) : (
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                {adopcionesFormales.map((adopcion) => {
+                                    const esActivo = carnetSeleccionado?.adopcionId === adopcion.adopcionId
+
+                                    return (
+                                        <article
+                                            key={adopcion.adopcionId}
+                                            className={`flex flex-col justify-between rounded-2xl bg-white p-5 shadow-[0_10px_30px_rgba(23,38,65,0.05)] ring-1 ${
+                                                esActivo ? 'ring-2 ring-marino' : 'ring-beige/70'
+                                            }`}
+                                        >
+                                            <div>
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <div>
+                                                        <span className="text-[11px] font-bold uppercase tracking-wider text-cafe">
+                                                            {adopcion.codigoFelino}
+                                                        </span>
+                                                        <h3 className="font-heading text-lg font-bold text-marino">
+                                                            {adopcion.felinoNombre}
+                                                        </h3>
+                                                    </div>
+
+                                                    <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-300">
+                                                        Adoptado
+                                                    </span>
+                                                </div>
+
+                                                <div className="mt-4 space-y-2 text-xs text-marino/80">
+                                                    <p className="flex items-center gap-2">
+                                                        <Calendar className="h-4 w-4 shrink-0 text-marino/60" />
+                                                        <span>
+                                                            Formalizada el{' '}
+                                                            <strong className="capitalize">
+                                                                {formatearFecha(adopcion.fechaAdopcion)}
+                                                            </strong>
+                                                        </span>
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div className="mt-4 flex items-center justify-end border-t border-beige/40 pt-3 text-xs">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => abrirCarnetSanitario(adopcion)}
+                                                    className="inline-flex items-center gap-1.5 rounded-xl bg-marino px-3.5 py-2 font-semibold text-crema transition hover:bg-marino/90 cursor-pointer"
+                                                >
+                                                    <FileCheck2 className="h-3.5 w-3.5" />
+                                                    <span>Ver carnet sanitario</span>
+                                                </button>
+                                            </div>
+                                        </article>
+                                    )
+                                })}
+                            </div>
+                        )}
+
+                        {/* Vista previa del Carnet Médico seleccionado */}
+                        {(carnetSeleccionado || cargandoCarnet) && (
+                            <div className="pt-2">
+                                {carnetSeleccionado && (
+                                    <CarnetMedicoPreview
+                                        carnet={carnetSeleccionado}
+                                        cargando={cargandoCarnet}
+                                        onClose={() => setCarnetSeleccionado(null)}
+                                    />
+                                )}
+                            </div>
+                        )}
                     </div>
                 )}
             </section>
