@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import {
     Calendar, CalendarPlus, CheckCircle2, Clock, FileCheck2, Ban,
-    Heart, LogOut, Mail, MapPin, Phone, ShieldCheck, Users
+    Heart, LogOut, Mail, MapPin, Phone, ShieldCheck, Users, HeartPulse
 } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
 import ModalCancelarPostulacion from '../../components/ModalCancelarPostulacion'
 import SubsanacionAdecuacionesBox from '../../components/SubsanacionAdecuacionesBox'
 import CarnetMedicoPreview from '../../components/CarnetMedicoPreview'
+import BitacoraSeguimientoModal from '../../components/BitacoraSeguimientoModal'
 import { listarMisAdopcionesFormales, obtenerResumenCarnetMedico } from '../../services/carnetMedicoService'
 import type { AdopcionConCarnetResumen, CarnetMedicoResumenDto } from '../../types/carnetMedico'
 import { listarMisReservas } from '../../services/reservasService'
@@ -110,6 +111,8 @@ export default function MiPerfil() {
     const [cargandoAdopciones, setCargandoAdopciones] = useState(true)
     const [carnetSeleccionado, setCarnetSeleccionado] = useState<CarnetMedicoResumenDto | null>(null)
     const [cargandoCarnet, setCargandoCarnet] = useState(false)
+
+    const [adopcionParaSeguimiento, setAdopcionParaSeguimiento] = useState<AdopcionConCarnetResumen | null>(null)
 
     async function abrirCarnetSanitario(adopcion: AdopcionConCarnetResumen) {
         setCargandoCarnet(true)
@@ -642,7 +645,15 @@ export default function MiPerfil() {
                                                 </div>
                                             </div>
 
-                                            <div className="mt-4 flex items-center justify-end border-t border-beige/40 pt-3 text-xs">
+                                            <div className="mt-4 flex flex-wrap items-center justify-end gap-2 border-t border-beige/40 pt-3 text-xs">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setAdopcionParaSeguimiento(adopcion)}
+                                                    className="inline-flex items-center gap-1.5 rounded-xl bg-crema px-3.5 py-2 font-semibold text-marino ring-1 ring-beige transition hover:bg-celeste/30 cursor-pointer"
+                                                >
+                                                    <HeartPulse className="h-3.5 w-3.5 text-cafe" />
+                                                    <span>Seguimiento</span>
+                                                </button>
                                                 <button
                                                     type="button"
                                                     onClick={() => abrirCarnetSanitario(adopcion)}
@@ -671,6 +682,19 @@ export default function MiPerfil() {
                             </div>
                         )}
                     </div>
+                )}
+                {/* Modal de Bitácora de Seguimiento Post-Adopción */}
+                {adopcionParaSeguimiento && (
+                    <BitacoraSeguimientoModal
+                        abierto={Boolean(adopcionParaSeguimiento)}
+                        onCerrar={() => setAdopcionParaSeguimiento(null)}
+                        adopcionId={adopcionParaSeguimiento.adopcionId}
+                        felinoNombre={adopcionParaSeguimiento.felinoNombre}
+                        codigoFelino={adopcionParaSeguimiento.codigoFelino}
+                        adoptanteNombre={adopcionParaSeguimiento.adoptanteNombre}
+                        rolVista="ADOPTANTE"
+                        nombreUsuarioActual={usuario?.nombre}
+                    />
                 )}
             </section>
         </div>

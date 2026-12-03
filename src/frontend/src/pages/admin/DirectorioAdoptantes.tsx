@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Award, FileCheck2, Search, Stethoscope, X } from 'lucide-react'
+import { Award, FileCheck2, Search, Stethoscope, X, HeartPulse } from 'lucide-react'
 import TarjetaPropietarioLegal from '../../components/TarjetaPropietarioLegal'
 import CarnetMedicoPreview from '../../components/CarnetMedicoPreview'
+import BitacoraSeguimientoModal from '../../components/BitacoraSeguimientoModal'
 import { obtenerResumenCarnetMedico } from '../../services/carnetMedicoService'
 import { listarAdopcionesFormales } from '../../services/adopcionesService'
 import type { AdopcionFormalItem } from '../../types/adopcion'
@@ -17,6 +18,8 @@ export default function DirectorioAdoptantes() {
 
     const [carnetActivo, setCarnetActivo] = useState<CarnetMedicoResumenDto | null>(null)
     const [cargandoCarnet, setCargandoCarnet] = useState(false)
+
+    const [adopcionSeguimiento, setAdopcionSeguimiento] = useState<AdopcionFormalItem | null>(null)
 
     async function abrirVistaPreviaCarnet(item: AdopcionFormalItem) {
         setCargandoCarnet(true)
@@ -158,7 +161,15 @@ export default function DirectorioAdoptantes() {
                 <div className="space-y-4">
                     {adopcionesFiltradas.map((item) => (
                         <div key={item.adopcionId} className="space-y-2">
-                            <div className="flex justify-end">
+                            <div className="flex flex-wrap justify-end gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setAdopcionSeguimiento(item)}
+                                    className="inline-flex items-center gap-1.5 rounded-xl bg-crema px-3.5 py-2 font-semibold text-marino ring-1 ring-beige transition hover:bg-celeste/30 cursor-pointer"
+                                >
+                                    <HeartPulse className="h-3.5 w-3.5 text-cafe" />
+                                    <span>Seguimiento Post-Adopción</span>
+                                </button>
                                 <button
                                     type="button"
                                     onClick={() => abrirVistaPreviaCarnet(item)}
@@ -217,6 +228,18 @@ export default function DirectorioAdoptantes() {
                         )}
                     </div>
                 </div>
+            )}
+            {/* Modal de Bitácora de Seguimiento Post-Adopción */}
+            {adopcionSeguimiento && (
+                <BitacoraSeguimientoModal
+                    abierto={Boolean(adopcionSeguimiento)}
+                    onCerrar={() => setAdopcionSeguimiento(null)}
+                    adopcionId={adopcionSeguimiento.adopcionId}
+                    felinoNombre={adopcionSeguimiento.gatoNombre}
+                    codigoFelino={adopcionSeguimiento.codigoFelino}
+                    adoptanteNombre={adopcionSeguimiento.nombreCompleto}
+                    rolVista="ADMIN"
+                />
             )}
         </div>
     )
