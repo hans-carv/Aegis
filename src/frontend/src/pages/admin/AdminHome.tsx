@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import GatoCard, { type EstadoGato, type SexoGato } from '../../components/GatoCard'
 import ModalExpedienteClinico from '../../components/ModalExpedienteClinico'
 import ModalFichaAdminGato from '../../components/ModalFichaAdminGato'
+import DashboardKpisPanel from '../../components/DashboardKpisPanel'
 import teoFoto from '../../assets/teo.jfif'
 import { useAuth } from '../../hooks/useAuth'
 import { Award, Stethoscope } from 'lucide-react'
@@ -71,9 +72,11 @@ export default function AdminHome() {
                     Panel de administración
                 </h1>
                 <p className="font-sans text-sm text-marino/75">
-                    Accesos rápidos a la gestión de felinos del café.
+                    Métricas gerenciales, indicadores operativos y accesos rápidos de Teo
                 </p>
             </header>
+
+            <DashboardKpisPanel />
 
             {/* Accesos rápidos */}
             <section aria-labelledby="accesos-rapidos-titulo" className="grid gap-4 sm:grid-cols-3">
