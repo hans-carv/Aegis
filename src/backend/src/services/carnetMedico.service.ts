@@ -205,7 +205,7 @@ export class CarnetMedicoService {
         doc
           .fontSize(16)
           .font('Helvetica-Bold')
-          .text('AEGIS - PROYECTO TEOCAT', { align: 'center' })
+          .text('PROYECTO TEO & TEO CAT CAFÉ', { align: 'center' })
           .moveDown(0.2);
 
         doc

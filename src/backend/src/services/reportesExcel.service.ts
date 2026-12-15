@@ -40,7 +40,7 @@ export class ReportesExcelService {
     const estadoFiltro = filtro.estado?.trim() || null;
 
     const workbook = new ExcelJS.Workbook();
-    workbook.creator = 'AEGIS - Proyecto TeoCat';
+    workbook.creator = 'Proyecto Teo & Teo Cat Café';
     workbook.created = new Date();
 
     const sheet = workbook.addWorksheet(`Reporte_${modulo}`);

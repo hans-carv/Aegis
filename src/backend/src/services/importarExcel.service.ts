@@ -36,7 +36,7 @@ interface FilaFelinoValida {
 export class ImportarExcelService {
   static async generarPlantillaImportacion(): Promise<{ buffer: Buffer; filename: string }> {
     const workbook = new ExcelJS.Workbook();
-    workbook.creator = 'AEGIS - Proyecto TeoCat';
+    workbook.creator = 'Proyecto Teo & Teo Cat Café';
     const sheet = workbook.addWorksheet('Plantilla_Felinos');
 
     sheet.columns = [
