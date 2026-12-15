@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Manual de Usuario — Proyecto Teo & Teo Cat Café</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap');
+
+    :root {
+      --marino: #172641;
+      --crema: #FAF7F0;
+      --celeste: #A9D6E8;
+      --beige: #D9C3A5;
+      --cafe: #795548;
+    }
+
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--marino);
+      background: #ffffff;
+      font-size: 10.5pt;
+      line-height: 1.55;
+    }
+
+    /* PORTADA */
+    .cover {
+      min-height: 255mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(160deg, var(--marino) 0%, #203457 65%, #2a436e 100%);
+      color: var(--crema);
+      padding: 22mm 18mm;
+      border-radius: 16px;
+      page-break-after: always;
+    }
+    .cover-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .cover-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 3px solid var(--celeste);
+    }
+    .cover-brand {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14pt;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .cover-subbrand {
+      font-size: 10pt;
+      color: var(--celeste);
+    }
+    .cover-mid {
+      margin: 26mm 0;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(169, 214, 232, 0.18);
+      border: 1px solid rgba(169, 214, 232, 0.45);
+      color: var(--celeste);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 9.5pt;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .cover-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 30pt;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 14px 0;
+      color: #ffffff;
+    }
+    .cover-desc {
+      font-size: 12pt;
+      color: var(--beige);
+      max-width: 90%;
+      line-height: 1.6;
+    }
+    .cover-meta {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(217, 195, 165, 0.3);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      font-size: 9.5pt;
+    }
+    .cover-meta strong {
+      display: block;
+      color: var(--celeste);
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    /* ÍNDICE */
+    .toc-page {
+      page-break-after: always;
+    }
+    .toc-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18pt;
+      color: var(--marino);
+      border-bottom: 3px solid var(--celeste);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 22px;
+    }
+    .toc-group {
+      background: var(--crema);
+      border: 1px solid var(--beige);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .toc-group h4 {
+      font-family: 'Poppins', sans-serif;
+      margin: 0 0 8px 0;
+      font-size: 10pt;
+      color: var(--cafe);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .toc-group ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 9.3pt;
+    }
+    .toc-group li { margin-bottom: 4px; }
+
+    /* BANNERS DE PARTE */
+    .part-banner {
+      background: var(--marino);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border-left: 6px solid var(--celeste);
+      margin: 20px 0 14px 0;
+      page-break-before: always;
+      break-inside: avoid;
+    }
+    .part-banner h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15pt;
+      margin: 0;
+      letter-spacing: 0.3px;
+    }
+
+    h2.chapter-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14pt;
+      color: var(--marino);
+      border-bottom: 2px solid var(--beige);
+      padding-bottom: 4px;
+      margin: 18px 0 10px 0;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11.2pt;
+      color: var(--cafe);
+      margin: 14px 0 6px 0;
+      break-after: avoid;
+    }
+
+    h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10.2pt;
+      color: var(--marino);
+      margin: 10px 0 4px 0;
+      break-after: avoid;
+    }
+
+    p { margin: 0 0 8px 0; }
+    ul, ol { margin: 4px 0 10px 0; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    .sub-note { font-size: 9.5pt; color: #475569; }
+
+    code {
+      background: var(--crema);
+      border: 1px solid var(--beige);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 9.2pt;
+      font-family: Consolas, monospace;
+    }
+
+    /* TABLAS */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9.3pt;
+      break-inside: avoid;
+    }
+    th {
+      background: var(--marino);
+      color: var(--crema);
+      text-align: left;
+      padding: 7px 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 9pt;
+    }
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--beige);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: var(--crema); }
+
+    /* CALLOUTS */
+    .callout-box {
+      background: #eef7fb;
+      border-left: 5px solid var(--marino);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0 14px 0;
+      font-size: 9.8pt;
+      break-inside: avoid;
+    }
+
+    /* FIGURAS */
+    .figure-card {
+      margin: 10px 0 16px 0;
+      padding: 8px;
+      background: var(--crema);
+      border: 1px solid var(--beige);
+      border-radius: 12px;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .figure-card img {
+      max-width: 100%;
+      max-height: 112mm;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      display: block;
+      margin: 0 auto;
+    }
+    .figure-card figcaption {
+      margin-top: 6px;
+      font-size: 8.8pt;
+      color: var(--cafe);
+      font-weight: 700;
+    }
+
+    /* DIAGRAMAS VISUALES */
+    .diagram-box {
+      background: var(--crema);
+      border: 1px solid var(--beige);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0 14px 0;
+      break-inside: avoid;
+    }
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .diag-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--beige);
+    }
+    .diag-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10pt;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--marino);
+    }
+    .diag-card ul { margin: 0; padding-left: 16px; font-size: 9.2pt; }
+    .flow-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .flow-step {
+      background: #ffffff;
+      border: 1.5px solid var(--marino);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 8.6pt;
+      font-weight: 700;
+      text-align: center;
+      flex: 1;
+    }
+    .flow-step span {
+      display: inline-block;
+      background: var(--marino);
+      color: #ffffff;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      border-radius: 999px;
+      font-size: 8pt;
+      margin-right: 4px;
+    }
+    .flow-ok {
+      border-color: #15803d;
+      background: #f0fdf4;
+    }
+    .flow-arrow { font-weight: 800; color: var(--cafe); }
+    .flow-note { margin: 8px 0 0 0; font-size: 8.8pt; color: var(--cafe); }
+  </style>
+</head>
+<body>
+
+  <!-- PORTADA -->
+  <section class="cover">
+    <div class="cover-top">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAb8BvwMBIgACEQEDEQH/xAAcAAEBAAIDAQEAAAAAAAAAAAAAAQIDBAUHBgj/xABREAACAQMCBAIFBwgFCQUJAAAAAQIDBBEFIQYSMUFRYQcTInGBFDJCkaHR0hUjUoKSk7HBFjNicuEXNkVTVWNzsvAlNUOUoyQmRFZkdIOiwv/EABgBAQEBAQEAAAAAAAAAAAAAAAABAgME/8QAIxEBAQEBAAIDAAICAwAAAAAAAAERAgMhEhMxBEEyUSJCYf/aAAwDAQACEQMRAD8A8jAB6WAAAMgAAAAAAAFRCliajGSjBUn4hQCIEwZAohSFwAIXDAEKhgBQFRWgMQVFAxBlgYAxBQUQFBDUJgyIBMDlKAJgMoYEQfUqAT2gKyYBEKQq6EihOhSBTIyBsVQApkQZGQAyAUCAAAXBCgQDIAFIUCAFSLjOoUvQhUAUgAAAUpCoKAoKIXYYGAlBgYLguIhQBggKBgAYJgYumwGCjE1BgoIJgFANQhkTAWViMGWAFTBDIjIIACoYJgoIMSorIkFVmPcyGAIGGQjRgpCjBCoAYIAMkApCgTAAAoGAVmiKTBSoZBC4KggCoKhUXAbImmAgUqoVEKiopAOpAAwMAUgGCgC4JggADAAFwMFAgAAAYIADBQABBAUFGLRMGWBgi6x7BF6EAAoYEAL1IrEFGAjEFwMBUAAaGRdSgyAACUKuowVGkAAGQgKiiMqBcFX8CoFImoCkKAAABAqQAuC4BAAQYEwEjJEyAwXATAAYLgYAmCMywMFGOMomDIEGOClGAMRgywTBRCGWCEEBSFAAAQjMiYAhDNmOCKgTKQCkKOpBCMywRkViCgq6gBTKoChIsZoVDANJQABIYAyVIKJGWAAUBEUIFwQyAgaKR7gCoJFAIFBRC4yMFKJgYKQAUAIAAAACURoFAEGCjJVQhWQlAYAIMQH1KBMEaMmiYAgDBQIUEWIyFAGJUQEFI+pSCCFHQEGJQBi0wUIpUCABAFCKv4YKioFQACRAKMAAEVIYAJFwOhQh2GAXv4eQEKXb3gsEBQUMAqG4EwMF3AGIMgBMDBSAACgQmCgCNEwVjAVCNFys9UHhk/RhkufIrQGAPgUCjBonQzMWiCAdgUAAyEYshkyBpAVEDNGEUEViikwVEUKQpUqFICi4LgFQSgAKBUUYIBChAVAoLiCQwUFwTPLvnGD3DhjQNEs+G9OuNV0uhd311SVWalDPLndJJ+WEeHzXsS9zPfY1W4WEYy9hWVLHlsef+R1ZJjt4OPl1jj6jwjwjq6cVYy02v0VSg+XD93Rnn/FPo41fQqcrm2ktRsYrPrqMfbiv7UP5o9Vp0ef9P9nJyba5uLJpL26ed4vY4c+bqfrv34Zfx+botSWYtNPwLg914o4B0jienO80p07DUcZc4x9io/7aX8UeOa1oep6LeO01GzqUqv0cRbjNeMWup7OPJz08nXHXLrkDtbDh3V9Qq29K2sK0ncJulLlajLHn2+J3GucBaxpVjO8lbTlTppSqRSy4xa67eD2fwfc18prOV8kAt910Ye3XY0mgJzxX0l4dQmnPkjvPryrdkFGDFTi3hSWV2yZ4YGOAbra2r3dxTt7WjOtXqPEKdNZbPp7/ANH/ABBYWlrUnaTq1riWPU0llwb6J/z8CXqT9XK+RwNztb/QNSsNThp1S0q1Lqe0IU4N878vE9D4V9FUKVNX/FlSKpxw42UJf87/AJInXck1ZLa+E4W4S1fierjTaCVCO07mr7NOPx7v3HpWl+j/AIb0Tlepupq13jdP2aaflFfzPqa9epKlG2sKHye0gsQjTiorHl4GtUOSO8ft/wADyeTzdW+nq8fgk/ycVaTwzdP5LPQbWgqnsxlGkk0+254TrlGpba1f21VLmo3E6eywtnt9h7ncT5KtJ539ZHB496QFFcc63ytY+Urp48kcm/4/dtrP8jicyY+fBQep5kIZEYqpkAGRMEZkQDHuGUNAYojMgF1gCshAKRFQECAJ+lqhkBUCohSigAoIpDIgIuSIpRewQKgigAoFQRlCMXJKUuWPd4zj4AYSWYST8MM9x0KU9Q0nRrmhGVRVLCmnyrutv5Hk9pf6TYRUqel/LrhdKl9L2E/Kmnv8Weo8K6pq2pcOQqXrhYSo15R5YU/UxdJ4cXGK365R5v5E2O/8frOn1NvYV+X89U9Uv0ebdHKhSpRXLCpOXxycWxtk4qs4Tq/72vLlj9RzflMH7MJubXalDZfE83M9PT1fbh1qc6MvWUJOMu+NsnY2N5G7gozilUj+kts/yOPKUZp80JrzOM4ThVjKltLs/wBLyZfxmyWe3cevlGSi0o48EbIVVNNTiuV9V5HGpT+UUU8YkvH+BnjA1ysfLX/ov4cvb2V1GFe3jN806FGeIN+S7fA7nS+D+HdLounbaTavmWJTqwU5S97Z2sKjRkqrbN/Ks/GONPRNJnZ/I5aXZO2/1XqI8v1YLYaPpum03SsLC1t6b7U6MUcvmMn82JNq5HXXfD+i3tOcLrSbGqp/OzQjl/HB8tqHon4cu6jnbO5s2/o0p5j9TyfcN8oU/Es6sT4x0nDfCmk8L0ZLTqH52fz7ipvOXlnsvcdpO4m5Yj7sIzqTzsjWvZfPhc3ZEtt/Vkwq1IW0PX1/aq/RS3fuR07rVbyvzV54S6U4dI/E5V3SdefO5vwz4+S8jRGHLtGG3hnqZdOckbnSjJdJv9bLOLcUYLaFedOXZTexyo1VFYqRnSfit0a7lVpU88sLuk+z2l8GLGpXUu3r/KqKqw5o+tXtp5R4hxNcK84k1W6XSrd1GvcpYX2JHtdSfydXFzYzq81ClOfqJbS5sbeT3PDb65dxOTubanTuM+3KEeTL/tR8Tv8Ax5m1z/kdbkcNkKD1vKgAIqBooFGIYBkYhlI+gEAAGJDIMKxL0GCIghewQGIFIXsCBV1HYIoAFXUAigoFW4wEilxERUAixVAKggZLbqQ7HTLGvXl65KjSoRftXN08U4fX85+Sz7gjk6PpmoXEflFnChZ0U8T1C6xGNNeTff8AurJ6zwDpNOxp1qlOndXHyhL1moXzcI1ZL5vq6ct8Z7vB8DS4l03S1TnYUqutalFYheX0WqVP/h0tse/CMLK74p1/XrSrc6jNVI14zpxlXjTjs08KC+44dy2OnNyvZq9a3bXPz3Mv7TShH4P7mcere1oY5FRpU/FNyx9SMK1lQdzN1udwlLKWHt8Ucilp1rFJ0pVY+HtHj9vb/wAZGuhc1blfmrmlKS7xXT3nKoyk3y1FyzXVdpeaCtKecuEXPtNbM5Cp7LxT28jbn1Z/TKk8dDdLeKkunRmuMf8ArxN6XbsVhpexIvcyTTk4PqjKUNsog3tewmip80I+4Ut6fmSl/V+5tAa6st0jFDDnMzn7KfgBhjO/gaqjbyvE2J80fZ3yY1UorC6hHFqtLG23V+44NepVgvW1KrpQx7MIr2pfcdi4+CycW4tFWq804qb7KS2j547hvmx19K9vZvNKKlDzW31nJpXcYScqtF2sujnBqUX70Srp11VzyVPVr/WS3k/5I4Vzo8IU3OpfVeZdZN7ZM+46z41hxlRs7nRZ0b25lZxuZKPyulFuKcXlKbXRZPG+INN1HTKrhq9ONZS/qb2l7Sqr+93+J9txhrV9w7qVk7W9lUt6tviVtOjGVKpvu3nqzpaWqWeoWk6Glxhb1KmZVdFu5c1vWfVujJ/Ml4LK8j1+OWR4/JduPh2se4HMvaFFVZq2jVpuEsTtq3z6b8PM4Z3cmJS4I0F0ZCkKIQrIzKhi2UggMhexO5AIUjFEYDDIqApAgUhUFUBFNIhkiFAFRCoDJAIFFwAXAQwC4ARVtuZ1atStj1s5T5fmpvZe5dEYJFwMCDx4r4nqHoa022qVL3UZwi69OPJCTk8wTW+2P5nm1nZXOoXdO0saFSvcVXiFOCy3/h5n6B4U0qvonD1G1vnQVXl/qremoxh5ZzmT8Wzj5esmN+ObdYX0akKnyi2k4uK9qPNtJHNsbh10mt/FbZ+v6SNtO1U5Zax78nJpWdKlH2I43yeSR6/nMxlBdcbeRsUTNJY8wVzZRa+ksmzG3vNSM4t7/aEcCtNxvKeOjOw7HAvoctelU7Z3OYpbGY1Wyk8RkYwlinJGLklGRhTls/MajdTWFk42oVHCjmPVvBvUvZOHqGajp04+OWW0jfae1T+w2TjFdd34CnFU6SiiN+8owl0+40yhjL7nIa2MHHJUcKtOUYttN4WyXc+Zv6Ve7rRncyfyeMtl0T8ku/vPsXTUlhrK/idffaYq75ot83n/AAJfbU6x8Fx/aULvh+FepJwq21VunytLKa+bueTyzLr1Pf7vSqVxbztL6kq1vU2lF/y8DyPinh2Gj15ztanPbczSfMpJYfTmXdeDwz0+Hr1jh5J7109S8lXhGF23UcF7FV/PXlnuvecWW7658yN57DB6HMIykIITuUdyqhCsGRgy42K0QKxDBGQCMoYEZCsgWIADMMDJdDEyKCKECoFIirqBcFiQsSilYKUQyRijIIoAQRUGGb7K2jc1owq1lQorepVl0gvvA+p9HMOIbi/lb8OSp20ZtfKL2dHm5I+Cb7+SPdKVrKlRp061WVxUhFJ1ZrDk/HCOr4J06103Q7aNlRnTpyhzRdVYlLPdrtk7uT33WfiePydbXfmZGMItGaRipY8jXKvv4vwMNYzmcO6vqVrTc6rxFLL8MG+dWo4vlhHPi3g+e4i02vf2lVVeZRceWMYvZt+JnWuZN9uk1T0l2VJzhp1pWvJReHKniMF+s3g6KHpdr0LlQvNIkl1/NV8y+ppZJp+hKGgW9ZRw3Bcy8++fimfJ6prOparxrSnUo2zr0F8nVN0U4cni17jtfFklcefNOurP9PZuGuNNJ4nUqNvWxcKOZW9Vcs1547r3HcVK8rdqNT5r6M8GvtLuNJnHULOpKjWoPNKrHbll9z8D2/hrUYcScM2OozUYyuaMZVFF7Qn9JfXk5+Tx3lvx9zv3HKqXS5feY0bpfS2NdGxlLK5unQznp0ow9meX4HHK6+luNRhSjt17LxNNbUKVna1L7UKsKFGCy5VJYUV7zC0spu8cq3SC2T6HnXpHvamu8SrQrZ5trKnGdSMX8+rLffxwsbeLOnHNtZ6s5muZq/pgtaE3T0mxndpPHrqsvVU/hs39iOPY+lO+nU57zR36rO7ta/Pyr3Nb/WfI8Uq80vhn8m04Uvkla5560+Rc/Mlsubrj/E7bhq2uNWtbe5u4UudxUIqnBRzFLbKXV+Z2+v3jj9vPx+T1PReKLDWbdVrWpKSfblaa953cJqaTXQ834P0SUdW1GrScowjVx7L2eIrP1t4+B91QVeK9qLWfFnK+rjv6s2OyQlHPU43rHHrujbGqpdQw11aEJdep536SeHZSs56jYUJetS/POgn+cj/aj0ljx6npL3NbipwcHjfs+hrnrLqdTY/Lcd0vDsVn2HpC0m1tNTuq2n0nR5Kijc27f9XJ9JL+xLs/E+PR7Z1s1wvpAGCojMTIgVAAFCMMxZKDI+gKiDEAARkKQLEABAMjFF7lVQgEGWQXUBdQKZJGKM0VApAVVRSIqCVSkRQgfaejjh1avrFCpc8nqoPmpwks87X0uXukfFqMpSjGCcpyeIxSy2/BI989F/DlXQNEdzqMFHULv2nHHtUofRi39uPMx5OsjXM2vr4UoW9NU4t+be7l5swk8CpJt9cs0VJY6Hjd0q1N8ItOCS9rqa6cXOTfY3yJVaalSUN49TGF/BRca9NpPZtbosluYSoxns0crrcdJfWdbT6tV21vUvNLuG5y9Qs1KEn1fL9KLe/imdDHRNElqUtQo1p/KakVGS+Tz52vdg+6t7R0p5o88H9h2lBVcZqVJSfvO/HmsmV5/J4eer+vgrjhCevQjTrRqWWnU95cy/O1njZY+ivfudhwJptXR7K50+Kas41JTpyk/m5fTzPs+VeG5pq06cKE0oPlSbxBZf1E66vV2t8cziZHHhPmWILlj3fdlaSTw9z5P+lFk7yNlRvrf185ckYTeJOXhjqmZ3fEP5Pt6le7uKFGnB8rnPZZfRGdevnwdWa+klKTjJUkvXKLxl7NnmukcG30tZutSdaMNRlWdRKp8you8H4e8+74Z1GhrFOrXo1FUxjeG8U/KXRnfRhHmcuVZfVlnq68/U/615/q/D1tf2lShqlCtbxmvzidGUo+9SjlEtbKdvRja8PWNWrV5eSN1XpunRorx33l7kj0J5j0eDhXCqVMxlWnh+EsHTry1x58PLrNFt7XQNOjZRrfKLl71aneT65N6qzm3J7IRs6VNYjBGfKorZHn3a9HqI5ZXQwhUw/iWaz2ONPMKnkbjNdjCo2tjOMlLq8Ps+xxab2+Bsz37dysvOvTDpa9XT1a3S+UUoequYLrKjJ4Ta8E/qyeTeZ+k+IdFWt6dy0pKF5RTlb1HuumHGS7xktmfnrWLT5FqNa3dN0pQliVKXWm+8fPfv4YPV4b6xx8k9uAzFmRizswdiF7EYEAKGmJA0UlGJCkIICsgEIZGIWIAO5Egupl3MTJdQoB9Jg0jIuCAgpkjEyQiBUEDSqjIxRl3CBSDD7II9E9EOhflLVZ31SPLb2ay5d5zfZPsvHuez1G/HbwPMuEr2nodto2iKm53dy1JWsHh1qr9qVSb7U4rp44PTq+ILzZ5PLtrvx+NDeM4NEllm6W5IRfXocm1ox5V4vsZyWRzY2RrqVYp4ckgDgsiPKuhhzKeybZlCL5uqXu3M2K5FP2nvJpHKhhLyRx6SWejfm2bJ1lFuNKDqPw7L4mojcp5eF/Ar6HF56ufzlSMfJdUSFenGGIycmnjcqOv4j0W21S3jUdGk7ujONWjVcFlNeZ8jw/pMtXv5x1S3jUtqFdylCquZSkumz959bquqKnSlCnJYS3k2fNcOa5SrVrmVGpFtVpZS7+Zix6vH5OufHY+6pQhQpxpUoRhCK2jCKSRtTZwqF7GtDK2eN0PXQnOTpVWpY8dvqNPNXKk41ItZ3XwODV/Nv2vrN6q1YRXPHm8XFmNdwrQcopN/ovqSwlaFKLMsJ9zhzqRi3FZjjs9yq5UVt08t0ZkXXL9Wn5mi5tk4Zi9/Ayp3VKTWJPPmzZOeVk2ji0umPA3owfUyXQI5Ns8SPOPTBww7ui9ds4ZuKKSuIRW84fpfD+B6HQfLU9/U0cQqVHTq1zGHrIUo5qxxlyp98ea6/Bm+Ll9J1Nj8xk7nZ8R2dOy1evSoSUqEnz0pJ7OL8DrD2y686MjMl3MewEYDHYKEYEiVWKHcIPqQYsISIugFCBEFYkXUo7kSKVdSFCr9JkXUfSYXU0jIAEAzRikZIRFDANC+BUPApQOZpcqNK7jc3EVOlQzUcG/nNdF9eDhI+s9HHDkuIuIKcKsM2NtircN9HjpH4v7MmerkJNr0H0XcOXNOVfijWvbvb5N0ebrCm+/lnCwvA+7qSc5eRtlVpzjy0eXkhtt09yND6+fgeLq213kyIG8IyUWt2YzXwRlppqVMLCODUnGEvbbz4Lsbrmb35U0l9Z19RNLnqS5Yrq8EWOdTm5PEZPPaMe5y4ThDCnhy/RXY6CnqPKnCklGHdy6v4/yOfRvrai1zyi6n6K7DTHdQn7OZ+xDw8TCdepL2bemoR8ZdDhLUaNRpvOfBmNfUduSEk5dC6jkVHGL5q1Rzkl06fYcK5v+SlJtqEVu34I4lzeQorFSfNNv2sd2cRUZX9SM67xBPMYdviTVkcC9VzqzdOEfV27656z95phoVe3kq1r7E4rssZ8j7G2taUKS9ldOpvUIY6IjXzsdBYag3L1Us066W6ff3HbUrinVTVRYn5d0ddqdhTnicfZmnmMls4s4Vveyp1HTuPZn9GaW2ew1L7fT0XUgm6UlOK+i3ubo3tGo8VI+rqdPb2ydJC8UsToTXwffujkRvqU4fnYrfu1t/ga1nHMu6MJduZvpnr8Gdc6M6bzTk9uuOq96JVvaVLmxUTS+dTay0vccSes0ZtKlF83bn2+p/eNMrmesyvajh/pJfxN1KrJY9pcvitzq3OpcSzUb5vNY+tfzRvt+anJpJ+aY0x2kXnobImmjLmW23ijkJZQGcV4GPEN5Oy4evL2FP1jt6XrJQ8Yr532Gyn1wbnCNWhUo1IqUKkHGUX3TWGWfrNfmjiL1UNQnRtnzW8JOVCX+7lul8Oh1Z3fF2h1tA1ipZSbnQW9vPxhnp710OkPdz+OF/Qx6GRiVEAAaY4DKTBKIugAIIzHBWAAAKrAAGUighWFUAGkVFCKQWJSRMkaAAoFQ7kKuqKjda29W6uKdC3pupVqSUYxXds9M0rUFw/pVDQ9CpfK9RuKjjN03tcVvpb9qUOjfft3PO9PuPkiqVaTca804Rmnh04/Sa83nHluexeijR+S2nrFe3xKpFUreclu4L9Hwj/HqcfJWuY+w0TTq1hptKjcV5Vrprmr1n9Kb64XZdkvA53LGGeVb92zJz2WOn8TBtvoeV2YSW+3xZrnv0W/Y3cuduiMKuIpLz2x3Irg18LLeX/FnBnaVbmTlLKil06Hdxt18+osv+BJwjLtsvtJg+dr2b6UljH0sfw+862vpy5m4p9euT6ypSz2NMrVR9rGX2RFlfLfJalGLxKSm/F55V94o27g3Oc5Pl3xnq+x31xardtZfdnXXFNwSivHJFcWnBZWVv1b8WdhQqqDST3ZwGpdxCpyPIV9F8rSovGFjoaqV7l9UdSrjmp48Wa1WUXu/wDrJdTHZXFb2m3jD6HWXSVRNNb+IrXCqZS232ZpjJyftdURWqNum3HLi57rD6P/AK/iapU6re85td1nozsIU3PdduhulbNtSxs+vvA4dvQU0lOU1j5sk/aj7jnQslNtuMed910l9zFO3cX0Z2dClmGOq8BiWtFGg48qabivPeP3HPVHMFzbxX0sbxNsaOUmvnfxRthF4TyvebxlxoUnGXh4PxOTB7eZmoLpFLzj9xjKLjhr4eYFTxLP1+45cVg4XfKORSxVpyp5x7LWfDzKjx70nUnUu7y0ms17TFel/vKEu684vKfkeat79D73j3ValfUKKrw9VqmmydKp2U4915prf4nw1eMIVGqX9XnMfd2R7PH+OHWaw7GJewOiMQAQRkAyRUbIgMkGL6juABexOwJkCAAhAqIVBVABpFRkYFAyRmjAyTGilImUoBLPbJDda0KlzVVKivafnhJeLfZCo7nhjT1f6va2lClG6u60vmtZp0kuspfpY8Oh+iaTp2lrToqSk6cVFJPy6njPBtOVlKdLQqijWqpQvNXnHKgv9VbxfVv9Ly+r0jQL3TqzrWWmVPXRtHy1arlzZqPdpyfWXieXy2114d9zycsdZP7DfFKMcZyaaMcR5n87ubU99+hxdGbajuzGnHnl6yS9n6KNUZOvV5UvYXzmcpbRAxk+5rcdjN7ywVrGEBq5FjLNU45OS0Y8m6S6vr7gOBVoOo8dEcataLCUVu+p27guiNMoc0Kk0ui2M2LronaLGUtnsvM4le0ab2y0fQxpc1OlheDMXbxdxKLXX+aIuvlvVSTwtmapRljLWy2Z3crVxg21/Vvlf1k+RqSbxnxXkF10ypNtJ7eByLeipPEo/E7GFnGUOSS9qPR+KORQtVnE44n4gaKNrytZX1HYRtIuOMFp0nDbsc6nFYRZNZrgK0XddDbRpcmVhHOjBb7BwWxrEa4w26GfIpLPfuZIq2eQNM44WV1MYtVFju/A5Ekt/sOFWbpV1j5svsAbqTi+q+0xlOUFzQ6x395lWfNFzXzodUurRqznO6fMuoHwnpQ4ZWrQWt2W17TgoVYZwqse3x/iePVOaMuSSacdmmsYP0hfUXcWVehzJesg4pyWVnzXc8B122VPULiEYuFalNxq0JPLi13i+8ftR6fB16xx8k9usIGF1PQxAxbLkxbySqImChmRgQoYEAAAgYCxAARAqIAsZBERTSBSADLJkjBGS6gZIpEUoG63cHlVpNU+slF4cvI0l+r4kqPoLS81HVLmjYaXHlnUXJSp088tOL6v75M9Z4QoafolOloFjP5Rc04OrcyhuoyfVyfbL2SPKNCqXNjaynO4Wl21ZYncqObiqv0aa6/Hoex8EaZTstGp1YWrtlX/ADip1MyqpP6VST6zffw6Hn8jpy+jh0NF1W5Y8kfnS2RZVMdDjUl6255snndZHYWsOSitzk52NEJfRj0WxsbKMlu8ki+aTfZbIxq1FCCz1f2jPIlHv1YG1rKJD+slP3IZw0jJLEcd2Bqm8Jvu3hIKGYOPkaoz9dctp+xT6PxZyE8RbA4tBpUqbfTpnwM7ilvGrjZbS+8wskqlqlLpLJthVcJeprdeib6SRBx6tKKuOaWOSqt9+5xox9TU9TN4cfmy8UdnOlGVJw+i/mv9E6+rFVoOnXbVSDxGS6kqxXRTnlRxNdV/M2qmmt0aKFSUk6dXPrIfMl4+Rz6LVSmpL4+RFaVHfkns/ovxNtLbaRheLlpqousX9hnCSlUeO6WSo29CvdGEWnDf3M106vLLkn47GkbjCfTYkp8s1jozLPgBITUo4XY497DmoSx86PtIxlP1NbD+bLobXJSi/qFHX0q3tQl09ncZXLt83P1HGrJ06jj2y8GcZ49z6mWmdZKpRlCTS5k1ldvM8X9IdhUoaorqS9uSUKr7OSW0vij1TiC3rXWm1aFtXdC7a57aa688faWPq6Hluu65HVbKEb6KjKWaUtv6mrHrH+6+q8N0d/DuuPkr49+fXx8SGUk4yal1RieuOSPoTYZDFUIy9DGTJBGyAIgApAI+o7hhdQqIAEQAYCxSpmJUVFABRUZGCMkFrIyRiEyRGRso1ZUpc1PCmujxlmvIKO/4dlbw1H8ratP1lKg+Zc/tOcl7+y2+OD0nTuItT1i5tremvk1e9jz0aHe2tu9af9uW3KuiyeV6QqdS5jO6pyq29viSopZ9dP6EPi/sTPUuGZUeHb6lb6lL5RxHrFRVLiEH/URxsm+yikkce43y+3nFQoqEcpJJLPUwoP1ak1u2Z1XmO/UUY930R5HaOZb7bdl1ZsnUjBOcn7CNMHiC8Wa8KvU33hB9PFlTGylJtu4rLH6EfIlObqXEU++5jWk5PDf+AtWoKVSXV+yhpjnxabbfwODqN7yt29F5qPZtfRNd3eT/AKum8S6Sl+icfT6ClcOTXsw397GrjsrWmqFuo437+8zun6q1n44/iOsqa8WatXlijBL6UtyoytY/mI47I3yjGtTy1ucbT5p03F9Vsb4t06z39mX8SRaxjmCxLt9qOLdQ5nWa2aWUznzjnqaOTmVfzjgVHCa2hUXVdTm2b9upFdNmcOh7VCJzLNYlJmYtY6lLltJrx2ONTquF0o525Un9Rs1Oa5qVLxeWcedPDcvHuL+jsObbbvuaK+/PjqtzGE8rDLTlzLHfozRjGVVyh59V7zOjWzFe44lXMYzS6rf6jVb11F+10zsBy7tc0PNdDGhW54bv2lsxWksddn0ODCfJVUuz2YG69jnEu/c0o3yfMtzXy4Irq+KbWtd6FW+SScbyhitbyXXnjv8AejxTiC4hf1Y6lRh6tXizWprpCtHaS+PX4npXGet3ek1bHVtNq+toc7pXFCXzZx/k000ed8TStJ3U7jT2/kl5L18YvrTn0lF+ec/YenxRw7/XSt5RAyHpjCBjJCUMmLKzEgAACmPYrJkEQqIA0AhQlGRGRGtyJApEArIBFNIIZICDYmTuYplyBcsqZAB3ulXq0KELqEYz1CeZUFLdUE//ABGu8uyXbJ9d6IrOpqGv32sXU3UnRp8vPPdupPvn3L7TzZybeXlvxO00niPWdIozo6XqFW1pzlzSVNReX47ox1zbFlx+iqkfbwZRkniCPz/Ljjil7vXLn9mH4TFcbcUp7a9c/sw/Ccfo6dJ5I/RE/J7IyguSnt8T89LjrilLH5cr/u6f4Sz454qlHfW7j9in+EfR0fbHv1SWZZNc5vGOh4CuNeJ++t3P7FP8JmuNuJ8/99V/2IfhH0dH2x7uo5fTZdTnWSUKU3jd7n55lxrxO1j8t3C/Uh+EsOOOKoLC165S8OWH4R9HR9kfonm9uk98ZNWpvmnTj4ZPz/8A084rX+nbj2f7EPwmE+OOJ6klKeuXLa/sQ/CPo6T7I920+4XPJb80M/FZO2k/WQUo7rqmfm2HF/EcJ80dZuFJvriH4Tk0uOuKqceWGvXPL4ckH/8AyJ4Oi+SP0e2nDOTX82lJrv1PzrLj3ixrC165X6lP8JrfHfFjWPy/cteVOn+Et8PR9ke/W6xBbbb/AMTlU5crwu5+eafHfFEFj8tXH7EPwiXHXFT3Wu3K/Uh+Ez9HS/ZHvdxL1lzzbbPCOQ4c1PDPzt/TbihSz+W7j9in+E2x464rfTXLj9iH4RfB0fZHvkcx7Gn1vqrnD6Pc8HnxvxS9vy3c5/uQ/CaXxjxLOXNLW7ltf2IfhL9HR9kfoCom55S2b3OHjle54f8A034nSx+W7n9mH4TXLjLiSf8Apm4z/ch+EfR0fZHu0auYuEvema3tLL6PY8LXGHEif/fFx+zD8Jk+MeI/9s1/2IfhH0dH2R7zF423Zl17Hgb4z4m7a3c4/uw/CFxrxP8A7cuf2YfhJ9HS/ZH03Ftyqd5rWi1Mckq/rKSf0eeCa/8A2X2nnqlLlae3ivM5F9qF5qF1K7vride4njmqSSTeOnRHFcsvvk9PPORyt2sskyYsppEAfQmSCvoYlyQAAGBGQSYBAqIVBWIAIKAAVEUADIERSrgAAyFRABsj6tfOdT9VI3Q+RfTd1+rGH3nHRQrn03pC+f8AlP8AVVL7zbF8PZ9v8tP3Kj951YA7uEuFltKGvfVQ+83c3COPm8Q/+h9588VMmI5upfk11o/klXqpKPtfLOTm5vLl2wfc+izgzS+K7G/q6n8o5qFaMIOlU5dmsnnTex2Gma7q+kU509K1K5s41HmcaM8KT8R1LnpZj23/ACP8Nf6y+/fGP+R3htr+tv8A9/8A4HkK4z4q/wDmLUP3i+49w9FF9ealwXbXOo3VW6uJVqqdWq8tpTwjj18p/bU+NdYvQ7w2ulbUP33+AXod4czn19/++/wPivSTxRxBYcZ39tY61eW1vDk5KVKaUY5XuPmXxnxU1j+kWofvF9xqc92bqW8uluIKnXq04t8sJyis9cJ4OfwzY0tT4h06wuHJUrivGE+V4eGdbJuUnKTzJvLfizu+BtuMtFf/ANXE638Y/t7D/kh4a7VL9f8A52Yv0QcN/wCtv/359Fx7d17Hg7Vrm0qzo16du5QqQeHF7dD8/rjDil9eIdS/e/4HDn5X+3S5Hrv+SDh3/XX/AO+/wOh459HGicP8L3mp2dS6dajy8qqVMreSXh5nwP8ATDihLfiHUv33+Bx7/ibXdRtpWuoaze3FvPHNSqTzF91nbxNznrf1LY6ruxkhzdD0urrWs2WmUMqd1WVPK+jH6T+CydbkjEjvODuCdT4rqOVrihaQlipdVE8e6K7s9a0j0VcMWNBK7t531VbylWm8Z8orZH0NxV03hHhqVTkVKxsaOeWK3ljw82zwLinjjW+ILqc5Xte2tc/m7ahNwil543bOG9d306ZI9qq+jrg6vBxho1tF9G6cmn9h8TxT6IHSpSueGq8qmN/kleWcr+zLx8meW0NQvraqqtve3VKqnnnhXkn/ABPZPRXx/c63Wlo+uTVS7jDnoV+jqpdVJfpdN+4s649n/GvE68J0as6VWE6dSm+WcJrDi/Bo36f8iVx/2l8pVDl/+G5efP622D1f03cM040qHEVlTSlzqlecq+cn82X17fE8gex056+UYsyu5f8ARbG35dz/AHaH3mmS4d+i9Z+MaP3nV5Bodi/yCui1b4qj95rl+SPoflL9ZUvvOEAbXJl+TukPlvxjD7zVL5N9B1/1lH7zUzEDKXKn7OfijHIbIBGwAAAAAMEYXAgAMCogIViVAqIAAKUGAAkDLsYlQaVAAqYAhQioqZiArIpMjIRQAAKmQFGZ+gvQv/mFZ/8AHr/87Pz1k/Q3oa/zCs/+NW/52cfL/i1x+vKfSs88d6l+p/yo+SPqvSm//fzVP70P+U+Uyb5/Gb+qd3wP/njo3ldwOjTO84H/AM8dG/8Au4lv4SP0tqdha6pYVrG+pqrbV48tSDbXMvgfN/5M+EF/oiP72f3nN9IM50uC9YnTqSpzjbNqUXho/N8tXv8ADzqd3/5iX3nDjm38btn9v0E/Rrwe/wDREf3s/vPIPSloun6DxUrLSaCoW3yWnU5E2/abll7+4+ZWq33+0rv/AMzL7zXWualzP1levOtPGOac+Z497OvPNl91m2NZ9z6GlB8d2/rEs/J6vJnxwv5ZPhjtOFtYeg8RafqefYoVl6zw5HtL7Hn4Gu/xJ+vafTZUnDgtxhlRlc0lLHhnb7TwI/Umv6XZcVcOVrOVTNvd0lKnVi+j6xkvsPzZxBot/wAPahOz1WjKlNPEJ49iovGL7nPxWZjfUdcd7wJUqUuM9GlRT53dQjt4Pr9mTouZLq1v4nqnoe4Mup6lDX9St5UrejH/ANljUWJVJP6WPBfzN930zHofpMhCpwNq6njHqW9+zTWD8z5z1PdPTfr0dP0Cjo9Ga+U38/aXhSju38XhHhXcx4p6Xr3VAGMHVkDIyAVkBABGVkAAAC4IABGQrIRTIIilAjZQZIxAZEGqyD6kKVlQRFBQAAgjIxRUyqrAIVMUEKRKBMAoyBii5IuqAAinvnog1PT7fgeypXN7bUqsatbMJ1Umsz8DwMjhB9Un70jPXPyiy4+p9Jtalccb6nUoVIVKbnHEoSTT9k+XJmEdm0veyl59TEqHd8FVKdLi/R6lWcYU43UHKUnhJebOl22Xdh4aeVsWmv1fX1PRrinKnWv7GcJbSjKtBpr3ZOD6vhVvpo310z8uJQx0X3Dli98L6jj9X/rXzfqJ0OFH1ho3/pHx3pYttAhwTcz0yGnq5Vajh2/JzY51npvjB4fyx8F9RJOMFvhe/Ys8ef2fKf6ZZ2C8+gI3g6sPQfR76SK/DlNabqlOdzpn/hyTzOj5Lxj5Hr9prfDPFFmnC6sbui9nTruPMvJxlufmD3bjPL0eGYvEtb+WP0/R0PhTTp/KKen6VQl2m1Bfazp+JfSfw9o0J07OutQuksKlb7wi/OXRH55lKUl7UpNecvvOba6TcXGm1tRzSo2dJ8iqVJY9ZP8ARgvpMz9f+6fJnr+s3uv6nW1DUpqVephYj82C7JeR1pX0IdZ6mMssk3ITIVWCZJkCghSogGAQAwYlWKQAlAAEAABIMPZEZOpGgpARoABUwKgRdQzYyKRFZQ6EAewVUUxTKuoFABUsAQqCAGABUUxyMgZG61t53d3b21J4qV60KUX4OUkl/E0ZNltXqW1xRuKTxUo1I1Ie+LTX8APr9X1ynw5qVfR9B0/T1b2k/V1K93b+tqV5r50pNvpnsj57XbywvriFxp9j8hlOH56jGWafP4w7pPwZ3+qUtB4l1Cpq1PXKWk1LmXPXtLulJ8s+/I1s0zpNbjo07+2tdEnONvTUadW8r5/Oyb3qcvZLwMj6jhHS9IpaTbw1qlB3GvznQtJy/wDAjFbTXvk0j46nKvo+qv1lGlK4tKrhKlXhzQcotpqS7o+p1rjK1d3Rt9P0fTruzsIxpWda6pydTlj3WGsZeGdVxjqFjrN1b6taOELq6pJ3tCPSnVWzaz1TRIuPobjiFw4NtdXWi6L8qq6hK2knaezyqDeyz12Phby5leXda5nTpU5VZuThRjywj5RXZHbXGoW0uBrPT41V8qhqU68qWN1B02s/WzouyfiakxG60oSubqjbw2lVqRhF+GXjJ9drurw4Z1SvouhafYeps5KnUuLmgqtS4nhOTbfbLxt4Hx9vWnb16Vak0p05qcfenlH1WqR0PiW/qav+WqOlXFxiV1a3NKUsTwk3CS2aeM48xTHRa3eWV9cQuLKxVjUnD/2ijCSdLn/SgusU/Bn1PDGm6XT4foUtZpxVxxDVnb2dSS9qhGKxGovfNr4HzmsR0Weo2lrpE6itYRjTr3lfK9bJv2p8v0Vg7/iDjK2nf06GnaRpt3ZWFONK0rXNOTlyx3ysSWN9zN0fHXlCtaVq1tXji4oycJxzjEl1PTNbtNZsq9vT0Dg/T7yzdpSm60rL1jlJx9rdSX8D4zjW/stXvaGrWUqca15QTu7eKx6qstn8GsM2cZavG91iFTTb+tK3VrRh+aqyjHmUcS2TLVOHf+0+PdOp31nQgqt0o1raFLlprCe3Ll+B9Bql9xPTVaNbgrT1ZUZz5JvTpYjHPXPN4Y3PluDL230/ivTL6+qqnb0K/PUm03hYaz9p2t9YaVWqXNWHHUJxqTlJUnTrdG28dcdydfo+STzHPUg5l4Y8vAjNisxAKABcBEKAyAGQjBhkIgCqyDIIaAAqBCkIsgwgQjQAwRQFIWAUg6hKpckQKwoCAAAFa0MuxiCCggKmKAAKAAA7BAIqCZB3CqAAmgBMgUAA0AAAAA0GQTIUBSBNANwFCkIVFI2AQMkyAGgBAmgAGGRmIAXFQAI0gACgAIDHYpACC6gAUgBWbFRSDJTFBCjUUgATQIAqxSAAxQQEGSIQpTFBMjIXFBMlCYAEYRdgQZAoGQAIMgEUABQEDBikICCjJAFMghewQAAQBBkmEGwCFaAUgUABFRsowBQABAAADAAAYABQAyAi5wCFKioECAyIMgMhDIhRCgmSNRQQAUAZAAAC5IBkC5IAAABQ7lIXIPQAQgIAACFCCagwUoRBnYdSPYKEyOoBhkpARcCkAXAAdQqkObpGm1tVupW9DGY05Tk32wtvreEcLdbNNNbNPqiAAygQuGQYAAAAAAAbAAAAAAAgXJAVMUAjYGWRkxLkIoSJkZKKQoCoAAKQAAMAAUAAAChLUIUBUMiAUUgLsE1ACMpi5JkgIuKQACkAJVAAQAAFU5mlaXcarX9TbSpRfeVSeMfDqzhhPlaa2a3TXZgepaDo1DRrV06bc6s96tR/S93kdLxJwmrmrVvtPnCnUl7VSlN8sW/FPsODeIKlyp2WoVXKdOLnTqT6uK6p+LR87xBrlxq93NKco2aeKdJbJrxfi2Z96OqnCUJyhJLmi8PDT396MRgpoQFIUgACBkAAAMjIAAMAAnkCAUiBQ7jYdRgGAwA+gSnUERRUC5IhlFguQTqUACAClMQBlkGJcoVFGRkjYguRkx3G5VXIyQBFyRsFMqgABEKgAoAAuAA6CgABgAAgFICjKE5U5qUJOMlneLw99n9jZigCAAAP/9k=" alt="Logo Proyecto Teo" class="cover-logo" />
+      <div>
+        <div class="cover-brand">Proyecto Teo &amp; Teo Cat Café</div>
+        <div class="cover-subbrand">Rescate, acogida y adopción responsable de felinos</div>
+      </div>
+    </div>
+
+    <div class="cover-mid">
+      <div class="cover-badge">Documentación Oficial para Entrega al Local</div>
+      <h1 class="cover-title">Manual de Usuario</h1>
+      <p class="cover-desc">
+        Guía completa y práctica en lenguaje sencillo para el personal administrativo del café,
+        visitantes y familias adoptantes. Incluye recorridos paso a paso, capturas reales del sistema,
+        reglas operativas, preguntas frecuentes y glosario.
+      </p>
+    </div>
+
+    <div class="cover-meta">
+      <div><strong>Versión</strong>1.0 (Entrega Final)</div>
+      <div><strong>Fecha de emisión</strong>Diciembre 2026</div>
+      <div><strong>Alcance</strong>Portal Público + Panel Administrativo</div>
+    </div>
+  </section>
+
+  <!-- ÍNDICE Y CONTROL -->
+  <section class="toc-page">
+    <h2 class="toc-title">Contenido del Manual</h2>
+    <div class="toc-grid">
+      <div class="toc-group">
+        <h4>Introducción y Referencia Base</h4>
+        <ul>
+          <li>1. Introducción y Bienvenida</li>
+          <li>2. Primeros Pasos y Acceso al Sistema</li>
+          <li>3. Guía Visual de Estados y Etiquetas</li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <h4>Parte II — Visitantes y Adoptantes</h4>
+        <ul>
+          <li>13. Explorar la Web y el Catálogo de Gatitos</li>
+          <li>14. Crear Cuenta e Iniciar Sesión</li>
+          <li>15. Cómo Reservar una Visita a la Sala</li>
+          <li>16. Cómo Postular para Adoptar (4 Pasos)</li>
+          <li>17. Uso de "Mi Perfil", Carnet y Bitácora</li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <h4>Parte I — Personal del Local (Admin)</h4>
+        <ul>
+          <li>4. Panel de Inicio, KPIs y Campana de Alertas</li>
+          <li>5. Alta de Nuevos Felinos</li>
+          <li>6. Registro de Ingresos y Procedencia</li>
+          <li>7. Historial Clínico, Vacunas y Excel</li>
+          <li>8. Alertas Sanitarias Preventivas</li>
+          <li>9. Horarios de Visita y Control de Aforo</li>
+          <li>10. Postulaciones y Visitas Domiciliarias</li>
+          <li>11. Adopciones, Contratos PDF y Seguimiento</li>
+          <li>12. Importación Masiva desde Excel (.xlsx)</li>
+        </ul>
+      </div>
+      <div class="toc-group">
+        <h4>Parte III — Seguridad y Soporte</h4>
+        <ul>
+          <li>18. Seguridad y Buenas Prácticas en el Local</li>
+          <li>19. Preguntas Frecuentes (FAQ)</li>
+          <li>20. Solución de Problemas Comunes</li>
+          <li>21. Glosario en Lenguaje Simple</li>
+          <li>22. Contacto y Soporte del Local</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 20px;">Control de Versiones</h3>
+    <table>
+      <thead>
+        <tr><th>Versión</th><th>Fecha</th><th>Descripción</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1.0</strong></td><td>Diciembre 2026</td><td>Versión final integral para entrega al local (Sprints 1 a 4 completos).</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <h2 id="1-introduccion-y-bienvenida" class="chapter-title">1. Introducción y Bienvenida</h2>
+<p>Bienvenido al <strong>Manual de Usuario de Proyecto Teo &amp; Teo Cat Café</strong>. Esta plataforma web fue diseñada para acompañar todo el trabajo diario del café y del refugio: desde que un gatito rescatado llega al local, pasa por sus controles veterinarios y conoce visitantes en la sala, hasta que encuentra una familia definitiva con contrato firmado y seguimiento posterior.</p>
+<p>El sistema está pensado para dos tipos de personas:</p>
+
+    <div class="diagram-box">
+      <div class="diagram-grid">
+        <div class="diag-card diag-public">
+          <div class="diag-title">👥 Visitantes y Adoptantes</div>
+          <ul>
+            <li>Ver catálogo de gatitos disponibles</li>
+            <li>Reservar turnos de visita al café</li>
+            <li>Enviar solicitud de adopción (4 pasos)</li>
+            <li>Consultar Mi Perfil, Carnet PDF y Bitácora</li>
+          </ul>
+        </div>
+        <div class="diag-card diag-admin">
+          <div class="diag-title">🛡️ Personal del Local (Administrador)</div>
+          <ul>
+            <li>Registrar nuevos felinos y su procedencia</li>
+            <li>Control clínico, vacunas y alertas sanitarias</li>
+            <li>Configurar horarios de visita y aforo</li>
+            <li>Evaluar postulaciones y visitas domiciliarias</li>
+            <li>Emitir contratos PDF, carnets y reportes Excel</li>
+          </ul>
+        </div>
+      </div>
+    </div><h2 id="2-primeros-pasos-y-acceso-al-sistema" class="chapter-title">2. Primeros Pasos y Acceso al Sistema</h2>
+<h3>¿Qué necesitas para usar el sistema?</h3>
+<ul>
+<li>Una computadora, laptop, tablet o teléfono celular con acceso a internet.</li>
+<li>Un navegador web actualizado (Google Chrome, Microsoft Edge, Firefox o Safari).</li>
+<li>Para funciones de oficina (descargar reportes o cargar lotes): Microsoft Excel o un lector de archivos <code>.xlsx</code> y visor de documentos PDF.</li>
+</ul>
+<h3>Cómo ingresar</h3>
+<ol>
+<li>Abre tu navegador e ingresa a la dirección web asignada al sistema de <strong>Teo Cat Café</strong>.</li>
+<li>Verás la página principal pública de <strong>Proyecto Teo</strong>.</li>
+<li>Si ya tienes cuenta (como visitante o como personal administrativo), haz clic en el botón <strong>"Iniciar sesión"</strong> ubicado en la esquina superior derecha.</li>
+<li>Escribe tu <strong>correo electrónico</strong> y <strong>contraseña</strong> y presiona <strong>"Iniciar sesión"</strong>:<ul><li>Si eres <strong>Personal Administrativo (<code>ADMIN</code>)</strong>, el sistema te llevará automáticamente al <strong>Panel de administración</strong>.</li><li>Si eres <strong>Visitante / Adoptante (<code>USUARIO</code>)</strong>, te llevará al portal principal donde podrás reservar visitas, postular o revisar <strong>Mi perfil</strong>.</li></ul></li>
+</ol>
+<div class="callout-box"><strong>Nota sobre la sesión:</strong> Por seguridad, tu sesión permanece abierta durante <strong>4 horas</strong>. Si pasa ese tiempo sin actividad o ves que la pantalla te pide volver a entrar, solo inicia sesión nuevamente.</div>
+<h2 id="3-guia-visual-de-estados-y-etiquetas" class="chapter-title">3. Guía Visual de Estados y Etiquetas</h2>
+<p>A lo largo del sistema verás etiquetas de colores que indican en qué etapa se encuentra cada gatito, reserva o solicitud:</p>
+<h3>Estados de un Felino</h3>
+<table><thead><tr><th>Etiqueta</th><th>Significado</th><th>¿Aparece en el catálogo público?</th></tr></thead><tbody><tr><td><strong>En cuarentena</strong></td><td>El gatito acaba de llegar o está en observación/tratamiento médico.</td><td>No (oculto por bioseguridad)</td></tr><tr><td><strong>Disponible</strong></td><td>Está sano, evaluado y listo para recibir solicitudes de adopción.</td><td>Sí</td></tr><tr><td><strong>En adopción</strong></td><td>Tiene una solicitud de adopción activa en evaluación.</td><td>Sí (como referencia) / bloqueado según etapa</td></tr><tr><td><strong>Adoptado</strong></td><td>Ya tiene un propietario legal definitivo y contrato formalizado.</td><td>No (pasa a archivo histórico)</td></tr></tbody></table>
+<h3>Estados de una Reserva de Visita</h3>
+<table><thead><tr><th>Etiqueta</th><th>Significado</th></tr></thead><tbody><tr><td><strong>Confirmada</strong></td><td>El turno quedó reservado correctamente con los cupos descontados.</td></tr><tr><td><strong>Completada</strong></td><td>La visita ya se realizó.</td></tr><tr><td><strong>Cancelada</strong></td><td>La reserva fue anulada y los cupos volvieron a quedar libres.</td></tr><tr><td><strong>No asistió</strong></td><td>El visitante no se presentó en el horario reservado.</td></tr></tbody></table>
+<h3>Estados de una Postulación de Adopción</h3>
+<table><thead><tr><th>Etiqueta</th><th>Significado</th></tr></thead><tbody><tr><td><strong>Pendiente de revisión</strong></td><td>El formulario y los documentos fueron enviados y esperan revisión del personal.</td></tr><tr><td><strong>Visita domiciliaria programada</strong></td><td>El personal ya agendó fecha y hora para inspeccionar el hogar.</td></tr><tr><td><strong>Pendiente de adecuaciones</strong></td><td>Tras la visita, el hogar necesita mejoras (ej. mallas en balcón) dentro de un plazo límite.</td></tr><tr><td><strong>Aprobada</strong></td><td>La visita domiciliaria fue favorable; el caso está listo para formalizar adopción y contrato.</td></tr><tr><td><strong>Adopción formalizada / Finalizada</strong></td><td>El adoptante ya fue vinculado legalmente y el felino pasó a estado <em>Adoptado</em>.</td></tr><tr><td><strong>Rechazada</strong></td><td>El hogar no cumplió los criterios de seguridad; el felino vuelve automáticamente al catálogo.</td></tr><tr><td><strong>Cancelada</strong></td><td>El postulante o la administración dio de baja la solicitud; el felino vuelve al catálogo.</td></tr></tbody></table>
+<div class="part-banner"><h1>PARTE I — GUÍA PARA EL PERSONAL DEL LOCAL (PANEL ADMINISTRATIVO)</h1></div>
+<p>Al iniciar sesión con una cuenta de administrador, accederás al <strong>Panel de administración</strong>. A la izquierda verás el <strong>menú lateral</strong> (que puedes retraer con el botón de la flecha junto al logo para ganar más espacio en pantalla, o abrir desde el botón de menú en celulares) con <strong>9 módulos</strong>:</p>
+<ol>
+<li><strong>Inicio</strong> (Indicadores KPIs, accesos rápidos y tarjetas de felinos)</li>
+<li><strong>Ingresos de gatos</strong></li>
+<li><strong>Felinos</strong> (Alta de nuevos gatos)</li>
+<li><strong>Historial clínico</strong></li>
+<li><strong>Horarios de visita y aforo</strong></li>
+<li><strong>Postulaciones de adopción</strong></li>
+<li><strong>Adopciones y contratos</strong></li>
+<li><strong>Alertas sanitarias</strong></li>
+<li><strong>Importación masiva</strong></li>
+</ol>
+<h2 id="4-panel-de-inicio-indicadores-kpis-y-campana-de-alertas" class="chapter-title">4. Panel de Inicio, Indicadores (KPIs) y Campana de Alertas</h2>
+<p>Al entrar al panel verás el resumen completo de cómo va el café y el refugio en tiempo real.</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/15_admin_inicio_kpis.png" alt="Figura 1: Panel de administración — Indicadores Clave de Gestión (KPIs) y barra superior" />
+        <figcaption>Figura 1: Panel de administración — Indicadores Clave de Gestión (KPIs) y barra superior</figcaption>
+      </figure>
+<h3>Qué puedes hacer aquí</h3>
+<ol>
+<li><strong>Consultar los Indicadores Clave de Gestión (KPIs):</strong><ul><li>Usa los botones de periodo en la parte superior derecha del tablero (<strong>Mensual 30d</strong>, <strong>Trimestral 90d</strong>, <strong>Anual 365d</strong> o <strong>Histórico</strong>) o elige un rango personalizado con las casillas de fecha (<strong>Desde / Hasta</strong>).</li><li>Presiona el botón de actualizar (flecha circular) para refrescar los números al instante.</li><li>Revisa las 4 tarjetas principales: <strong>Población felina actual</strong>, <strong>Adopciones exitosas</strong> (con porcentaje de conversión), <strong>Postulaciones en periodo</strong> y <strong>Ocupación promedio de la sala</strong>.</li><li>Debajo verás el gráfico circular de <strong>Distribución de población felina</strong> (Adoptado, Cuarentena, Disponible), la <strong>Ocupación de visitas por semana</strong> y los <strong>Principales motivos de rechazo en visitas domiciliarias</strong>.</li></ul></li>
+</ol>
+<ol>
+<li><strong>Usar la Campana de Alertas Médicas (siempre visible arriba a la derecha):</strong><ul><li>El botón <strong>"Alertas médicas"</strong> muestra un número en rojo o amarillo cuando hay vacunas, desparasitaciones o castraciones vencidas o próximas a vencer.</li><li>Al hacer clic se despliega el <strong>Semáforo de Alertas Sanitarias</strong> con un resumen rápido de vencidas y próximas (7 días), y un enlace directo <strong>"Ver bandeja completa de alertas"</strong>.</li></ul></li>
+</ol>
+
+      <figure class="figure-card">
+        <img src="./capturas/17_admin_campana_alertas.png" alt="Figura 2: Campana desplegable del Semáforo de Alertas Sanitarias" />
+        <figcaption>Figura 2: Campana desplegable del Semáforo de Alertas Sanitarias</figcaption>
+      </figure>
+<ol>
+<li><strong>Accesos rápidos y Felinos en seguimiento:</strong><ul><li>Si bajas por la página de Inicio, encontrarás tarjetas de acceso directo a <strong>Ingresos de gatos</strong>, <strong>Alta de felinos</strong> e <strong>Historial Clínico</strong>, seguidas de la cuadrícula en vivo de todos los gatitos registrados, donde cada tarjeta tiene dos botones rápidos: <strong>Clínico</strong> (abre su expediente médico) y <strong>Propietario</strong> (abre su ficha administrativa y propietario legal).</li></ul></li>
+</ol>
+
+      <figure class="figure-card">
+        <img src="./capturas/16_admin_inicio_completo.png" alt="Figura 3: Vista completa del Panel de Inicio con accesos rápidos y cuadrícula de felinos" />
+        <figcaption>Figura 3: Vista completa del Panel de Inicio con accesos rápidos y cuadrícula de felinos</figcaption>
+      </figure>
+<h2 id="5-alta-de-nuevos-felinos" class="chapter-title">5. Alta de Nuevos Felinos</h2>
+<p>Usa este módulo cada vez que llegue un gatito nuevo que aún no existe en el sistema.</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/18_admin_alta_felino.png" alt="Figura 4: Formulario de Alta de Felino con previsualización en vivo de la tarjeta" />
+        <figcaption>Figura 4: Formulario de Alta de Felino con previsualización en vivo de la tarjeta</figcaption>
+      </figure>
+<h3>Paso a paso</h3>
+<ol>
+<li>En el menú lateral haz clic en <strong>Felinos</strong>.</li>
+<li>En <strong>Identificación y Estado</strong>:<ul><li>*<em>Código único (\</em>):<strong> Escribe un código (ej. <code>CAT-001</code>) o haz clic en el botón </strong>"Generar"** para que el sistema cree uno automático (<code>CAT-TEO-XXX</code>).</li><li>*<em>Nombre (\</em>):** Nombre del gatito.</li><li>*<em>Estado inicial (\</em>):<strong> Por defecto viene en </strong>Cuarentena*<em> (recomendado para todo rescate recién llegado). También puedes elegir </em>Disponible<em>, </em>En Adopción<em> o </em>Adoptado*.</li><li>*<em>Sexo (\</em>):*<em> </em>Macho<em> o </em>Hembra*.</li></ul></li>
+<li>En <strong>Características Físicas</strong>:<ul><li>Ingresa *<em>Peso (kg) (\</em>)<strong>, </strong>Edad (meses) (\<em>)<strong>, y opcionalmente </strong>Talla</em><em> (</em>Pequeño<em>, </em>Mediano<em>, </em>Grande*), <strong>Temperamento</strong> y <strong>Color de pelaje</strong>.</li></ul></li>
+<li>En <strong>Ficha Pública y Multimedia</strong>:<ul><li>Pega la <strong>URL de la fotografía</strong> (si aún no tienes foto, el sistema mostrará una imagen por defecto) y escribe una breve <strong>Historia / Notas</strong> sobre su personalidad o rescate.</li></ul></li>
+<li>A la derecha verás la <strong>Previsualización de Tarjeta</strong> actualizándose en tiempo real tal como la verán los clientes.</li>
+<li>Haz clic en <strong>"Registrar Felino"</strong>. Al guardarse, aparecerá un botón directo <strong>"Proceder ahora a registrar procedencia / ingreso de este felino"</strong> para completar su acta de llegada.</li>
+</ol>
+<h2 id="6-registro-de-ingresos-y-procedencia" class="chapter-title">6. Registro de Ingresos y Procedencia</h2>
+<p>Este módulo registra <strong>cómo y de dónde</strong> llegó cada gatito al café.</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/19_admin_registrar_ingreso.png" alt="Figura 5: Pantalla de Registro de Ingreso con ficha del felino seleccionado" />
+        <figcaption>Figura 5: Pantalla de Registro de Ingreso con ficha del felino seleccionado</figcaption>
+      </figure>
+<h3>Paso a paso</h3>
+<ol>
+<li>En el menú lateral ve a <strong>Ingresos de gatos</strong>.</li>
+<li>En <strong>1. Felino que ingresa</strong>, despliega la lista *<em>Gato (\</em>)** y elige al felino (si acabas de crearlo en el paso anterior, ya aparecerá seleccionado). A la derecha verás su tarjeta técnica para confirmar que es el gatito correcto.</li>
+<li>En <strong>2. Procedencia</strong>, elige una de las tres opciones:<ul><li><strong>Rescatado:</strong> Rescatado de la calle por el equipo o tras un aviso.</li><li><strong>Fundación:</strong> Derivado por una fundación aliada. <em>Al elegir esta opción, el sistema pedirá obligatoriamente el <strong>Nombre de la institución</strong> y la <strong>Fecha de derivación</strong> (no puede ser futura).</em></li><li><strong>Particular:</strong> Entregado por una persona que ya no puede cuidarlo.</li></ul></li>
+<li>Opcionalmente añade <strong>Observaciones</strong> (estado en que llegó, datos de quien lo trajo, etc.) y presiona <strong>"Registrar ingreso"</strong>.</li>
+</ol>
+<h2 id="7-historial-clinico-vacunas-y-exportacion-a-excel" class="chapter-title">7. Historial Clínico, Vacunas y Exportación a Excel</h2>
+<p>Aquí se lleva el control veterinario completo de cada gatito: cirugías, pruebas virales, tratamientos y carnet de vacunación/desparasitación.</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/20_admin_gestion_clinica.png" alt="Figura 6: Gestión Clínica e Inmunizaciones con filtros y exportación a Excel" />
+        <figcaption>Figura 6: Gestión Clínica e Inmunizaciones con filtros y exportación a Excel</figcaption>
+      </figure>
+<h3>Buscar, filtrar y exportar a Excel</h3>
+<ol>
+<li>En el menú lateral haz clic en <strong>Historial clínico</strong>.</li>
+<li>En la parte superior encontrarás el panel de <strong>Exportación a Excel (.xlsx)</strong>: puedes elegir un rango de fechas (<strong>Fecha de registro Desde / Hasta</strong>) y filtrar por estado (<em>Todos</em>, <em>Disponible</em>, <em>En Adopción</em>, <em>Cuarentena</em>, <em>Adoptado</em>) y hacer clic en <strong>"Exportar a Excel (.xlsx)"</strong> para descargar el reporte clínico.</li>
+<li>Más abajo tienes el <strong>buscador por nombre o código</strong> y el selector de filtros rápidos (<em>Todos los felinos</em>, <em>Sanos</em>, <em>En Tratamiento</em>, <em>Aislamiento</em>, <em>Pendientes de Esterilización</em>, <em>En Cuarentena</em>, <em>Disponibles</em>).</li>
+<li>Haz clic en <strong>"Ver Expediente Clínico"</strong> en la tarjeta del felino que deseas atender.</li>
+</ol>
+<h3>Dentro del Expediente Clínico</h3>
+<p>El expediente muestra arriba un resumen rápido (<strong>Castración</strong>, <strong>Resultado VIF</strong>, <strong>Resultado ViLeF</strong> y <strong>Estado Médico</strong>) y dos pestañas:</p>
+<h4>Pestaña 1: Tratamientos y Cirugías</h4>
+
+      <figure class="figure-card">
+        <img src="./capturas/21_admin_expediente_tratamientos.png" alt="Figura 7: Expediente Clínico — Pestaña de Tratamientos y Cirugías" />
+        <figcaption>Figura 7: Expediente Clínico — Pestaña de Tratamientos y Cirugías</figcaption>
+      </figure>
+<ol>
+<li>Presiona <strong>"Registrar Procedimiento"</strong>.</li>
+<li>Selecciona el <strong>Tipo de Procedimiento</strong> (<em>Castración / Esterilización</em>, <em>Prueba Viral VIF/ViLeF</em>, <em>Tratamiento Farmacológico</em> o <em>Cirugía General</em>), escribe el <strong>Veterinario Responsable</strong>, el <strong>Diagnóstico Clínico</strong> y la <strong>Descripción del Tratamiento</strong>.</li>
+<li>Si corresponde, actualiza los resultados de <strong>VIF / ViLeF</strong> (<em>Negativo</em>, <em>Positivo</em>, <em>Pendiente</em>, <em>No realizado</em>), marca si quedó esterilizado y define el <strong>Estado Médico Resultante</strong> (<em>Sano</em>, <em>En Tratamiento</em>, <em>Aislamiento Crítico</em>).</li>
+<li>Presiona <strong>"Guardar Procedimiento"</strong>.</li>
+</ol>
+<div class="callout-box"><strong>Regla automática de bioseguridad:</strong> Si marcas que el felino está <strong>En Tratamiento</strong>, en <strong>Aislamiento Crítico</strong> o activas la casilla de <strong>cuarentena estricta</strong>, el sistema cambiará automáticamente el estado del gato a <strong>CUARENTENA</strong> y lo ocultará del catálogo público de adopciones hasta que reciba el alta como <em>Sano</em>.</div>
+<h4>Pestaña 2: Carnet de Vacunación y Desparasitación</h4>
+
+      <figure class="figure-card">
+        <img src="./capturas/22_admin_expediente_inmunizaciones.png" alt="Figura 8: Expediente Clínico — Pestaña de Carnet de Vacunación y Desparasitación" />
+        <figcaption>Figura 8: Expediente Clínico — Pestaña de Carnet de Vacunación y Desparasitación</figcaption>
+      </figure>
+<ol>
+<li>Cambia a la pestaña <strong>Carnet de Vacunación y Desparasitación</strong> y presiona <strong>"Registrar Inmunización"</strong>.</li>
+<li>Elige <strong>Vacuna</strong> o <strong>Desparasitación</strong>, escribe o selecciona el <strong>Nombre del Biológico</strong> (sugerencias rápidas: <em>Triple Felina</em>, <em>Rabia</em>, <em>Leucemia Felina</em>, <em>Drontal Gatos</em>, <em>Revolution Plus</em>), la <strong>Fecha de Aplicación</strong> y la <strong>Fecha de Próximo Refuerzo</strong> <em>(debe ser posterior a la de aplicación)</em>.</li>
+<li>Opcionalmente anota el <strong>Lote</strong>, <strong>Veterinario</strong> y <strong>Observaciones</strong>, y haz clic en <strong>"Guardar Inmunización"</strong>.</li>
+</ol>
+<h2 id="8-alertas-sanitarias-preventivas" class="chapter-title">8. Alertas Sanitarias Preventivas</h2>
+<p>Este módulo monitorea automáticamente qué gatitos (tanto en el local como ya adoptados) tienen vacunas, desparasitaciones o castraciones vencidas o próximas a vencer.</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/23_admin_alertas_sanitarias.png" alt="Figura 9: Bandeja de Alertas Sanitarias Preventivas" />
+        <figcaption>Figura 9: Bandeja de Alertas Sanitarias Preventivas</figcaption>
+      </figure>
+<h3>Cómo usar la bandeja</h3>
+<ol>
+<li>En el menú lateral haz clic en <strong>Alertas sanitarias</strong> (o entra desde la campana superior).</li>
+<li>En la parte superior verás el <strong>semáforo</strong> con 3 tarjetas interactivas (puedes hacer clic en cualquiera para filtrar):<ul><li><strong>Total pendientes</strong></li><li><strong>Vencidas (Rojo):</strong> Refuerzos o castraciones cuya fecha objetivo ya pasó.</li><li><strong>Próximas 7 días (Amarillo):</strong> Controles que vencen esta semana.</li></ul></li>
+<li>Usa el buscador (por nombre del gato, código o adoptante) y los botones de categoría (<strong>Todas</strong>, <strong>Vacunas</strong>, <strong>Desparasitaciones</strong>, <strong>Castración</strong>).</li>
+<li>Si el gatito ya fue adoptado, la tarjeta te mostrará el nombre, correo y teléfono del adoptante para poder contactarlo.</li>
+<li>Haz clic en <strong>"Atender en Clínica"</strong> para ir directo al historial clínico; <strong>apenas registres la vacuna, desparasitación o esterilización, la alerta desaparecerá automáticamente de esta bandeja.</strong></li>
+</ol>
+<h2 id="9-horarios-de-visita-y-control-de-aforo" class="chapter-title">9. Horarios de Visita y Control de Aforo</h2>
+<p>Desde aquí defines los días, horarios y la cantidad máxima de personas (aforo) que pueden ingresar por turno a la sala de gatos.</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/24_admin_horarios_aforo.png" alt="Figura 10: Módulo de Horarios de visita y aforo" />
+        <figcaption>Figura 10: Módulo de Horarios de visita y aforo</figcaption>
+      </figure>
+<h3>Crear o editar un turno</h3>
+<ol>
+<li>En el menú lateral entra a <strong>Horarios de visita y aforo</strong>.</li>
+<li>Arriba verás 3 contadores resumen: <strong>Total franjas</strong>, <strong>Habilitadas</strong> y <strong>Bloqueadas</strong>.</li>
+<li>Para añadir un horario, haz clic en <strong>"Nueva franja"</strong> (o en <strong>"Añadir turno"</strong> dentro de un día específico).</li>
+<li>En la ventana emergente, elige el <strong>Día de la semana</strong>, <strong>Hora de inicio</strong>, <strong>Hora de fin</strong> y el <strong>Aforo máximo</strong> (por ejemplo, <code>8</code> personas).</li>
+</ol>
+
+      <figure class="figure-card">
+        <img src="./capturas/25_admin_modal_franja.png" alt="Figura 11: Ventana para crear o editar una franja horaria" />
+        <figcaption>Figura 11: Ventana para crear o editar una franja horaria</figcaption>
+      </figure>
+<ol>
+<li><strong>Validación automática:</strong> El sistema no te permitirá guardar un horario que se cruce (solape) con otro turno activo del mismo día, ni una hora de fin igual o menor a la de inicio.</li>
+</ol>
+<h3>Bloquear o habilitar rápidamente un turno</h3>
+<ul>
+<li>Si un día el local cerrará por limpieza, evento o jornada veterinaria, haz clic en <strong>"Bloquear"</strong> en la tarjeta del turno.</li>
+<li>Puedes indicar un <strong>Motivo del bloqueo</strong> (ej. <em>"Jornada veterinaria"</em>), el cual verán los clientes en el calendario público para saber por qué no está disponible ese horario. Cuando vuelva a operar, haz clic en <strong>"Habilitar"</strong>.</li>
+</ul>
+<h2 id="10-postulaciones-de-adopcion-y-visitas-domiciliarias" class="chapter-title">10. Postulaciones de Adopción y Visitas Domiciliarias</h2>
+<p>Aquí gestionas todo el proceso desde que un cliente envía su solicitud hasta que se aprueba su hogar.</p>
+
+  <div class="diagram-box">
+    <div class="flow-steps">
+      <div class="flow-step"><span>1</span>Solicitud recibida</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span>2</span>Revisar docs cifrados</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span>3</span>Visita domiciliaria</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step flow-ok"><span>4</span>Dictamen: Aprobada → Contrato PDF</div>
+    </div>
+    <p class="flow-note">Si el dictamen es <strong>Pendiente de adecuaciones</strong>, el postulante sube fotos de las mejoras dentro del plazo. Si es <strong>Rechazada</strong>, el felino vuelve al catálogo.</p>
+  </div><h3>Bandeja de solicitudes y Agenda de visitas</h3>
+
+      <figure class="figure-card">
+        <img src="./capturas/26_admin_bandeja_postulaciones.png" alt="Figura 12: Bandeja de postulaciones de adopción" />
+        <figcaption>Figura 12: Bandeja de postulaciones de adopción</figcaption>
+      </figure>
+<ol>
+<li>En el menú lateral haz clic en <strong>Postulaciones de adopción</strong>.</li>
+<li>Verás dos pestañas: <strong>Solicitudes de adopción</strong> (con filtros por nombre/código del felino y fecha de envío) y <strong>Agenda de visitas domiciliarias</strong> (para ver todas las visitas programadas ordenadas por fecha).</li>
+<li>Haz clic en <strong>"Ver expediente"</strong> en cualquier fila para abrir el detalle completo.</li>
+</ol>
+<h3>Revisar el expediente y los documentos confidenciales</h3>
+
+      <figure class="figure-card">
+        <img src="./capturas/27_admin_expediente_postulacion.png" alt="Figura 13: Expediente completo de una postulación de adopción" />
+        <figcaption>Figura 13: Expediente completo de una postulación de adopción</figcaption>
+      </figure>
+<p>Dentro del expediente (en <strong>Modo lectura</strong> para garantizar que nadie altere las respuestas originales del postulante) verás 5 secciones:</p>
+<ol>
+<li><strong>Información del postulante:</strong> Correo, teléfono, presupuesto mensual declarado y dirección.</li>
+<li><strong>Cuestionario de vivienda y tenencia responsable:</strong> Respuestas sobre mallas de protección, permiso del propietario, compromiso, otros animales y horas que el gato estaría solo.</li>
+<li><strong>Documentación adjunta (Visor Seguro):</strong> Los 3 documentos obligatorios (<em>Cédula de identidad</em>, <em>Factura de servicio básico</em> y <em>Croquis del domicilio</em>). Haz clic en <strong>"Visualizar documento"</strong> para abrirlos en el visor protegido dentro de la misma pantalla (los archivos están cifrados y no tienen enlaces públicos).</li>
+<li><strong>Evaluación domiciliaria y habilitación de contrato:</strong><ul><li>Si la documentación está completa (<code>3/3</code>), presiona <strong>"Programar visita"</strong> en la barra superior, elige fecha, hora de inicio/fin, confirma la dirección y guarda.</li><li>Una vez realizada la inspección en la casa del postulante, haz clic en <strong>"Emitir dictamen"</strong> (o <strong>"Actualizar dictamen"</strong>).</li></ul></li>
+</ol>
+
+      <figure class="figure-card">
+        <img src="./capturas/28_admin_modal_dictamen.png" alt="Figura 14: Modal para emitir dictamen de visita domiciliaria con lista de chequeo" />
+        <figcaption>Figura 14: Modal para emitir dictamen de visita domiciliaria con lista de chequeo</figcaption>
+      </figure>
+<ol>
+<li><strong>Opciones al emitir el dictamen:</strong><ul><li>Marca la lista de chequeo (<strong>Mallas instaladas</strong>, <strong>Balcones seguros</strong>, <strong>Espacio adecuado</strong>).</li><li>Elige el resultado:</li><li><strong>Aprobada:</strong> Habilita de inmediato la formalización de adopción y el contrato PDF.</li><li><strong>Pendiente de adecuaciones:</strong> Define un plazo en días (por defecto 7 días) y explica qué mejoras debe hacer. El postulante podrá subir enlaces de fotos desde <em>Mi Perfil</em> y tú las verás en el expediente para volver a dictaminar.</li><li><strong>Rechazada:</strong> Rechaza la solicitud y devuelve automáticamente al felino al catálogo público.</li><li>Escribe las <strong>Observaciones de la evaluación</strong> (obligatorio) y guarda.</li></ul></li>
+<li><strong>Cancelar solicitud (Dar de baja):</strong> Si en cualquier momento previo a la formalización el postulante desiste o incumple requisitos, puedes usar <strong>"Cancelar solicitud"</strong>, indicar el motivo obligatorio y el sistema registrará quién y cuándo canceló, liberando al gatito al catálogo.</li>
+</ol>
+<h2 id="11-adopciones-formales-contratos-pdf-carnet-medico-y-seguimiento" class="chapter-title">11. Adopciones Formales, Contratos PDF, Carnet Médico y Seguimiento</h2>
+<p>Una vez que una postulación tiene dictamen <strong>APROBADA</strong>, en la <strong>Sección 5 del expediente</strong> aparecerá el botón verde <strong>"Confirmar Adopción Definitiva"</strong>.</p>
+<ul>
+<li>Al presionarlo (puedes añadir <em>Observaciones de entrega</em>, ej. <em>"Entregado con transportadora"</em>), el sistema vincula al adoptante como <strong>Propietario Legal Vigente</strong>, cambia el estado del felino a <strong>ADOPTADO</strong> y habilita la emisión del contrato.</li>
+</ul>
+<h3>Directorio de Adoptantes y Contratos</h3>
+<p>En el menú lateral entra a <strong>Adopciones y contratos</strong> para gestionar todas las adopciones formalizadas:</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/29_admin_directorio_adoptantes.png" alt="Figura 15: Directorio de Adoptantes y Contratos con exportación Excel y acciones" />
+        <figcaption>Figura 15: Directorio de Adoptantes y Contratos con exportación Excel y acciones</figcaption>
+      </figure>
+<p>Desde aquí puedes:</p>
+<ol>
+<li><strong>Filtrar y buscar:</strong> Busca por nombre del adoptante, correo, nombre del felino o código; filtra por estado del contrato (<strong>Todos</strong>, <strong>Firma pendiente</strong>, <strong>Firmados</strong>).</li>
+<li><strong>Exportar a Excel (.xlsx):</strong> Descarga el reporte de adopciones por rango de fechas y estado.</li>
+<li><strong>Generar / Descargar Contrato PDF:</strong> Descarga el contrato legal autocompletado con todos los datos del adoptante, del gatito y las cláusulas de tenencia responsable para imprimirlo y firmarlo en el local.</li>
+<li><strong>Subir contrato firmado:</strong> Una vez firmado, adjunta el archivo escaneado (PDF o imagen PNG/JPG/WEBP) o pega su enlace y presiona <strong>"Subir firmado"</strong>. La tarjeta cambiará de <em>Firma pendiente</em> a <strong>Contrato firmado</strong>.</li>
+<li><strong>Ver Carnet Sanitario PDF:</strong> Abre la vista previa oficial del carnet médico del gatito (castración, VIF/ViLeF, vacunas y desparasitaciones) y permite descargarlo en PDF.</li>
+<li><strong>Seguimiento Post-Adopción:</strong> Abre la bitácora donde el adoptante sube reportes y fotos de cómo se adapta el gatito. Como administrador puedes revisar cada reporte y <strong>calificarlo</strong> (<em>Excelente</em>, <em>Bueno</em>, <em>Requiere atención</em> o <em>Crítico</em>).</li>
+</ol>
+<h2 id="12-importacion-masiva-desde-excel-xlsx" class="chapter-title">12. Importación Masiva desde Excel (.xlsx)</h2>
+<p>Si necesitas cargar muchos gatitos de golpe (por ejemplo, un registro histórico que llevaban en hojas de cálculo), usa <strong>Importación masiva</strong> en el menú lateral.</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/30_admin_importacion_masiva.png" alt="Figura 16: Pantalla de Importación Masiva de Felinos desde Excel" />
+        <figcaption>Figura 16: Pantalla de Importación Masiva de Felinos desde Excel</figcaption>
+      </figure>
+<h3>Paso a paso</h3>
+<ol>
+<li>Haz clic en <strong>"Descargar Plantilla Oficial (.xlsx)"</strong> para obtener el archivo con las columnas exactas.</li>
+<li>Llena tu archivo en Excel respetando los encabezados. Las columnas <strong>obligatorias</strong> son:<ul><li><code>codigo_felino</code> (único, no repetido)</li><li><code>nombre</code></li><li><code>peso</code> (número mayor a <code>0</code>)</li><li><code>edad_meses</code> (entero mayor a <code>0</code>)</li></ul></li>
+<li>Arrastra el archivo <code>.xlsx</code> (máximo 10 MB) al recuadro de carga o haz clic para seleccionarlo.</li>
+<li>Presiona <strong>"Validar y Procesar Lote"</strong>.<ul><li><strong>Carga segura (todo o nada):</strong> Si una fila tiene un error (por ejemplo, un código repetido o un peso inválido), el sistema <strong>no guarda datos a medias</strong>; en cambio, te mostrará una tabla exacta indicando el número de fila, columna y motivo para que lo corrijas y vuelvas a subir el archivo.</li></ul></li>
+</ol>
+<div class="part-banner"><h1>PARTE II — GUÍA PARA VISITANTES Y ADOPTANTES (PORTAL PÚBLICO)</h1></div>
+<p>Esta sección explica todo lo que ven y pueden hacer los clientes, visitantes y personas interesadas en adoptar.</p>
+<h2 id="13-explorar-la-web-y-el-catalogo-de-gatitos" class="chapter-title">13. Explorar la Web y el Catálogo de Gatitos</h2>
+<p>Al entrar a la web pública verás en la barra superior tres accesos principales: <strong>Inicio</strong>, <strong>Adopta</strong> y <strong>Visita</strong>, además del botón <strong>Iniciar sesión</strong> (o tu nombre si ya ingresaste).</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/01_inicio_publico.png" alt="Figura 17: Página de Inicio pública de Proyecto Teo &amp; Teo Cat Café" />
+        <figcaption>Figura 17: Página de Inicio pública de Proyecto Teo &amp; Teo Cat Café</figcaption>
+      </figure>
+<ol>
+<li>Haz clic en <strong>Adopta</strong> (o en <strong>"Ver gatitos disponibles"</strong>) para abrir el <strong>Catálogo de Felinos</strong>.</li>
+<li>Usa el buscador superior para filtrar por <strong>nombre, código, temperamento o color de pelaje</strong> (ej. <em>"Cariñoso"</em>, <em>"Naranja"</em>).</li>
+<li>En cada tarjeta verás su foto, código, estado (<em>Disponible</em> o <em>En adopción</em>), edad, peso, talla, temperamento y su historia.</li>
+<li>Cuando encuentres al gatito que quieres adoptar, presiona <strong>"Quiero Adoptar"</strong>. <em>(Si aún no has iniciado sesión, el sistema te pedirá entrar o crear una cuenta antes de llenar el formulario).</em></li>
+</ol>
+
+      <figure class="figure-card">
+        <img src="./capturas/02_catalogo_felinos.png" alt="Figura 18: Catálogo público de felinos disponibles para adopción" />
+        <figcaption>Figura 18: Catálogo público de felinos disponibles para adopción</figcaption>
+      </figure>
+<h2 id="14-crear-cuenta-e-iniciar-sesion" class="chapter-title">14. Crear Cuenta e Iniciar Sesión</h2>
+<h3>Crear una cuenta nueva</h3>
+<ol>
+<li>En la pantalla de acceso haz clic en <strong>"Regístrate aquí"</strong> (o entra a <code>/register</code>).</li>
+<li>Completa tu <strong>Nombre completo</strong>, <strong>Correo electrónico</strong>, una <strong>Contraseña</strong> (mínimo 6 caracteres) y <strong>Confirma tu contraseña</strong>.</li>
+<li>Haz clic en <strong>"Crear cuenta"</strong> e ingresarás automáticamente.</li>
+</ol>
+
+      <figure class="figure-card">
+        <img src="./capturas/03_registro_cuenta.png" alt="Figura 19: Formulario de creación de cuenta" />
+        <figcaption>Figura 19: Formulario de creación de cuenta</figcaption>
+      </figure>
+<h3>Iniciar sesión</h3>
+<ol>
+<li>Haz clic en <strong>"Iniciar sesión"</strong> en la barra superior.</li>
+<li>Ingresa tu correo y contraseña (puedes usar el ícono del ojo para verificar lo que escribiste) y presiona <strong>"Iniciar sesión"</strong>.</li>
+</ol>
+
+      <figure class="figure-card">
+        <img src="./capturas/04_iniciar_sesion.png" alt="Figura 20: Pantalla de inicio de sesión" />
+        <figcaption>Figura 20: Pantalla de inicio de sesión</figcaption>
+      </figure>
+<h2 id="15-como-reservar-una-visita-a-la-sala-de-gatos" class="chapter-title">15. Cómo Reservar una Visita a la Sala de Gatos</h2>
+<p>Para compartir un café y conocer a los gatitos en persona:</p>
+<ol>
+<li>Haz clic en <strong>Visita</strong> en el menú superior.</li>
+<li>En el <strong>calendario de la izquierda</strong>, selecciona el día que deseas ir <em>(los días pasados aparecen deshabilitados)</em>.</li>
+<li>A la derecha aparecerán los turnos de ese día con su estado:<ul><li><strong>Disponible</strong> (muestra cuántos cupos quedan de su aforo máximo).</li><li><strong>Agotado</strong> (sin cupos disponibles).</li><li><strong>Bloqueado</strong> (turno cerrado temporalmente, mostrando el motivo).</li></ul></li>
+</ol>
+
+      <figure class="figure-card">
+        <img src="./capturas/05_reservar_visita_calendario.png" alt="Figura 21: Calendario y selección de turnos para reservar visita" />
+        <figcaption>Figura 21: Calendario y selección de turnos para reservar visita</figcaption>
+      </figure>
+<ol>
+<li>Haz clic en un turno <strong>Disponible</strong>, elige la <strong>Cantidad de personas</strong> que asistirán (hasta el máximo de cupos libres en ese turno) y presiona <strong>"Continuar con la reserva"</strong>. <em>(Si no has iniciado sesión, verás un botón rápido para hacerlo ahí mismo).</em></li>
+<li>Revisa el <strong>Resumen de tu reserva</strong> (fecha, horario y cantidad de visitantes) y presiona <strong>"Confirmar reserva"</strong>.</li>
+</ol>
+
+      <figure class="figure-card">
+        <img src="./capturas/06_reservar_visita_resumen.png" alt="Figura 22: Resumen previo a confirmar la reserva de visita" />
+        <figcaption>Figura 22: Resumen previo a confirmar la reserva de visita</figcaption>
+      </figure>
+<h2 id="16-como-postular-para-adoptar-asistente-de-4-pasos" class="chapter-title">16. Cómo Postular para Adoptar (Asistente de 4 Pasos)</h2>
+<p>Antes de empezar, ten a la mano en formato <strong>PDF, JPG o PNG</strong> (máximo <strong>5 MB</strong> cada archivo):</p>
+<ol>
+<li>Foto o escaneo legible de tu <strong>Cédula de identidad</strong> (ambos lados).</li>
+<li><strong>Factura reciente de servicio básico</strong> (luz, agua o gas) donde figure tu dirección.</li>
+<li><strong>Croquis o mapa</strong> de ubicación de tu domicilio.</li>
+</ol>
+<h3>Paso 1: Datos del postulante</h3>
+<p>Ingresa tu <strong>Presupuesto mensual destinado (Bs.)</strong> para alimentación, arena y controles veterinarios, tu <strong>Teléfono de contacto</strong> y la <strong>Dirección completa de tu domicilio</strong>. Presiona <strong>"Siguiente"</strong>.</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/07_postulacion_paso1_datos.png" alt="Figura 23: Postulación a adopción — Paso 1 (Datos del postulante)" />
+        <figcaption>Figura 23: Postulación a adopción — Paso 1 (Datos del postulante)</figcaption>
+      </figure>
+<h3>Paso 2: Vivienda y tenencia responsable</h3>
+<p>Responde <strong>Sí</strong> o <strong>No</strong> a las tres preguntas obligatorias de seguridad:</p>
+<ul>
+<li>¿La vivienda cuenta con mallas de protección en ventanas y balcones?</li>
+<li>¿Cuenta con permiso del propietario (o reglamento del edificio) para tener mascotas?</li>
+<li>¿Se compromete a una tenencia responsable (esterilización, vacunas y no abandono)?</li>
+</ul>
+<p>Opcionalmente indica si tienes otros animales en casa y cuántas horas al día estaría solo el gatito. Presiona <strong>"Siguiente"</strong>.</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/08_postulacion_paso2_vivienda.png" alt="Figura 24: Postulación a adopción — Paso 2 (Vivienda y tenencia responsable)" />
+        <figcaption>Figura 24: Postulación a adopción — Paso 2 (Vivienda y tenencia responsable)</figcaption>
+      </figure>
+<h3>Paso 3: Carga de documentos de respaldo</h3>
+<p>Arrastra o haz clic en cada recuadro para subir tu <strong>Cédula de identidad</strong>, <strong>Comprobante de servicios básicos</strong> y <strong>Croquis del domicilio</strong> (verás el badge verde <strong>Cargado</strong> cuando cada archivo sea aceptado). Presiona <strong>"Siguiente"</strong>.</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/09_postulacion_paso3_documentos.png" alt="Figura 25: Postulación a adopción — Paso 3 (Carga de documentos de respaldo)" />
+        <figcaption>Figura 25: Postulación a adopción — Paso 3 (Carga de documentos de respaldo)</figcaption>
+      </figure>
+<h3>Paso 4: Revisión y confirmación</h3>
+<p>Verifica que todos tus datos, respuestas y los 3 archivos adjuntos sean correctos. Presiona <strong>"Confirmar y enviar postulación"</strong>.</p>
+<div class="callout-box"><strong>Importante:</strong> Una vez enviada, la solicitud queda cerrada y no admite cambios posteriores para proteger la transparencia del proceso.</div>
+
+      <figure class="figure-card">
+        <img src="./capturas/10_postulacion_paso4_revision.png" alt="Figura 26: Postulación a adopción — Paso 4 (Revisión y confirmación)" />
+        <figcaption>Figura 26: Postulación a adopción — Paso 4 (Revisión y confirmación)</figcaption>
+      </figure>
+<h2 id="17-uso-de-mi-perfil-reservas-postulaciones-carnet-y-seguimiento" class="chapter-title">17. Uso de "Mi Perfil" (Reservas, Postulaciones, Carnet y Seguimiento)</h2>
+<p>Al iniciar sesión, haz clic en tu nombre en la esquina superior derecha para entrar a <strong>Mi perfil</strong>, organizado en <strong>3 pestañas</strong>:</p>
+<h3>1. Pestaña "Mis reservas"</h3>
+<p>Muestra todas tus visitas agendadas con fecha, horario, número de personas y estado (<em>Confirmada</em>, <em>Completada</em>, <em>Cancelada</em>, <em>No asistió</em>).</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/11_mi_perfil_reservas.png" alt="Figura 27: Mi Perfil — Pestaña Mis reservas" />
+        <figcaption>Figura 27: Mi Perfil — Pestaña Mis reservas</figcaption>
+      </figure>
+<h3>2. Pestaña "Mis postulaciones"</h3>
+<p>Muestra el estado actual de cada solicitud de adopción enviada:</p>
+<ul>
+<li>Si la administración marcó tu solicitud como <strong>Pendiente de adecuaciones</strong>, dentro de la tarjeta verás las observaciones, la <strong>fecha límite</strong> y un recuadro para <strong>agregar enlaces (URLs) de fotografías</strong> demostrando las mejoras realizadas antes de que venza el plazo.</li>
+<li>Si fue <strong>Rechazada</strong> o <strong>Cancelada</strong>, verás el motivo registrado.</li>
+<li>Mientras la solicitud esté en <em>Pendiente de revisión</em> o <em>Aprobada</em> (antes de formalizarse), puedes presionar <strong>"Cancelar solicitud"</strong> indicando el motivo; el gatito volverá a quedar disponible para otras familias.</li>
+</ul>
+
+      <figure class="figure-card">
+        <img src="./capturas/12_mi_perfil_postulaciones.png" alt="Figura 28: Mi Perfil — Pestaña Mis postulaciones" />
+        <figcaption>Figura 28: Mi Perfil — Pestaña Mis postulaciones</figcaption>
+      </figure>
+<h3>3. Pestaña "Mis adopciones" (Carnet Médico y Bitácora)</h3>
+<p>Cuando tu adopción sea formalizada, aparecerán aquí los gatitos que adoptaste con dos herramientas exclusivas:</p>
+
+      <figure class="figure-card">
+        <img src="./capturas/12b_mi_perfil_adopciones.png" alt="Figura 29: Mi Perfil — Pestaña Mis adopciones con acceso a Carnet y Bitácora" />
+        <figcaption>Figura 29: Mi Perfil — Pestaña Mis adopciones con acceso a Carnet y Bitácora</figcaption>
+      </figure>
+<ul>
+<li><strong>Carnet Médico:</strong> Muestra el documento sanitario oficial de tu gato (estado de castración, descarte VIF/ViLeF, vacunas aplicadas, desparasitaciones y recomendaciones) y el botón <strong>"Descargar Carnet PDF"</strong> para guardarlo o llevarlo al veterinario.</li>
+</ul>
+
+      <figure class="figure-card">
+        <img src="./capturas/13_mi_perfil_carnet_medico.png" alt="Figura 30: Vista previa y descarga del Carnet Médico Oficial en PDF" />
+        <figcaption>Figura 30: Vista previa y descarga del Carnet Médico Oficial en PDF</figcaption>
+      </figure>
+<ul>
+<li><strong>Bitácora de Seguimiento:</strong> Permite enviar reportes periódicos de cómo se adapta tu gatito (observaciones, peso actual en kg, estado de adaptación y fotografía opcional) para que el equipo de Teo Cat Café realice el seguimiento y los califique.</li>
+</ul>
+
+      <figure class="figure-card">
+        <img src="./capturas/14_mi_perfil_bitacora_seguimiento.png" alt="Figura 31: Bitácora de Seguimiento Post-Adopción" />
+        <figcaption>Figura 31: Bitácora de Seguimiento Post-Adopción</figcaption>
+      </figure>
+<div class="part-banner"><h1>PARTE III — REFERENCIA, SEGURIDAD Y SOPORTE</h1></div>
+<h2 id="18-seguridad-y-buenas-practicas-en-el-local" class="chapter-title">18. Seguridad y Buenas Prácticas en el Local</h2>
+<ul>
+<li><strong>No compartas la cuenta de administrador:</strong> Cada persona responsable debe cerrar sesión (<strong>"Cerrar sesión"</strong> al final del menú lateral) si deja libre la computadora de recepción.</li>
+<li><strong>Confidencialidad de documentos:</strong> Las cédulas de identidad, facturas y croquis de los postulantes están cifrados y solo pueden verse dentro del <strong>Visor Seguro</strong> del expediente. Evita tomar capturas o reenviar documentos personales por medios no autorizados.</li>
+<li><strong>Respaldo de contratos:</strong> Siempre imprime dos copias del Contrato Legal PDF al entregar al gatito, hazlas firmar por el adoptante y sube inmediatamente la foto o escaneo al sistema para que quede marcado como <strong>Contrato firmado</strong>.</li>
+</ul>
+<h2 id="19-preguntas-frecuentes-faq" class="chapter-title">19. Preguntas Frecuentes (FAQ)</h2>
+<ol>
+<li><strong>¿Por qué registré un gato y no aparece en el catálogo público?</strong>  <br/><span class="sub-note">Porque por defecto todo gato nuevo se crea en estado <strong>Cuarentena</strong> (o pasó a Cuarentena por un tratamiento/aislamiento clínico). Solo los gatos en estado <strong>Disponible</strong> o <strong>En Adopción</strong> aparecen en el catálogo público.</span></li>
+</ol>
+<ol>
+<li><strong>¿Cómo saco a un gato de Cuarentena cuando ya está sano?</strong>  <br/><span class="sub-note">Entra a <strong>Historial clínico</strong> → <strong>Ver Expediente Clínico</strong> → <strong>Registrar Procedimiento</strong>, registra su control/alta médica seleccionando <strong>Estado Médico Resultante: Sano</strong> (sin marcar aislamiento) y asegúrate de que su estado pase a <strong>Disponible</strong>.</span></li>
+</ol>
+<ol>
+<li><strong>¿Por qué no puedo descargar o confirmar el contrato definitivo de una postulación?</strong>  <br/><span class="sub-note">El sistema bloquea la formalización hasta que la postulación tenga una <strong>visita domiciliaria programada</strong> cuyo dictamen haya sido marcado como <strong>APROBADA</strong>.</span></li>
+</ol>
+<ol>
+<li><strong>¿Qué pasa si un postulante cancela su solicitud o se le rechaza la visita?</strong>  <br/><span class="sub-note">La solicitud se cierra con el motivo registrado y el gatito vuelve automáticamente al catálogo como disponible para que otra familia pueda postular.</span></li>
+</ol>
+<ol>
+<li><strong>Un cliente dice que no puede elegir un día u horario en "Visita", ¿por qué?</strong>  <br/><span class="sub-note">Puede ser que: (a) sea una fecha pasada, (b) ese día no tenga franjas creadas en <strong>Horarios de visita y aforo</strong>, (c) la franja esté marcada como <strong>Bloqueada</strong>, o (d) ya se hayan agotado todos los cupos del aforo.</span></li>
+</ol>
+<ol>
+<li><strong>¿Puede un cliente reservar dos veces el mismo turno en la misma fecha?</strong>  <br/><span class="sub-note">No. El sistema permite una reserva por usuario en la misma franja y fecha.</span></li>
+</ol>
+<ol>
+<li><strong>¿Qué tamaño y formato deben tener los documentos de postulación?</strong>  <br/><span class="sub-note">PDF, JPG o PNG, de máximo <strong>5 MB</strong> cada archivo.</span></li>
+</ol>
+<ol>
+<li><strong>¿Por qué la Importación Masiva en Excel rechazó todo mi archivo por un solo error?</strong>  <br/><span class="sub-note">Por seguridad ("todo o nada"), si una fila tiene datos faltantes o un código duplicado, el sistema evita cargar información incompleta. Corrige únicamente las filas indicadas en la tabla de errores y vuelve a subir el archivo.</span></li>
+</ol>
+<ol>
+<li><strong>¿Cómo desaparece una alerta médica de la bandeja de Alertas Sanitarias?</strong>  <br/><span class="sub-note">Se resuelve automáticamente al registrar la vacuna de refuerzo, desparasitación o procedimiento de esterilización en el <strong>Historial Clínico</strong> de ese felino.</span></li>
+</ol>
+<ol>
+<li><strong>¿Dónde descarga el adoptante el Carnet Médico de su gato?</strong>  <br/><span class="sub-note">Iniciando sesión en su cuenta → <strong>Mi perfil</strong> → pestaña <strong>Mis adopciones</strong> → botón de <strong>Carnet Médico</strong> → <strong>"Descargar Carnet PDF"</strong>.</span></li>
+</ol>
+<h2 id="20-solucion-de-problemas-comunes" class="chapter-title">20. Solución de Problemas Comunes</h2>
+<table><thead><tr><th>Situación o mensaje en pantalla</th><th>Causa probable</th><th>Qué hacer</th></tr></thead><tbody><tr><td><strong>"Credenciales inválidas"</strong> al iniciar sesión</td><td>Correo mal escrito o contraseña incorrecta (mayúsculas/minúsculas).</td><td>Verifica el correo y usa el ícono del ojo para revisar la contraseña.</td></tr><tr><td><strong>La página pide iniciar sesión de nuevo</strong></td><td>Pasaron más de 4 horas desde el último ingreso o se cerró la sesión.</td><td>Inicia sesión nuevamente; tus datos guardados siguen intactos.</td></tr><tr><td><strong>"El horario se solapa con otra franja activa"</strong></td><td>Intentas crear o habilitar un turno que se cruza con otro del mismo día.</td><td>Ajusta la hora de inicio/fin o bloquea el turno anterior primero.</td></tr><tr><td><strong>"Formato no válido" o "Excede 5 MB"</strong> al subir docs</td><td>El archivo es Word, HEIC o pesa demasiado.</td><td>Conviértelo a PDF, JPG o PNG y comprímelo a menos de 5 MB.</td></tr><tr><td><strong>No aparece el botón "Confirmar Adopción Definitiva"</strong></td><td>Falta el dictamen domiciliario <strong>APROBADA</strong> o la documentación no está 3/3.</td><td>Revisa la Sección 4 del expediente y emite el dictamen <em>Aprobada</em>.</td></tr><tr><td><strong>Error de conexión con el servidor</strong></td><td>Pérdida momentánea de internet o servidor local apagado.</td><td>Verifica tu conexión a internet o consulta con el encargado técnico del local.</td></tr></tbody></table>
+<h2 id="21-glosario-en-lenguaje-simple" class="chapter-title">21. Glosario en Lenguaje Simple</h2>
+<ul>
+<li><strong>Aforo máximo:</strong> Cantidad límite de visitantes permitidos al mismo tiempo dentro de la sala de gatos en un turno.</li>
+<li><strong>Bitácora de seguimiento:</strong> Registro periódico con fotos y comentarios que envía el adoptante después de llevarse al gato a casa.</li>
+<li><strong>Carnet Médico / Sanitario:</strong> Documento oficial en PDF con las vacunas, desparasitaciones, esterilización y pruebas virales de un gatito.</li>
+<li><strong>Cifrado (AES-256):</strong> Protección digital que vuelve ilegibles los documentos personales si alguien intenta abrirlos fuera del sistema autorizado.</li>
+<li><strong>Cuarentena:</strong> Periodo preventivo en que un gatito recién llegado o en tratamiento permanece separado y oculto del catálogo público.</li>
+<li><strong>Dictamen domiciliario:</strong> Decisión final (<em>Aprobada</em>, <em>Pendiente de adecuaciones</em> o <em>Rechazada</em>) tras visitar la casa del postulante.</li>
+<li><strong>Franja horaria:</strong> Bloque de tiempo definido para un día de la semana (ej. Lunes de 09:00 a 11:00).</li>
+<li><strong>KPI (Indicador Clave de Gestión):</strong> Número o gráfico resumen que ayuda a medir cómo va el local (ej. porcentaje de adopciones o de ocupación).</li>
+<li><strong>Subsanación:</strong> Corrección o mejora que realiza un postulante en su hogar (ej. instalar mallas) dentro del plazo dado.</li>
+<li><strong>VIF / ViLeF:</strong> Pruebas veterinarias para detectar Inmunodeficiencia Felina y Leucemia Felina antes de integrar a un gatito con los demás.</li>
+<li><strong>Vínculo legal vigente:</strong> Relación oficial registrada entre un adoptante y su gatito tras confirmar la adopción definitiva.</li>
+</ul>
+<h2 id="22-contacto-y-soporte-del-local" class="chapter-title">22. Contacto y Soporte del Local</h2>
+<ul>
+<li><strong>Nombre del establecimiento:</strong> Teo Cat Café — Proyecto Teo</li>
+<li><strong>Dirección del local:</strong> <em>(Completar con la dirección física del café)</em></li>
+<li><strong>Teléfono / WhatsApp de atención:</strong> <em>(Completar con el número oficial del local)</em></li>
+<li><strong>Horario de atención al público:</strong> <em>(Completar con días y horas de apertura)</em></li>
+<li><strong>Soporte técnico del sistema:</strong> <em>(Completar con el correo o contacto del responsable técnico)</em></li>
+</ul>
+
+  </main>
+
+</body>
+</html>
