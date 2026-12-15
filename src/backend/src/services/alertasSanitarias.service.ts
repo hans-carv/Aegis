@@ -76,13 +76,19 @@ export class AlertasSanitariasService {
        ORDER BY uc.fecha_proximo_refuerzo ASC`
     );
 
-    // 2. Alertas por castración pendiente (felinos no esterilizados que alcanzaron >= 6 meses)
+    // 2. Alertas por castración pendiente (por fecha_programada_castracion o edad >= 6 meses)
     const castracionRes = await query(
       `SELECT
          g.id AS gato_id,
          g.nombre AS gato_nombre,
          g.codigo_felino,
          g.estado AS estado_felino,
+         g.fecha_programada_castracion,
+         CASE
+           WHEN g.fecha_programada_castracion IS NOT NULL
+             THEN (g.fecha_programada_castracion - CURRENT_DATE)::int
+           ELSE 0
+         END AS dias_restantes,
          (
            g.edad_meses +
            FLOOR(EXTRACT(EPOCH FROM (CURRENT_TIMESTAMP - g.created_at)) / (30.0 * 86400))
@@ -101,10 +107,16 @@ export class AlertasSanitariasService {
            WHERE tc.gato_id = g.id AND tc.es_esterilizacion = TRUE
          )
          AND (
-           g.edad_meses +
-           FLOOR(EXTRACT(EPOCH FROM (CURRENT_TIMESTAMP - g.created_at)) / (30.0 * 86400))
-         ) >= 6
-       ORDER BY g.created_at ASC`
+           (g.fecha_programada_castracion IS NOT NULL AND g.fecha_programada_castracion <= CURRENT_DATE + INTERVAL '7 days')
+           OR (
+             g.fecha_programada_castracion IS NULL
+             AND (
+               g.edad_meses +
+               FLOOR(EXTRACT(EPOCH FROM (CURRENT_TIMESTAMP - g.created_at)) / (30.0 * 86400))
+             ) >= 6
+           )
+         )
+       ORDER BY g.fecha_programada_castracion ASC NULLS LAST, g.created_at ASC`
     );
 
     const vencidas: AlertaSanitariaItem[] = [];
@@ -143,6 +155,9 @@ export class AlertasSanitariasService {
 
     const hoy = new Date().toISOString().slice(0, 10);
     for (const row of castracionRes.rows) {
+      const tieneFechaProg = Boolean(row.fecha_programada_castracion);
+      const dias = Number(row.dias_restantes ?? 0);
+      const esProxima = tieneFechaProg && dias >= 0;
       const item: AlertaSanitariaItem = {
         idReferencia: row.gato_id,
         gatoId: row.gato_id,
@@ -150,11 +165,15 @@ export class AlertasSanitariasService {
         codigoFelino: row.codigo_felino,
         estadoFelino: row.estado_felino,
         tipoAlerta: 'CASTRACION_PENDIENTE',
-        nivel: 'vencida',
-        color: 'rojo',
-        detalle: `Esterilización pendiente (edad estimada: ${row.edad_estimada_meses} meses)`,
-        fechaObjetivo: hoy,
-        diasDiferencia: 0,
+        nivel: esProxima ? 'proximas_7_dias' : 'vencida',
+        color: esProxima ? 'amarillo' : 'rojo',
+        detalle: tieneFechaProg
+          ? `Esterilización programada (${new Date(row.fecha_programada_castracion).toISOString().slice(0, 10)})`
+          : `Esterilización pendiente (edad estimada: ${row.edad_estimada_meses} meses)`,
+        fechaObjetivo: tieneFechaProg
+          ? new Date(row.fecha_programada_castracion).toISOString().slice(0, 10)
+          : hoy,
+        diasDiferencia: dias,
         adoptante: row.adoptante_nombre
           ? {
               nombre: row.adoptante_nombre,
@@ -163,7 +182,11 @@ export class AlertasSanitariasService {
             }
           : null,
       };
-      vencidas.push(item);
+      if (esProxima) {
+        proximas_7_dias.push(item);
+      } else {
+        vencidas.push(item);
+      }
     }
 
     return {
