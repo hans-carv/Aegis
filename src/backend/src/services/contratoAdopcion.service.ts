@@ -95,7 +95,7 @@ export class ContratoAdopcionService {
         doc
           .fontSize(16)
           .font('Helvetica-Bold')
-          .text('PROYECTO TEO & TEO CAT CAFÉ', { align: 'center' })
+          .text('TEO CAT CAFÉ', { align: 'center' })
           .moveDown(0.3);
 
         doc
@@ -145,10 +145,10 @@ export class ContratoAdopcionService {
           .moveDown(0.4);
 
         const clausulas = [
-          'PRIMERA (Objeto y Tenencia): Proyecto Teo / Teo Cat Café entrega en adopción definitiva al felino identificado en la Cláusula II, comprometiéndose el Adoptante a brindarle alojamiento exclusivamente interior (indoor), alimentación adecuada y atención veterinaria oportuna.',
+          'PRIMERA (Objeto y Tenencia): Teo Cat Café entrega en adopción definitiva al felino identificado en la Cláusula II, comprometiéndose el Adoptante a brindarle alojamiento exclusivamente interior (indoor), alimentación adecuada y atención veterinaria oportuna.',
           'SEGUNDA (Seguridad del Hogar): El Adoptante se obliga a mantener instaladas y en buen estado las mallas de protección en ventanas, balcones y patios inspeccionados durante la visita domiciliaria aprobada.',
-          'TERCERA (Seguimiento Post-Adopción): Proyecto Teo / Teo Cat Café se reserva el derecho de realizar visitas o solicitar reportes fotográficos periódicos de seguimiento para verificar el bienestar físico y emocional del ejemplar.',
-          'CUARTA (Prohibición de Abandono o Transferencia): Queda terminantemente prohibido vender, regalar, abandonar o transferir la tenencia del felino a terceros sin autorización escrita de Proyecto Teo / Teo Cat Café.',
+          'TERCERA (Seguimiento Post-Adopción): Teo Cat Café se reserva el derecho de realizar visitas o solicitar reportes fotográficos periódicos de seguimiento para verificar el bienestar físico y emocional del ejemplar.',
+          'CUARTA (Prohibición de Abandono o Transferencia): Queda terminantemente prohibido vender, regalar, abandonar o transferir la tenencia del felino a terceros sin autorización escrita de Teo Cat Café.',
         ];
 
         doc.fontSize(9.5).font('Helvetica');

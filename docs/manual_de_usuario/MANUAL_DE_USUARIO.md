@@ -1,4 +1,4 @@
-# Manual de Usuario — Proyecto Teo & Teo Cat Café
+# Manual de Usuario — Sistema Teo Cat (Teo Cat Café)
 
 **Plataforma de Gestión de Refugio, Reservas y Adopción Responsable**  
 **Fecha:** Diciembre 2026  
@@ -38,7 +38,7 @@
 
 ## 1. Acerca de la Plataforma y Matriz de Permisos
 
-La plataforma web de **Proyecto Teo & Teo Cat Café** centraliza toda la operación del establecimiento y de su programa de rescate y adopción responsable: registro de felinos e ingresos, control veterinario, semáforo preventivo de vacunas y castraciones, administración de turnos y aforo de la sala de gatos, evaluación de postulaciones, visitas domiciliarias, contratos legales en PDF, carnets sanitarios, seguimiento post-adopción, indicadores de gestión y carga/descarga de hojas de cálculo Excel.
+El **Sistema Teo Cat** centraliza toda la operación de **Teo Cat Café** y de su programa de rescate y adopción responsable: registro de felinos e ingresos, control veterinario, semáforo preventivo de vacunas y castraciones, administración de turnos y aforo de la sala de gatos, evaluación de postulaciones, visitas domiciliarias, contratos legales en PDF, carnets sanitarios, seguimiento post-adopción, indicadores de gestión y carga/descarga de hojas de cálculo Excel.
 
 ### Perfiles de Usuario
 
@@ -655,7 +655,7 @@ Cualquier persona interesada en visitar **Teo Cat Café** o adoptar un gatito pu
 1. Al entrar a la web verás la barra superior con **Inicio**, **Adopta**, **Visita** e **Iniciar sesión** (o tu nombre si ya ingresaste).
 2. Haz clic en **Adopta** (o en **"Ver gatitos disponibles"**) para abrir el **Catálogo en Adopción**.
 
-![Figura 42: Página de inicio pública de Proyecto Teo & Teo Cat Café](./capturas/01_inicio_publico.png)
+![Figura 42: Página de inicio pública del Sistema Teo Cat](./capturas/01_inicio_publico.png)
 
 3. En el catálogo verás únicamente a los felinos en estado **Disponible** (los felinos en *Cuarentena* o ya *Adoptados* no aparecen aquí). Cada tarjeta muestra su foto, código único, sexo, edad, peso/talla, temperamento, color de pelaje e historia.
 
@@ -868,7 +868,7 @@ Esta tabla consolida las validaciones y mensajes de error más importantes de to
 | **Subsanación** | *"El plazo de subsanación venció el ..."* | Ya pasó la fecha límite otorgada en el dictamen. | Contactar a administración para reevaluar o emitir un nuevo dictamen. |
 | **Cancelación** | *"No se puede cancelar una postulación que ya cuenta con contrato firmado o ha sido formalmente aprobada."* | La solicitud ya está `APROBADA` o `APROBADA_FINALIZADA`. | Las adopciones aprobadas/formalizadas no se cancelan desde el botón de baja. |
 | **Adopciones / Contratos** | *"Bloqueo de contrato: el dictamen domiciliario actual es '...'..."* | No existe dictamen `APROBADA` o no se confirmó aún la adopción definitiva. | Emitir dictamen `APROBADA` y pulsar *Confirmar Adopción Definitiva*. |
-| **Carnet / Bitácora** | *"Acceso no autorizado (HTTP 403)"* | Usuario distinto al adoptante legítimo o sin rol admin intenta acceder. | Iniciar sesión con la cuenta del adoptante propietario o de administrador. |
+| **Carnet / Bitácora** | *"Acceso denegado / No autorizado"* | Usuario distinto al adoptante legítimo o sin rol admin intenta acceder. | Iniciar sesión con la cuenta del adoptante propietario o de administrador. |
 | **Bitácora** | *"Adjunta una fotografía actual..."* / *"Supera 10 MB"* | Falta la foto obligatoria, formato no imagen o peso > 10 MB. | Seleccionar una foto JPG, PNG o WEBP de hasta 10 MB. |
 | **Importación Excel** | *"Lote Rechazado · Rollback Transaccional Aplicado"* | Al menos una fila del `.xlsx` tiene error o código duplicado. | Revisar la tabla *Fila Excel / Columna / Detalle*, corregir el archivo y volver a subirlo. |
 
@@ -943,7 +943,7 @@ Esta tabla consolida las validaciones y mensajes de error más importantes de to
 
 ## 22. Contacto y Soporte del Local
 
-- **Establecimiento:** Teo Cat Café — Proyecto Teo
+- **Establecimiento:** Teo Cat Café
 - **Dirección del local:** Calle Montevideo N° 226, esquina Av. Capitán Ravelo (Sopocachi / Centro), La Paz, Bolivia
 - **Teléfono / WhatsApp de atención:** `+591 62379506`
 - **Horario de atención:** Lunes a domingo, de 09:00 a 21:00
