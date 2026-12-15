@@ -89,8 +89,23 @@
       font-family: 'Poppins', sans-serif; margin: 0 0 6px 0;
       font-size: 9.2pt; color: var(--cafe); text-transform: uppercase; letter-spacing: 0.4px;
     }
-    .toc-group ul { margin: 0; padding-left: 16px; font-size: 8.8pt; line-height: 1.45; }
-    .toc-group li { margin-bottom: 3px; }
+    .toc-group ul { margin: 0; padding-left: 16px; font-size: 8.8pt; line-height: 1.5; }
+    .toc-group li { margin-bottom: 3.5px; }
+    .toc-group a {
+      color: var(--marino); text-decoration: none;
+      border-bottom: 1px dotted rgba(23, 38, 65, 0.25);
+    }
+    .toc-legend {
+      margin-top: 16px; padding: 12px 15px;
+      background: #ffffff; border: 1px solid var(--beige); border-radius: 10px;
+    }
+    .toc-legend h4 {
+      font-family: 'Poppins', sans-serif; margin: 0 0 8px 0;
+      font-size: 9.2pt; color: var(--marino);
+    }
+    .toc-legend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .toc-legend-item { border-radius: 6px; padding: 7px 9px; font-size: 8pt; line-height: 1.4; }
+    .toc-tip { margin: 9px 0 0 0; font-size: 8.2pt; color: var(--cafe); }
 
     /* BANNERS DE PARTE */
     .part-banner {
@@ -152,8 +167,16 @@
       background: var(--marino); color: var(--crema);
       padding: 6px 8px; font-family: 'Poppins', sans-serif; font-size: 8.3pt;
     }
+    th code {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(169, 214, 232, 0.35);
+      color: var(--crema);
+    }
     td { padding: 5.5px 8px; border-bottom: 1px solid var(--beige); vertical-align: top; }
     tr:nth-child(even) td { background: var(--crema); }
+    table.table-dense { font-size: 7.2pt; }
+    table.table-dense th, table.table-dense td { padding: 4px 4.5px; }
+    table.table-dense code { font-size: 7pt; padding: 0 2.5px; }
 
     /* CALLOUTS DIFERENCIADOS */
     .callout-box {
@@ -182,6 +205,7 @@
     }
     .figure-card.figure-pdf img { max-height: 124mm; border: 1px solid #94a3b8; }
     .figure-card.figure-compact img { max-height: 62mm; }
+    .figure-card.figure-mobile img { max-height: 104mm; border-radius: 10px; border: 1.5px solid #cbd5e1; }
     .figure-card figcaption {
       margin-top: 5px; font-size: 8.3pt; color: var(--cafe); font-weight: 700;
     }
@@ -245,9 +269,9 @@
     </div>
 
     <div class="cover-meta">
-      <div><strong>Versión</strong>2.0 (Entrega al Local)</div>
+      <div><strong>Alcance</strong>Operación del Local y Portal Público</div>
       <div><strong>Fecha de emisión</strong>Diciembre 2026</div>
-      <div><strong>Contenido</strong>22 Capítulos · 58 Figuras</div>
+      <div><strong>Contenido</strong>22 Capítulos · 62 Figuras</div>
     </div>
   </section>
 
@@ -258,57 +282,64 @@
       <div class="toc-group">
         <h4>Sección Introductoria</h4>
         <ul>
-          <li>1. Acerca de la Plataforma y Matriz de Permisos</li>
-          <li>2. Acceso, Sesión y Puesta en Marcha del Local</li>
-          <li>3. Estados, Etiquetas y Reglas Generales</li>
+          <li><a href="#1-acerca-de-la-plataforma-y-matriz-de-permisos">1. Acerca de la Plataforma y Matriz de Permisos</a></li>
+          <li><a href="#2-acceso-al-sistema-gestion-de-sesion-y-puesta-en-marcha-del-local">2. Acceso, Sesión, Puesta en Marcha y Enlaces</a></li>
+          <li><a href="#3-estados-etiquetas-y-reglas-generales-del-sistema">3. Estados, Etiquetas y Reglas Generales</a></li>
         </ul>
       </div>
       <div class="toc-group">
         <h4>Parte II — Visitantes y Adoptantes</h4>
         <ul>
-          <li>13. Navegación Pública y Catálogo de Felinos</li>
-          <li>14. Cómo Reservar una Visita a la Sala de Gatos</li>
-          <li>15. Cómo Postular para Adoptar (4 Pasos)</li>
-          <li>16. Uso de "Mi Perfil", Carnet y Bitácora</li>
+          <li><a href="#13-navegacion-publica-y-catalogo-de-felinos">13. Navegación Pública y Catálogo de Felinos</a></li>
+          <li><a href="#14-como-reservar-una-visita-a-la-sala-de-gatos">14. Cómo Reservar una Visita a la Sala de Gatos</a></li>
+          <li><a href="#15-como-postular-para-adoptar-asistente-de-4-pasos">15. Cómo Postular para Adoptar (4 Pasos)</a></li>
+          <li><a href="#16-uso-de-mi-perfil-reservas-postulaciones-carnet-y-seguimiento">16. Uso de "Mi Perfil", Carnet y Bitácora</a></li>
         </ul>
       </div>
       <div class="toc-group">
         <h4>Parte I — Operación del Local (Admin)</h4>
         <ul>
-          <li>4. Inicio, Indicadores (KPIs) y Campana de Alertas</li>
-          <li>5. Alta de Nuevos Felinos</li>
-          <li>6. Registro de Ingresos y Procedencia</li>
-          <li>7. Historial Clínico, Vacunas y Reporte Excel</li>
-          <li>8. Alertas Sanitarias Preventivas</li>
-          <li>9. Horarios de Visita y Control de Aforo</li>
-          <li>10. Postulaciones y Visitas Domiciliarias</li>
-          <li>11. Adopciones, Contratos PDF, Carnet y Bitácora</li>
-          <li>12. Importación Masiva desde Excel (.xlsx)</li>
+          <li><a href="#4-panel-de-inicio-indicadores-clave-kpis-y-campana-de-alertas">4. Inicio, Indicadores (KPIs) y Campana de Alertas</a></li>
+          <li><a href="#5-alta-de-nuevos-felinos">5. Alta de Nuevos Felinos</a></li>
+          <li><a href="#6-registro-de-ingresos-y-procedencia">6. Registro de Ingresos y Procedencia</a></li>
+          <li><a href="#7-historial-clinico-vacunacion-bioseguridad-y-reporte-excel">7. Historial Clínico, Vacunas y Reporte Excel</a></li>
+          <li><a href="#8-alertas-sanitarias-preventivas">8. Alertas Sanitarias Preventivas</a></li>
+          <li><a href="#9-horarios-de-visita-y-control-de-aforo">9. Horarios de Visita y Control de Aforo</a></li>
+          <li><a href="#10-postulaciones-de-adopcion-y-visitas-domiciliarias">10. Postulaciones y Visitas Domiciliarias</a></li>
+          <li><a href="#11-formalizacion-de-adopcion-contratos-pdf-carnet-sanitario-y-seguimiento">11. Adopciones, Contratos PDF, Carnet y Bitácora</a></li>
+          <li><a href="#12-importacion-masiva-de-felinos-desde-excel-xlsx">12. Importación Masiva desde Excel (.xlsx)</a></li>
         </ul>
       </div>
       <div class="toc-group">
         <h4>Parte III — Guías Rápidas y Soporte</h4>
         <ul>
-          <li>17. Hojas de Referencia Rápida para el Mostrador</li>
-          <li>18. Seguridad y Buenas Prácticas de Operación</li>
-          <li>19. Catálogo Maestro de Excepciones</li>
-          <li>20. Preguntas Frecuentes (FAQ)</li>
-          <li>21. Glosario de Términos</li>
-          <li>22. Contacto y Soporte del Local</li>
+          <li><a href="#17-hojas-de-referencia-rapida-para-el-mostrador">17. Hojas de Referencia Rápida para el Mostrador</a></li>
+          <li><a href="#18-seguridad-y-buenas-practicas-de-operacion">18. Seguridad y Buenas Prácticas de Operación</a></li>
+          <li><a href="#19-catalogo-maestro-de-excepciones-y-solucion-de-problemas">19. Catálogo Maestro de Excepciones</a></li>
+          <li><a href="#20-preguntas-frecuentes-faq">20. Preguntas Frecuentes (FAQ)</a></li>
+          <li><a href="#21-glosario-de-terminos">21. Glosario de Términos</a></li>
+          <li><a href="#22-contacto-y-soporte-del-local">22. Contacto y Soporte del Local</a></li>
         </ul>
       </div>
     </div>
 
-    <h3 style="margin-top: 16px;">Control Documental</h3>
-    <table>
-      <thead>
-        <tr><th style="text-align:center;width:70px;">Versión</th><th style="width:120px;">Fecha</th><th>Descripción</th></tr>
-      </thead>
-      <tbody>
-        <tr><td style="text-align:center;"><strong>1.0</strong></td><td>Diciembre 2026</td><td>Edición inicial del manual operativo.</td></tr>
-        <tr><td style="text-align:center;"><strong>2.0</strong></td><td>Diciembre 2026</td><td>Edición integral de entrega al local con cobertura completa de reglas automáticas, excepciones, permisos, guías de mostrador y 58 capturas paso a paso.</td></tr>
-      </tbody>
-    </table>
+    <div class="toc-legend">
+      <h4>Convenciones visuales de este manual</h4>
+      <div class="toc-legend-grid">
+        <div class="toc-legend-item callout-rule">
+          <strong>Regla automática</strong><br/>Comportamientos que el sistema ejecuta por sí solo para proteger la información.
+        </div>
+        <div class="toc-legend-item callout-tip">
+          <strong>Consejo operativo</strong><br/>Buenas prácticas recomendadas para el trabajo diario en recepción.
+        </div>
+        <div class="toc-legend-item callout-error">
+          <strong>Excepción / Validación</strong><br/>Avisos de bloqueo o error y cómo resolverlos paso a paso.
+        </div>
+      </div>
+      <p class="toc-tip">
+        <strong>Navegación digital:</strong> Si estás leyendo este manual en computadora, tablet o celular, haz clic sobre cualquier capítulo del índice para saltar directamente a esa sección.
+      </p>
+    </div>
   </section>
 
   <!-- CONTENIDO -->
@@ -354,13 +385,13 @@
 <li>Presiona <strong>"Crear cuenta"</strong>. Si todo es correcto, ingresarás automáticamente con tu sesión abierta.</li>
 </ol>
 
-      <figure class="figure-card  ">
+      <figure class="figure-card   ">
         <img src="./capturas/04_registro_cuenta.png" alt="Figura 1: Pantalla de creación de cuenta" />
         <figcaption>Figura 1: Pantalla de creación de cuenta</figcaption>
       </figure>
 <div class="callout-box callout-error"><strong>Excepción / Validaciones en el registro:</strong> Si dejas algún campo vacío, escribes un correo sin formato válido, usas una contraseña de menos de 6 caracteres o las contraseñas no coinciden, el formulario marcará cada error debajo del campo correspondiente antes de enviar. Si el correo ya existe en el sistema, aparecerá el aviso: <em>"Ya existe una cuenta registrada con este correo electrónico."</em></div>
 
-      <figure class="figure-card  ">
+      <figure class="figure-card   ">
         <img src="./capturas/05_registro_error_validacion.png" alt="Figura 2: Ejemplo de mensajes de validación en el formulario de registro" />
         <figcaption>Figura 2: Ejemplo de mensajes de validación en el formulario de registro</figcaption>
       </figure>
@@ -371,13 +402,13 @@
 <li><strong>Redirección automática según perfil:</strong><ul><li>Si tu cuenta es de <strong>Administrador</strong>, ingresarás directamente al <strong>Panel de administración</strong> (<code>/admin</code>).</li><li>Si tu cuenta es de <strong>Visitante / Adoptante</strong>, ingresarás al portal principal (<code>/</code>) y verás tu nombre en la barra superior para acceder a <strong>Mi perfil</strong>.</li></ul></li>
 </ol>
 
-      <figure class="figure-card  ">
+      <figure class="figure-card   ">
         <img src="./capturas/06_iniciar_sesion.png" alt="Figura 3: Pantalla de inicio de sesión" />
         <figcaption>Figura 3: Pantalla de inicio de sesión</figcaption>
       </figure>
 <div class="callout-box callout-error"><strong>Excepción / Error de acceso:</strong> Si el correo o la contraseña no coinciden, o si la cuenta fue desactivada, aparecerá un recuadro rojo en la parte superior del formulario indicando el error de credenciales.</div>
 
-      <figure class="figure-card  ">
+      <figure class="figure-card   ">
         <img src="./capturas/07_iniciar_sesion_error.png" alt="Figura 4: Aviso de error ante credenciales incorrectas en el inicio de sesión" />
         <figcaption>Figura 4: Aviso de error ante credenciales incorrectas en el inicio de sesión</figcaption>
       </figure>
@@ -394,6 +425,10 @@
 <li><strong>Cargar el inventario actual de gatitos (Módulo <em>Felinos</em> o <em>Importación masiva</em>):</strong> Si son pocos gatos, regístralos uno a uno desde <em>Felinos</em> (con foto e historia); si tienes un listado extenso, usa <em>Importación masiva (.xlsx)</em> con la plantilla oficial y luego completa sus fotos e historias.</li>
 <li><strong>Actualizar el estado sanitario inicial (Módulo <em>Historial clínico</em>):</strong> Registra las esterilizaciones, pruebas VIF/ViLeF y vacunas vigentes de los gatitos actuales. Así, el semáforo de <strong>Alertas Sanitarias</strong> arrancará reflejando únicamente los controles que realmente estén pendientes o próximos a vencer.</li>
 </ol>
+<h3>2.4 Mapa Rápido de Enlaces Directos de la Plataforma</h3>
+<p>Esta tabla facilita compartir enlaces directos con clientes (por ejemplo, vía WhatsApp o redes sociales) o abrir un módulo administrativo puntual:</p>
+<table><thead><tr><th style="text-align:left">Destino / Pantalla</th><th style="text-align:left">Ruta directa</th><th style="text-align:left">Alias aceptados</th><th style="text-align:center">Acceso requerido</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Inicio público</strong></td><td style="text-align:left"><code>/</code></td><td style="text-align:left">—</td><td style="text-align:center">Público</td></tr><tr><td style="text-align:left"><strong>Catálogo de gatitos disponibles</strong></td><td style="text-align:left"><code>/catalogo</code></td><td style="text-align:left"><code>/gatos</code>, <code>/cats</code></td><td style="text-align:center">Público</td></tr><tr><td style="text-align:left"><strong>Reservar visita a la sala</strong></td><td style="text-align:left"><code>/visita</code></td><td style="text-align:left"><code>/reservas</code>, <code>/reserva</code></td><td style="text-align:center">Público (confirmación con cuenta)</td></tr><tr><td style="text-align:left"><strong>Crear cuenta nueva</strong></td><td style="text-align:left"><code>/register</code></td><td style="text-align:left">—</td><td style="text-align:center">Público</td></tr><tr><td style="text-align:left"><strong>Iniciar sesión</strong></td><td style="text-align:left"><code>/login</code></td><td style="text-align:left">—</td><td style="text-align:center">Público</td></tr><tr><td style="text-align:left"><strong>Mi perfil (reservas, solicitudes, carnet y bitácora)</strong></td><td style="text-align:left"><code>/perfil</code></td><td style="text-align:left">—</td><td style="text-align:center">Usuario / Adoptante</td></tr><tr><td style="text-align:left"><strong>Postular a un felino específico</strong></td><td style="text-align:left"><code>/adoptar/&lt;ID&gt;</code></td><td style="text-align:left"><code>/postular/&lt;ID&gt;</code></td><td style="text-align:center">Usuario / Adoptante</td></tr><tr><td style="text-align:left"><strong>Panel Administrativo — Inicio y KPIs</strong></td><td style="text-align:left"><code>/admin</code></td><td style="text-align:left">—</td><td style="text-align:center">Administrador</td></tr><tr><td style="text-align:left"><strong>Alta de felinos</strong> / <strong>Ingresos</strong></td><td style="text-align:left"><code>/admin/felinos</code> · <code>/admin/ingresos</code></td><td style="text-align:left">—</td><td style="text-align:center">Administrador</td></tr><tr><td style="text-align:left"><strong>Historial clínico</strong> / <strong>Alertas sanitarias</strong></td><td style="text-align:left"><code>/admin/clinica</code> · <code>/admin/alertas-sanitarias</code></td><td style="text-align:left">—</td><td style="text-align:center">Administrador</td></tr><tr><td style="text-align:left"><strong>Horarios de visita y aforo</strong></td><td style="text-align:left"><code>/admin/horarios</code></td><td style="text-align:left">—</td><td style="text-align:center">Administrador</td></tr><tr><td style="text-align:left"><strong>Postulaciones</strong> / <strong>Adopciones y contratos</strong></td><td style="text-align:left"><code>/admin/postulaciones</code> · <code>/admin/adopciones</code></td><td style="text-align:left">—</td><td style="text-align:center">Administrador</td></tr><tr><td style="text-align:left"><strong>Importación masiva (.xlsx)</strong></td><td style="text-align:left"><code>/admin/importar-excel</code></td><td style="text-align:left">—</td><td style="text-align:center">Administrador</td></tr></tbody></table>
+<div class="callout-box callout-tip"><strong>Consejo operativo:</strong> Para responder consultas por WhatsApp, puedes enviar directamente <code>&lt;tu-dominio&gt;/visita</code> cuando un cliente pregunte por reservas, o <code>&lt;tu-dominio&gt;/catalogo</code> cuando pregunte qué gatitos están disponibles para adopción.</div>
 <h2 id="3-estados-etiquetas-y-reglas-generales-del-sistema" class="chapter-title ">3. Estados, Etiquetas y Reglas Generales del Sistema</h2>
 <h3>3.1 Estados Operativos de los Felinos</h3>
 <table><thead><tr><th style="text-align:left">Estado</th><th style="text-align:left">Etiqueta visual</th><th style="text-align:left">Significado</th><th style="text-align:center">¿Visible en Catálogo Público?</th></tr></thead><tbody><tr><td style="text-align:left"><code>CUARENTENA</code></td><td style="text-align:left"><strong>En cuarentena</strong></td><td style="text-align:left">Felino recién ingresado o bajo tratamiento/aislamiento médico.</td><td style="text-align:center"><strong>No</strong> (oculto por bioseguridad)</td></tr><tr><td style="text-align:left"><code>DISPONIBLE</code></td><td style="text-align:left"><strong>Disponible</strong></td><td style="text-align:left">Felino sano, evaluado y habilitado para recibir solicitudes de adopción.</td><td style="text-align:center"><strong>Sí</strong></td></tr><tr><td style="text-align:left"><code>ADOPCION</code></td><td style="text-align:left"><strong>En adopción</strong></td><td style="text-align:left">Felino en proceso reservado de adopción.</td><td style="text-align:center"><strong>No</strong> (solo <code>DISPONIBLE</code> aparece en catálogo público)</td></tr><tr><td style="text-align:left"><code>ADOPTADO</code></td><td style="text-align:left"><strong>Adoptado</strong></td><td style="text-align:left">Felino con propietario legal vigente y adopción formalizada.</td><td style="text-align:center"><strong>No</strong> (pasa a archivo histórico)</td></tr></tbody></table>
@@ -413,15 +448,20 @@
 <li><strong>En celular o tablet:</strong> El menú aparece como una barra superior compacta con la campana de alertas y un botón de menú desplegable (≡).</li>
 </ul>
 
-      <figure class="figure-card  ">
+      <figure class="figure-card   ">
         <img src="./capturas/30_admin_sidebar_retraido.png" alt="Figura 5: Panel administrativo con el menú lateral retraído para ampliar el área de trabajo" />
         <figcaption>Figura 5: Panel administrativo con el menú lateral retraído para ampliar el área de trabajo</figcaption>
       </figure>
+
+      <figure class="figure-card   figure-mobile">
+        <img src="./capturas/59_movil_panel_admin.png" alt="Figura 6: Vista móvil del Panel Administrativo con el menú desplegable abierto en pantalla de teléfono" />
+        <figcaption>Figura 6: Vista móvil del Panel Administrativo con el menú desplegable abierto en pantalla de teléfono</figcaption>
+      </figure>
 <h3>4.2 Tablero de Indicadores Clave de Gestión (KPIs)</h3>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/25_admin_inicio_kpis.png" alt="Figura 6: Tablero de Indicadores Clave de Gestión (KPIs) en vista Mensual (30d)" />
-        <figcaption>Figura 6: Tablero de Indicadores Clave de Gestión (KPIs) en vista Mensual (30d)</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/25_admin_inicio_kpis.png" alt="Figura 7: Tablero de Indicadores Clave de Gestión (KPIs) en vista Mensual (30d)" />
+        <figcaption>Figura 7: Tablero de Indicadores Clave de Gestión (KPIs) en vista Mensual (30d)</figcaption>
       </figure>
 <h4>Cómo filtrar y actualizar las métricas</h4>
 <ol>
@@ -430,9 +470,9 @@
 <li>Presiona el botón de <strong>actualizar</strong> (ícono circular) para recargar datos en vivo.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/26_admin_kpis_historico.png" alt="Figura 7: Tablero de KPIs filtrado en modo Histórico con gráfica de barras semanales" />
-        <figcaption>Figura 7: Tablero de KPIs filtrado en modo Histórico con gráfica de barras semanales</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/26_admin_kpis_historico.png" alt="Figura 8: Tablero de KPIs filtrado en modo Histórico con gráfica de barras semanales" />
+        <figcaption>Figura 8: Tablero de KPIs filtrado en modo Histórico con gráfica de barras semanales</figcaption>
       </figure>
 <h4>Cómo calcula el sistema cada indicador</h4>
 <table><thead><tr><th style="text-align:left">Indicador</th><th style="text-align:left">Qué mide y cómo se calcula</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Población felina actual</strong></td><td style="text-align:left">Total de gatitos registrados en tiempo real (no cambia según el filtro de fechas) y cuántos están en estado <em>Disponible</em>.</td></tr><tr><td style="text-align:left"><strong>Adopciones exitosas</strong></td><td style="text-align:left">Cantidad de adopciones formales con vínculo <code>VIGENTE</code> en el periodo seleccionado y su <strong>tasa de conversión</strong> = <em>(Adopciones exitosas ÷ Postulaciones del periodo) × 100%</em>.</td></tr><tr><td style="text-align:left"><strong>Postulaciones en periodo</strong></td><td style="text-align:left">Total de solicitudes recibidas en el rango y cuántas permanecen <em>En revisión</em>.</td></tr><tr><td style="text-align:left"><strong>Ocupación promedio sala</strong></td><td style="text-align:left">Suma el aforo de todas las franjas horarias <strong>activas</strong> (= <em>Aforo semanal configurado</em>) y compara los visitantes de reservas <em>Confirmadas</em> y <em>Completadas</em> cada semana frente a ese aforo semanal.</td></tr><tr><td style="text-align:left"><strong>Distribución de población felina</strong></td><td style="text-align:left">Gráfico circular con cantidad y porcentaje exacto por estado (<em>Adoptado</em>, <em>Cuarentena</em>, <em>Disponible</em>, <em>En proceso</em>).</td></tr><tr><td style="text-align:left"><strong>Ocupación de visitas por semana</strong></td><td style="text-align:left">Barras horizontales por semana con total de personas, número de reservas y porcentaje de ocupación.</td></tr><tr><td style="text-align:left"><strong>Principales motivos de rechazo</strong></td><td style="text-align:left">Ranking de las observaciones registradas en visitas domiciliarias con dictamen <em>Rechazada</em> en el periodo.</td></tr></tbody></table>
@@ -444,16 +484,16 @@
 <li>Al hacer clic se despliega el <strong>Semáforo de Alertas Sanitarias</strong> con el conteo de <strong>Vencidas</strong> y <strong>Próx. 7 días</strong>, una lista rápida de los 4 casos más urgentes y el botón <strong>"Abrir bandeja completa de alertas"</strong>. Puedes cerrarla haciendo clic fuera o presionando la tecla <code>Esc</code>.</li>
 </ul>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/27_admin_campana_alertas.png" alt="Figura 8: Desplegable de la Campana de Alertas Médicas con alertas vencidas y próximas" />
-        <figcaption>Figura 8: Desplegable de la Campana de Alertas Médicas con alertas vencidas y próximas</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/27_admin_campana_alertas.png" alt="Figura 9: Desplegable de la Campana de Alertas Médicas con alertas vencidas y próximas" />
+        <figcaption>Figura 9: Desplegable de la Campana de Alertas Médicas con alertas vencidas y próximas</figcaption>
       </figure>
 <h3>4.4 Accesos Rápidos, Tarjetas de Felinos y Ficha de Propietario</h3>
 <p>Al desplazarte hacia abajo en <strong>Inicio</strong>, verás tres accesos directos (<em>Ingresos de gatos</em>, <em>Alta de felinos</em> e <em>Historial Clínico</em>) y la cuadrícula <strong>Felinos en seguimiento</strong> conectada en vivo a la base de datos.</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/28_admin_accesos_y_felinos.png" alt="Figura 9: Accesos rápidos y cuadrícula en vivo de felinos en seguimiento" />
-        <figcaption>Figura 9: Accesos rápidos y cuadrícula en vivo de felinos en seguimiento</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/28_admin_accesos_y_felinos.png" alt="Figura 10: Accesos rápidos y cuadrícula en vivo de felinos en seguimiento" />
+        <figcaption>Figura 10: Accesos rápidos y cuadrícula en vivo de felinos en seguimiento</figcaption>
       </figure>
 <p>Cada tarjeta incluye dos botones rápidos:</p>
 <ul>
@@ -461,9 +501,9 @@
 <li><strong>Propietario:</strong> Abre la ventana <strong>Ficha Administrativa</strong> con su resumen sanitario y, si ya fue adoptado, la tarjeta completa de su <strong>Propietario / Adoptante Legal Actual</strong> (contacto, CI, dirección verificada, descarga de Contrato PDF y carga de copia firmada). Si aún no tiene adoptante, muestra un aviso recordando formalizarla desde <em>Postulaciones</em>.</li>
 </ul>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/29_admin_modal_ficha_propietario.png" alt="Figura 10: Ventana Ficha Administrativa y Propietario Legal Actual de un felino adoptado" />
-        <figcaption>Figura 10: Ventana Ficha Administrativa y Propietario Legal Actual de un felino adoptado</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/29_admin_modal_ficha_propietario.png" alt="Figura 11: Ventana Ficha Administrativa y Propietario Legal Actual de un felino adoptado" />
+        <figcaption>Figura 11: Ventana Ficha Administrativa y Propietario Legal Actual de un felino adoptado</figcaption>
       </figure>
 <h2 id="5-alta-de-nuevos-felinos" class="chapter-title ">5. Alta de Nuevos Felinos</h2>
 <p><strong>¿Para qué sirve y quién lo usa?</strong> Permite al personal administrativo registrar la ficha técnica y pública de cada gatito que ingresa por primera vez al sistema.</p>
@@ -476,18 +516,18 @@
 <li>Tras el mensaje verde de confirmación, puedes hacer clic en <strong>"Proceder ahora a registrar procedencia / ingreso de este felino"</strong> para ir directo al módulo de Ingresos con el gato ya preseleccionado.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/31_admin_alta_felino_preview.png" alt="Figura 11: Formulario de Alta de Felino con previsualización en vivo de la tarjeta" />
-        <figcaption>Figura 11: Formulario de Alta de Felino con previsualización en vivo de la tarjeta</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/31_admin_alta_felino_preview.png" alt="Figura 12: Formulario de Alta de Felino con previsualización en vivo de la tarjeta" />
+        <figcaption>Figura 12: Formulario de Alta de Felino con previsualización en vivo de la tarjeta</figcaption>
       </figure>
 <h3>Campos, Formatos y Límites</h3>
 <table><thead><tr><th style="text-align:left">Campo</th><th style="text-align:center">Obligatorio</th><th style="text-align:left">Formato / Regla exacta</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Código único</strong></td><td style="text-align:center">Sí (<code>*</code>)</td><td style="text-align:left">Alfanumérico: solo letras, números, guiones (<code>-</code>) y guiones bajos (<code>_</code>). Se guarda automáticamente en <strong>MAYÚSCULAS</strong>. El botón <strong>"Generar"</strong> crea un código automático <code>CAT-TEO-XXX</code>.</td></tr><tr><td style="text-align:left"><strong>Nombre</strong></td><td style="text-align:center">Sí (<code>*</code>)</td><td style="text-align:left">Texto no vacío.</td></tr><tr><td style="text-align:left"><strong>Estado inicial</strong></td><td style="text-align:center">Sí (<code>*</code>)</td><td style="text-align:left">Por defecto <strong>Cuarentena</strong>. Opciones: <code>Cuarentena</code>, <code>Disponible</code>, <code>En Adopción</code>, <code>Adoptado</code>.</td></tr><tr><td style="text-align:left"><strong>Sexo</strong></td><td style="text-align:center">Sí (<code>*</code>)</td><td style="text-align:left"><code>Macho</code> o <code>Hembra</code>.</td></tr><tr><td style="text-align:left"><strong>Peso (kg)</strong></td><td style="text-align:center">Sí (<code>*</code>)</td><td style="text-align:left">Número positivo mayor a <code>0</code> (admite decimales, ej. <code>3.5</code>).</td></tr><tr><td style="text-align:left"><strong>Edad (meses)</strong></td><td style="text-align:center">Sí (<code>*</code>)</td><td style="text-align:left">Número <strong>entero</strong> positivo mayor a <code>0</code> (ej. <code>12</code>). En las tarjetas se muestra formateado automáticamente en años y meses.</td></tr><tr><td style="text-align:left"><strong>Talla</strong></td><td style="text-align:center">No</td><td style="text-align:left"><code>Pequeño</code>, <code>Mediano</code> o <code>Grande</code>.</td></tr><tr><td style="text-align:left"><strong>Temperamento</strong></td><td style="text-align:center">No</td><td style="text-align:left">Texto libre (ej. <em>"Cariñoso, juguetón"</em>).</td></tr><tr><td style="text-align:left"><strong>Color de pelaje</strong></td><td style="text-align:center">No</td><td style="text-align:left">Texto libre (ej. <em>"Naranja atigrado"</em>).</td></tr><tr><td style="text-align:left"><strong>URL Fotografía</strong></td><td style="text-align:center">No</td><td style="text-align:left">Dirección web que comience con <code>http://</code> o <code>https://</code>. Si se deja vacía o el enlace falla, se muestra la imagen institucional por defecto.</td></tr><tr><td style="text-align:left"><strong>Historia / Notas</strong></td><td style="text-align:center">No</td><td style="text-align:left">Breve relato del rescate o personalidad visible en el catálogo.</td></tr></tbody></table>
 <h3>Excepciones y Validaciones</h3>
 <table><thead><tr><th style="text-align:left">Situación / Error</th><th style="text-align:left">Causa</th><th style="text-align:left">Cómo resolverlo</th></tr></thead><tbody><tr><td style="text-align:left"><em>"El código felino '...' ya se encuentra registrado en el sistema."</em></td><td style="text-align:left">El código único ya pertenece a otro gato.</td><td style="text-align:left">Pulsa <strong>Generar</strong> o escribe un código distinto.</td></tr><tr><td style="text-align:left"><em>"El código solo puede contener letras, números y guiones."</em></td><td style="text-align:left">Contiene espacios, tildes o símbolos especiales.</td><td style="text-align:left">Quita espacios y caracteres especiales (usa <code>-</code> o <code>_</code>).</td></tr><tr><td style="text-align:left"><em>"El peso debe ser un número mayor a 0 kg."</em> / <em>"La edad debe ser mayor a 0 meses."</em></td><td style="text-align:left">Valor negativo, cero o decimal en edad.</td><td style="text-align:left">Ingresa valores positivos y enteros para la edad.</td></tr><tr><td style="text-align:left"><em>"Ingresa una URL de imagen válida (http/https)."</em></td><td style="text-align:left">Enlace mal escrito sin protocolo.</td><td style="text-align:left">Copia el enlace completo comenzando por <code>https://</code>.</td></tr></tbody></table>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/32_admin_alta_felino_error.png" alt="Figura 12: Mensaje de error cuando se intenta registrar un código felino duplicado" />
-        <figcaption>Figura 12: Mensaje de error cuando se intenta registrar un código felino duplicado</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/32_admin_alta_felino_error.png" alt="Figura 13: Mensaje de error cuando se intenta registrar un código felino duplicado" />
+        <figcaption>Figura 13: Mensaje de error cuando se intenta registrar un código felino duplicado</figcaption>
       </figure>
 <h2 id="6-registro-de-ingresos-y-procedencia" class="chapter-title ">6. Registro de Ingresos y Procedencia</h2>
 <p><strong>¿Para qué sirve y quién lo usa?</strong> Registra formalmente el origen y las condiciones de llegada de un felino al café, quedando auditado qué miembro del personal realizó el registro.</p>
@@ -499,14 +539,14 @@
 <li>Escribe <strong>Observaciones</strong> opcionales (detalles del hallazgo, rescatista o condición inicial) y presiona <strong>"Registrar ingreso"</strong>.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/33_admin_registrar_ingreso_rescatado.png" alt="Figura 13: Registro de ingreso por vía Rescatado con ficha técnica del felino" />
-        <figcaption>Figura 13: Registro de ingreso por vía Rescatado con ficha técnica del felino</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/33_admin_registrar_ingreso_rescatado.png" alt="Figura 14: Registro de ingreso por vía Rescatado con ficha técnica del felino" />
+        <figcaption>Figura 14: Registro de ingreso por vía Rescatado con ficha técnica del felino</figcaption>
       </figure>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/34_admin_registrar_ingreso_fundacion.png" alt="Figura 14: Registro de ingreso por vía Fundación mostrando los campos condicionales obligatorios" />
-        <figcaption>Figura 14: Registro de ingreso por vía Fundación mostrando los campos condicionales obligatorios</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/34_admin_registrar_ingreso_fundacion.png" alt="Figura 15: Registro de ingreso por vía Fundación mostrando los campos condicionales obligatorios" />
+        <figcaption>Figura 15: Registro de ingreso por vía Fundación mostrando los campos condicionales obligatorios</figcaption>
       </figure>
 <h3>Campos, Límites y Excepciones</h3>
 <ul>
@@ -524,9 +564,9 @@
 <li>Haz clic en <strong>"Ver Expediente Clínico"</strong> en la tarjeta del gatito que deseas revisar o actualizar.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/35_admin_gestion_clinica.png" alt="Figura 15: Pantalla de Gestión Clínica e Inmunizaciones con panel de exportación Excel y filtros" />
-        <figcaption>Figura 15: Pantalla de Gestión Clínica e Inmunizaciones con panel de exportación Excel y filtros</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/35_admin_gestion_clinica.png" alt="Figura 16: Pantalla de Gestión Clínica e Inmunizaciones con panel de exportación Excel y filtros" />
+        <figcaption>Figura 16: Pantalla de Gestión Clínica e Inmunizaciones con panel de exportación Excel y filtros</figcaption>
       </figure>
 <h4>Exportar reporte de felinos a Excel (<code>.xlsx</code>)</h4>
 <p>En la barra superior del módulo puedes filtrar opcionalmente por <strong>Fecha registro (Desde / Hasta)</strong> y <strong>Estado en reporte</strong> (<em>Todos</em>, <em>Cuarentena</em>, <em>Disponible</em>, <em>En proceso de adopción</em>, <em>Adoptado</em>) y pulsar <strong>"Exportar a Excel (.xlsx)"</strong>.</p>
@@ -538,9 +578,9 @@
 <h3>7.2 Expediente Clínico — Pestaña 1: Tratamientos y Cirugías</h3>
 <p>Al abrir el expediente verás en la parte superior 4 tarjetas resumen (<strong>Castración / Esterilizado</strong>, <strong>Resultado VIF</strong>, <strong>Resultado ViLeF</strong> y <strong>Estado Médico y Cuarentena</strong>), y debajo la línea de tiempo cronológica de procedimientos realizados con veterinario, usuario que registró y fecha/hora.</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/36_admin_expediente_resumen_timeline.png" alt="Figura 16: Expediente Clínico mostrando resumen sanitario y línea de tiempo de procedimientos" />
-        <figcaption>Figura 16: Expediente Clínico mostrando resumen sanitario y línea de tiempo de procedimientos</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/36_admin_expediente_resumen_timeline.png" alt="Figura 17: Expediente Clínico mostrando resumen sanitario y línea de tiempo de procedimientos" />
+        <figcaption>Figura 17: Expediente Clínico mostrando resumen sanitario y línea de tiempo de procedimientos</figcaption>
       </figure>
 <h4>Cómo registrar un nuevo procedimiento</h4>
 <ol>
@@ -550,17 +590,17 @@
 <li>Presiona <strong>"Guardar Procedimiento"</strong>.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/37_admin_form_procedimiento_cuarentena.png" alt="Figura 17: Formulario de Nuevo Procedimiento Clínico con aviso de bloqueo automático a Cuarentena" />
-        <figcaption>Figura 17: Formulario de Nuevo Procedimiento Clínico con aviso de bloqueo automático a Cuarentena</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/37_admin_form_procedimiento_cuarentena.png" alt="Figura 18: Formulario de Nuevo Procedimiento Clínico con aviso de bloqueo automático a Cuarentena" />
+        <figcaption>Figura 18: Formulario de Nuevo Procedimiento Clínico con aviso de bloqueo automático a Cuarentena</figcaption>
       </figure>
 <div class="callout-box callout-rule"><strong>Regla automática — Bioseguridad y Catálogo Público:</strong><br/>1. <strong>Paso automático a Cuarentena:</strong> Al seleccionar <em>En Tratamiento</em>, <em>Aislamiento Crítico</em> o marcar la casilla <em>Requiere aislamiento médico / cuarentena estricta</em>, el sistema muestra una advertencia amarilla y, al guardar, cambia automáticamente al felino a <strong><code>CUARENTENA</code></strong> ocultándolo del catálogo público.<br/>2. <strong>Alta automática a Disponible:</strong> Cuando un felino que estaba en <code>CUARENTENA</code> recibe un nuevo procedimiento con estado médico resultante <strong><code>SANO</code></strong> (sin aislamiento), el sistema lo pasa automáticamente a <strong><code>DISPONIBLE</code></strong> y vuelve a aparecer en el catálogo público.<br/>3. <strong>Esterilización definitiva:</strong> Al elegir <em>Castración / Esterilización</em> o activar la casilla de esterilización, el felino queda marcado permanentemente como esterilizado y no se revierte en consultas posteriores.</div>
 <h3>7.3 Expediente Clínico — Pestaña 2: Carnet de Vacunación y Desparasitación</h3>
 <p>Muestra la tabla histórica de vacunas y desparasitaciones aplicadas (que alimenta automáticamente el Carnet Sanitario PDF y el Semáforo de Alertas).</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/38_admin_expediente_inmunizaciones.png" alt="Figura 18: Pestaña Carnet de Vacunación y Desparasitación con registros aplicados" />
-        <figcaption>Figura 18: Pestaña Carnet de Vacunación y Desparasitación con registros aplicados</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/38_admin_expediente_inmunizaciones.png" alt="Figura 19: Pestaña Carnet de Vacunación y Desparasitación con registros aplicados" />
+        <figcaption>Figura 19: Pestaña Carnet de Vacunación y Desparasitación con registros aplicados</figcaption>
       </figure>
 <h4>Cómo registrar una vacuna o desparasitación</h4>
 <ol>
@@ -571,9 +611,9 @@
 <li>Opcionalmente añade <strong>Lote del Fármaco</strong>, <strong>Veterinario Responsable</strong> y <strong>Observaciones Clínicas</strong>, y pulsa <strong>"Guardar Inmunización"</strong>.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/39_admin_form_inmunizacion.png" alt="Figura 19: Formulario para registrar una nueva vacuna o desparasitación" />
-        <figcaption>Figura 19: Formulario para registrar una nueva vacuna o desparasitación</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/39_admin_form_inmunizacion.png" alt="Figura 20: Formulario para registrar una nueva vacuna o desparasitación" />
+        <figcaption>Figura 20: Formulario para registrar una nueva vacuna o desparasitación</figcaption>
       </figure>
 <div class="callout-box callout-error"><strong>Excepción en fechas de inmunización:</strong> La fecha de próximo refuerzo debe ser <strong>estrictamente posterior</strong> a la fecha de aplicación. Si ingresas la misma fecha o una fecha anterior, el sistema bloquea el guardado con el mensaje: <em>"La fecha de refuerzo debe ser estrictamente posterior a la de aplicación."</em></div>
 <h2 id="8-alertas-sanitarias-preventivas" class="chapter-title ">8. Alertas Sanitarias Preventivas</h2>
@@ -584,9 +624,9 @@
 <li><strong>Castración / Esterilización pendiente:</strong> Detecta cualquier felino que aún no esté esterilizado y cumpla alguna de estas dos condiciones:<ul><li>Tiene fecha programada de castración en los próximos 7 días (<strong>Amarillo</strong>) o vencida (<strong>Rojo</strong>).</li><li>No tiene fecha programada, pero su <strong>edad estimada actual</strong> (edad registrada al ingreso más los meses transcurridos desde entonces) alcanza o supera los <strong>6 meses</strong> → se activa en <strong>Rojo</strong> (<em>"Edad recomendada alcanzada · Requiere programación"</em>).</li></ul></li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/40_admin_alertas_bandeja.png" alt="Figura 20: Bandeja completa de Alertas Sanitarias Preventivas con tarjetas del semáforo" />
-        <figcaption>Figura 20: Bandeja completa de Alertas Sanitarias Preventivas con tarjetas del semáforo</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/40_admin_alertas_bandeja.png" alt="Figura 21: Bandeja completa de Alertas Sanitarias Preventivas con tarjetas del semáforo" />
+        <figcaption>Figura 21: Bandeja completa de Alertas Sanitarias Preventivas con tarjetas del semáforo</figcaption>
       </figure>
 <h3>Paso a paso para gestionar la bandeja</h3>
 <ol>
@@ -597,9 +637,9 @@
 <li>Presiona <strong>"Atender en Clínica"</strong> para abrir el módulo clínico y registrar la vacuna, desparasitación o esterilización.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/41_admin_alertas_filtro_amarillas.png" alt="Figura 21: Bandeja de Alertas filtrada por Próximas 7 días (Amarillo) con datos de contacto del adoptante" />
-        <figcaption>Figura 21: Bandeja de Alertas filtrada por Próximas 7 días (Amarillo) con datos de contacto del adoptante</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/41_admin_alertas_filtro_amarillas.png" alt="Figura 22: Bandeja de Alertas filtrada por Próximas 7 días (Amarillo) con datos de contacto del adoptante" />
+        <figcaption>Figura 22: Bandeja de Alertas filtrada por Próximas 7 días (Amarillo) con datos de contacto del adoptante</figcaption>
       </figure>
 <div class="callout-box callout-rule"><strong>Regla automática — Resolución de alertas:</strong> No existe un botón manual para "borrar" alertas; en cuanto registras el refuerzo inmunológico (con nueva fecha futura superior a 7 días) o la esterilización en el <strong>Historial Clínico</strong>, la alerta desaparece automáticamente de la bandeja y descuenta del contador de la campana.</div>
 <h2 id="9-horarios-de-visita-y-control-de-aforo" class="chapter-title ">9. Horarios de Visita y Control de Aforo</h2>
@@ -611,27 +651,32 @@
 <li>Para crear un turno nuevo, haz clic en <strong>"Nueva franja"</strong> (o en <strong>"Añadir turno"</strong> dentro del bloque de un día específico). Para modificar uno existente, pulsa <strong>"Editar"</strong> en su tarjeta.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/42_admin_horarios_semanal.png" alt="Figura 22: Módulo de Horarios de visita y aforo con tarjetas resumen y turnos por día" />
-        <figcaption>Figura 22: Módulo de Horarios de visita y aforo con tarjetas resumen y turnos por día</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/42_admin_horarios_semanal.png" alt="Figura 23: Módulo de Horarios de visita y aforo con tarjetas resumen y turnos por día" />
+        <figcaption>Figura 23: Módulo de Horarios de visita y aforo con tarjetas resumen y turnos por día</figcaption>
       </figure>
 <ol start="4">
 <li>En la ventana modal completa:<ul><li><strong>Día de la semana (*):</strong> Lunes a Domingo.</li><li><strong>Hora de inicio (*)</strong> y <strong>Hora de fin (*):</strong> Selectores cada 30 minutos desde <code>08:00</code> hasta <code>21:00</code>.</li><li><strong>Aforo máximo (*):</strong> Número entero entre <code>1</code> y <code>100</code> personas.</li><li><strong>Interruptor Habilitada / Bloqueada:</strong> Define si el turno acepta reservas.</li><li><strong>Motivo del bloqueo</strong> <em>(opcional, visible cuando el interruptor está en Bloqueada)</em>: Hasta <strong>150 caracteres</strong> (ej. <em>"Jornada veterinaria de vacunación"</em>). Este texto lo verán los clientes en el calendario público.</li></ul></li>
 <li>Presiona <strong>"Crear franja"</strong> o <strong>"Guardar cambios"</strong>.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/43_admin_modal_nueva_franja.png" alt="Figura 23: Ventana modal para crear o editar una franja horaria" />
-        <figcaption>Figura 23: Ventana modal para crear o editar una franja horaria</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/43_admin_modal_nueva_franja.png" alt="Figura 24: Ventana modal para crear o editar una franja horaria" />
+        <figcaption>Figura 24: Ventana modal para crear o editar una franja horaria</figcaption>
       </figure>
 <h3>Bloqueo y habilitación rápida en un clic</h3>
-<p>En la tarjeta de cualquier turno puedes hacer clic en <strong>"Bloquear"</strong> (si está habilitada) o <strong>"Habilitar"</strong> (si está bloqueada) para cambiar su disponibilidad al instante sin abrir el formulario.</p>
+<p>En la tarjeta de cualquier turno puedes hacer clic en <strong>"Bloquear"</strong> (si está habilitada) o <strong>"Habilitar"</strong> (si está bloqueada) para cambiar su disponibilidad al instante sin abrir el formulario. Si deseas explicar a los clientes la razón del cierre (por ejemplo, una jornada veterinaria o limpieza profunda), pulsa <strong>"Editar"</strong>, desactiva el turno como <strong>Franja bloqueada</strong> y redacta el <strong>Motivo del bloqueo</strong>.</p>
+
+      <figure class="figure-card   ">
+        <img src="./capturas/60_admin_modal_bloquear_franja.png" alt="Figura 25: Modal de edición mostrando el interruptor de bloqueo y el campo de motivo visible para clientes" />
+        <figcaption>Figura 25: Modal de edición mostrando el interruptor de bloqueo y el campo de motivo visible para clientes</figcaption>
+      </figure>
 <h3>Excepciones y Validaciones</h3>
 <table><thead><tr><th style="text-align:left">Situación / Error</th><th style="text-align:left">Causa</th><th style="text-align:left">Cómo resolverlo</th></tr></thead><tbody><tr><td style="text-align:left"><em>"El horario HH:MM - HH:MM se solapa con otra franja activa del día ..."</em></td><td style="text-align:left">Intentas crear, editar o re-habilitar un turno que se cruza con otro horario activo ese mismo día.</td><td style="text-align:left">Ajusta las horas para que no se superpongan, o bloquea primero la franja que choca.</td></tr><tr><td style="text-align:left"><em>"La hora de inicio debe ser anterior a la hora de finalización."</em></td><td style="text-align:left">Hora de fin igual o menor a hora de inicio.</td><td style="text-align:left">Selecciona una hora de fin posterior.</td></tr><tr><td style="text-align:left"><em>"El aforo máximo debe ser un número entero mayor a 0."</em></td><td style="text-align:left">Valor cero, negativo o decimal.</td><td style="text-align:left">Ingresa un número entero positivo (1 a 100).</td></tr></tbody></table>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/44_admin_modal_franja_solapamiento.png" alt="Figura 24: Mensaje de error por solapamiento al intentar crear un horario que se cruza con otro turno activo" />
-        <figcaption>Figura 24: Mensaje de error por solapamiento al intentar crear un horario que se cruza con otro turno activo</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/44_admin_modal_franja_solapamiento.png" alt="Figura 26: Mensaje de error por solapamiento al intentar crear un horario que se cruza con otro turno activo" />
+        <figcaption>Figura 26: Mensaje de error por solapamiento al intentar crear un horario que se cruza con otro turno activo</figcaption>
       </figure>
 <h2 id="10-postulaciones-de-adopcion-y-visitas-domiciliarias" class="chapter-title ">10. Postulaciones de Adopción y Visitas Domiciliarias</h2>
 <p><strong>¿Para qué sirve y quién lo usa?</strong> Es el núcleo del proceso de adopción responsable. Permite al personal revisar cada solicitud recibida, verificar los documentos confidenciales del postulante, agendar la inspección domiciliaria, emitir el dictamen correspondiente y dar paso a la formalización del contrato.</p>
@@ -655,24 +700,24 @@
 <li>En la pestaña <strong>Solicitudes de adopción</strong>, filtra por <strong>felino (nombre o código)</strong> o por <strong>fecha de envío</strong> (puedes borrar los filtros con <strong>"Limpiar filtros"</strong>). Haz clic en <strong>"Ver expediente"</strong> en la fila deseada.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/45_admin_bandeja_postulaciones.png" alt="Figura 25: Bandeja administrativa de postulaciones de adopción con filtros" />
-        <figcaption>Figura 25: Bandeja administrativa de postulaciones de adopción con filtros</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/45_admin_bandeja_postulaciones.png" alt="Figura 27: Bandeja administrativa de postulaciones de adopción con filtros" />
+        <figcaption>Figura 27: Bandeja administrativa de postulaciones de adopción con filtros</figcaption>
       </figure>
 <ol start="3">
 <li>Cambia a la pestaña <strong>Agenda de visitas domiciliarias</strong> para consultar todas las visitas programadas, filtrarlas por fecha y acceder directamente a <strong>"Emitir dictamen"</strong> o <strong>"Editar dictamen"</strong>.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/46_admin_agenda_visitas.png" alt="Figura 26: Pestaña Agenda de visitas domiciliarias" />
-        <figcaption>Figura 26: Pestaña Agenda de visitas domiciliarias</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/46_admin_agenda_visitas.png" alt="Figura 28: Pestaña Agenda de visitas domiciliarias" />
+        <figcaption>Figura 28: Pestaña Agenda de visitas domiciliarias</figcaption>
       </figure>
 <h3>10.2 Revisión del Expediente (Modo Lectura) y Visor Seguro</h3>
 <p>Al abrir un expediente aparece la etiqueta <strong>Modo lectura</strong>, lo que garantiza que las respuestas originales del postulante son inmutables y nadie puede alterarlas.</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/47_admin_expediente_secciones1_3.png" alt="Figura 27: Expediente de postulación — Secciones 1 a 3 (datos, cuestionario y documentación)" />
-        <figcaption>Figura 27: Expediente de postulación — Secciones 1 a 3 (datos, cuestionario y documentación)</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/47_admin_expediente_secciones1_3.png" alt="Figura 29: Expediente de postulación — Secciones 1 a 3 (datos, cuestionario y documentación)" />
+        <figcaption>Figura 29: Expediente de postulación — Secciones 1 a 3 (datos, cuestionario y documentación)</figcaption>
       </figure>
 <ol>
 <li><strong>Sección 1 (Información del postulante):</strong> Correo, teléfono, presupuesto mensual (Bs.) y dirección.</li>
@@ -680,9 +725,9 @@
 <li><strong>Sección 3 (Documentación adjunta — Visor Seguro):</strong> Muestra los 3 archivos obligatorios (<em>Cédula de identidad</em>, <em>Comprobante de servicios básicos</em> y <em>Croquis del domicilio</em>). Haz clic en <strong>"Visualizar documento"</strong> para descifrar y ver el archivo (imagen o PDF) dentro del visor protegido en pantalla, <strong>sin exponer ningún enlace público</strong>. Para cerrar el visor pulsa <code>X</code> o la tecla <code>Esc</code>.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/48_admin_visor_seguro_documento.png" alt="Figura 28: Visor Seguro de Documentos Cifrados (AES-256) abierto en el expediente" />
-        <figcaption>Figura 28: Visor Seguro de Documentos Cifrados (AES-256) abierto en el expediente</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/48_admin_visor_seguro_documento.png" alt="Figura 30: Visor Seguro de Documentos Cifrados (AES-256) abierto en el expediente" />
+        <figcaption>Figura 30: Visor Seguro de Documentos Cifrados (AES-256) abierto en el expediente</figcaption>
       </figure>
 <h3>10.3 Programar Visita Domiciliaria</h3>
 <ol>
@@ -692,9 +737,9 @@
 <li>Pulsa <strong>"Confirmar visita"</strong>.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/49_admin_modal_programar_visita.png" alt="Figura 29: Ventana modal para programar una visita domiciliaria" />
-        <figcaption>Figura 29: Ventana modal para programar una visita domiciliaria</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/49_admin_modal_programar_visita.png" alt="Figura 31: Ventana modal para programar una visita domiciliaria" />
+        <figcaption>Figura 31: Ventana modal para programar una visita domiciliaria</figcaption>
       </figure>
 <div class="callout-box callout-rule"><strong>Regla automática:</strong> Al confirmar la visita, el estado de la postulación cambia automáticamente a <strong><code>Visita domiciliaria programada</code></strong> y aparece de inmediato en la pestaña <em>Agenda de visitas domiciliarias</em>.</div>
 <h3>10.4 Emitir o Actualizar Dictamen Domiciliario</h3>
@@ -706,12 +751,17 @@
 <li>Escribe las <strong>Observaciones de la evaluación (*)</strong> y presiona <strong>"Guardar dictamen"</strong>.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/50_admin_modal_dictamen_adecuaciones.png" alt="Figura 30: Modal de emisión de dictamen domiciliario con lista de chequeo y plazo de subsanación" />
-        <figcaption>Figura 30: Modal de emisión de dictamen domiciliario con lista de chequeo y plazo de subsanación</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/50_admin_modal_dictamen_adecuaciones.png" alt="Figura 32: Modal de emisión de dictamen domiciliario con lista de chequeo y plazo de subsanación" />
+        <figcaption>Figura 32: Modal de emisión de dictamen domiciliario con lista de chequeo y plazo de subsanación</figcaption>
       </figure>
 <h3>10.5 Baja Administrativa (Cancelar Solicitud)</h3>
 <p>Si antes de la formalización definitiva el postulante desiste o incumple condiciones, haz clic en <strong>"Cancelar solicitud"</strong> en la barra superior del expediente, escribe el <strong>Motivo de cancelación (*)</strong> (hasta 300 caracteres) y confirma. El expediente mostrará un banner rojo de auditoría (<em>Motivo de baja, Cancelado por y Fecha de baja</em>) y el felino volverá automáticamente a <strong><code>DISPONIBLE</code></strong>.</p>
+
+      <figure class="figure-card   ">
+        <img src="./capturas/61_admin_modal_cancelar_postulacion.png" alt="Figura 33: Modal de baja administrativa mostrando la advertencia irreversible y el motivo obligatorio de cancelación" />
+        <figcaption>Figura 33: Modal de baja administrativa mostrando la advertencia irreversible y el motivo obligatorio de cancelación</figcaption>
+      </figure>
 <h3>Excepciones y Validaciones del Módulo</h3>
 <table><thead><tr><th style="text-align:left">Situación / Error</th><th style="text-align:left">Causa</th><th style="text-align:left">Cómo resolverlo</th></tr></thead><tbody><tr><td style="text-align:left"><em>"Precondición documental incompleta: se requieren los 3 documentos obligatorios..."</em></td><td style="text-align:left">La solicitud aún no tiene cargados los 3 archivos (<code>3/3</code>).</td><td style="text-align:left">Esperar o verificar que los 3 documentos obligatorios estén completos antes de agendar.</td></tr><tr><td style="text-align:left"><em>"Conflicto de agenda: ya existe una visita domiciliaria programada el ... entre ... y ..."</em></td><td style="text-align:left">Ya existe otra visita programada que se cruza en el mismo día y horario.</td><td style="text-align:left">Seleccionar otro horario o fecha libre en la agenda.</td></tr><tr><td style="text-align:left"><em>"Conflicto de agenda: el horario seleccionado se cruza con un turno/reserva activa en la cafetería."</em></td><td style="text-align:left">Choque con un turno activo en el café.</td><td style="text-align:left">Ajustar el horario de la visita fuera del rango en conflicto.</td></tr><tr><td style="text-align:left"><em>"La hora de finalización debe ser posterior a la hora de inicio."</em></td><td style="text-align:left">Hora fin igual o menor a hora inicio.</td><td style="text-align:left">Corregir el rango horario.</td></tr><tr><td style="text-align:left"><em>"Bloqueo de contrato: el dictamen domiciliario actual es '...' y debe estar explícitamente en 'APROBADA'."</em></td><td style="text-align:left">Se intenta formalizar o generar contrato sin dictamen aprobado.</td><td style="text-align:left">Programar la visita y emitir dictamen <code>APROBADA</code>.</td></tr><tr><td style="text-align:left"><em>"Conflicto: No se puede cancelar una postulación que ya cuenta con contrato firmado o ha sido formalmente aprobada."</em></td><td style="text-align:left">Se intenta cancelar una solicitud ya <code>APROBADA</code> o <code>APROBADA_FINALIZADA</code>.</td><td style="text-align:left">Las adopciones aprobadas/formalizadas no admiten cancelación directa por este botón.</td></tr></tbody></table>
 <h2 id="11-formalizacion-de-adopcion-contratos-pdf-carnet-sanitario-y-seguimiento" class="chapter-title ">11. Formalización de Adopción, Contratos PDF, Carnet Sanitario y Seguimiento</h2>
@@ -724,9 +774,9 @@
 <li>Pulsa el botón verde <strong>"Confirmar Adopción Definitiva"</strong>.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/51_admin_expediente_formalizacion.png" alt="Figura 31: Secciones 4 y 5 del expediente mostrando la adopción formalizada y las opciones de contrato PDF" />
-        <figcaption>Figura 31: Secciones 4 y 5 del expediente mostrando la adopción formalizada y las opciones de contrato PDF</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/51_admin_expediente_formalizacion.png" alt="Figura 34: Secciones 4 y 5 del expediente mostrando la adopción formalizada y las opciones de contrato PDF" />
+        <figcaption>Figura 34: Secciones 4 y 5 del expediente mostrando la adopción formalizada y las opciones de contrato PDF</figcaption>
       </figure>
 <div class="callout-box callout-rule"><strong>Regla automática:</strong> Al confirmar la adopción definitiva ocurren tres cambios atómicos simultáneos: (1) se crea el vínculo legal en estado <strong><code>VIGENTE</code></strong>, (2) el felino pasa a estado <strong><code>ADOPTADO</code></strong> (saliendo definitivamente del catálogo público) y (3) la postulación pasa a <strong><code>APROBADA_FINALIZADA</code></strong>.</div>
 <h3>11.2 Directorio de Adoptantes y Contratos</h3>
@@ -736,9 +786,9 @@
 <li><strong>Exportar adopciones a Excel (<code>.xlsx</code>):</strong> Filtra por <strong>Fecha adopción (Desde / Hasta)</strong> y <strong>Estado en reporte</strong> (<em>Vínculo vigente</em> / <em>Vínculo revocado</em>) y pulsa <strong>"Exportar a Excel (.xlsx)"</strong>. El archivo <code>Reporte_adopciones_YYYY-MM-DD.xlsx</code> incluye <strong>8 columnas</strong>: <code>ID Adopción</code>, <code>Código Felino</code>, <code>Felino</code>, <code>Adoptante</code>, <code>Email Adoptante</code>, <code>Teléfono</code>, <code>Estado Vínculo</code> y <code>Fecha Adopción</code>.</li>
 </ul>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/52_admin_directorio_adoptantes.png" alt="Figura 32: Directorio de Adoptantes y Contratos con exportación Excel, filtros y tarjetas legales" />
-        <figcaption>Figura 32: Directorio de Adoptantes y Contratos con exportación Excel, filtros y tarjetas legales</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/52_admin_directorio_adoptantes.png" alt="Figura 35: Directorio de Adoptantes y Contratos con exportación Excel, filtros y tarjetas legales" />
+        <figcaption>Figura 35: Directorio de Adoptantes y Contratos con exportación Excel, filtros y tarjetas legales</figcaption>
       </figure>
 <h3>11.3 Contrato Legal de Adopción (PDF) y Resguardo de Copia Firmada</h3>
 <ol>
@@ -746,9 +796,9 @@
 <li>El sistema genera y descarga automáticamente el documento A4 <code>Contrato_Adopcion_&lt;CODIGO&gt;_&lt;ID&gt;.pdf</code> autocompletado con:<ul><li><strong>Sección I:</strong> Datos del Adoptante Responsable (Nombre, CI, Dirección verificada, Teléfono y Correo).</li><li><strong>Sección II:</strong> Identificación del Felino (Nombre, Código único, Estado de esterilización o compromiso, Perfil VIF/ViLeF).</li><li><strong>Sección III:</strong> Las 4 cláusulas legales obligatorias (tenencia interior <em>indoor</em>, mantenimiento de mallas de seguridad, seguimiento post-adopción y prohibición de abandono o transferencia a terceros) y bloque de firmas.</li></ul></li>
 </ol>
 
-      <figure class="figure-card figure-pdf ">
-        <img src="./capturas/54_pdf_contrato_legal_oficial.png" alt="Figura 33: Ejemplo real del Contrato Legal de Adopción PDF generado por la plataforma" />
-        <figcaption>Figura 33: Ejemplo real del Contrato Legal de Adopción PDF generado por la plataforma</figcaption>
+      <figure class="figure-card figure-pdf  ">
+        <img src="./capturas/54_pdf_contrato_legal_oficial.png" alt="Figura 36: Ejemplo real del Contrato Legal de Adopción PDF generado por la plataforma" />
+        <figcaption>Figura 36: Ejemplo real del Contrato Legal de Adopción PDF generado por la plataforma</figcaption>
       </figure>
 <ol start="3">
 <li><strong>Subir la copia firmada:</strong> Imprime dos copias, hazlas firmar en el local y escanea o fotografía la copia firmada. Luego, en la tarjeta del adoptante, adjunta el archivo (<strong>PDF, PNG, JPG o WEBP, máximo 10 MB</strong>, guardado cifrado) <strong>o</strong> pega su enlace y presiona <strong>"Subir firmado"</strong>. La etiqueta cambiará de <em>Firma pendiente</em> a <strong>Contrato firmado</strong>.</li>
@@ -756,9 +806,9 @@
 <h3>11.4 Vista Previa y Descarga del Carnet Sanitario PDF</h3>
 <p>En el Directorio de Adoptantes, pulsa <strong>"Ver Carnet Sanitario PDF"</strong> sobre cualquier adopción para revisar su resumen médico oficial y descargar el archivo A4 <code>Carnet_Medico_&lt;CODIGO&gt;_&lt;ID&gt;.pdf</code> para entregar al adoptante.</p>
 
-      <figure class="figure-card figure-pdf ">
-        <img src="./capturas/55_pdf_carnet_medico_oficial.png" alt="Figura 34: Ejemplo real del Carnet Sanitario y Ficha Médica Resumida PDF generado por la plataforma" />
-        <figcaption>Figura 34: Ejemplo real del Carnet Sanitario y Ficha Médica Resumida PDF generado por la plataforma</figcaption>
+      <figure class="figure-card figure-pdf  ">
+        <img src="./capturas/55_pdf_carnet_medico_oficial.png" alt="Figura 37: Ejemplo real del Carnet Sanitario y Ficha Médica Resumida PDF generado por la plataforma" />
+        <figcaption>Figura 37: Ejemplo real del Carnet Sanitario y Ficha Médica Resumida PDF generado por la plataforma</figcaption>
       </figure>
 <h3>11.5 Auditoría y Calificación de la Bitácora Post-Adopción</h3>
 <ol>
@@ -768,9 +818,9 @@
 <li>Al calificar, el sistema registra automáticamente tu nombre y la fecha de revisión en la auditoría del control.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/53_admin_bitacora_calificacion.png" alt="Figura 35: Bitácora de Seguimiento Post-Adopción en vista administrativa con botones de calificación" />
-        <figcaption>Figura 35: Bitácora de Seguimiento Post-Adopción en vista administrativa con botones de calificación</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/53_admin_bitacora_calificacion.png" alt="Figura 38: Bitácora de Seguimiento Post-Adopción en vista administrativa con botones de calificación" />
+        <figcaption>Figura 38: Bitácora de Seguimiento Post-Adopción en vista administrativa con botones de calificación</figcaption>
       </figure>
 <h3>Excepciones y Validaciones</h3>
 <table><thead><tr><th style="text-align:left">Situación / Error</th><th style="text-align:left">Causa</th><th style="text-align:left">Cómo resolverlo</th></tr></thead><tbody><tr><td style="text-align:left"><em>"Conflicto de integridad: el felino '...' ya se encuentra en estado ADOPTADO."</em></td><td style="text-align:left">El gato ya fue formalizado en otra adopción.</td><td style="text-align:left">Verificar la ficha del felino en el Directorio de Adoptantes.</td></tr><tr><td style="text-align:left"><em>"Conflicto de unicidad: el felino '...' ya posee un vínculo de adopción vigente."</em></td><td style="text-align:left">Ya existe un vínculo activo para ese gato.</td><td style="text-align:left">No se permite duplicar propietarios legales para el mismo felino.</td></tr><tr><td style="text-align:left"><em>"La postulación aún no ha sido consolidada en adopciones_formales."</em></td><td style="text-align:left">Se intentó descargar el Contrato PDF antes de presionar <em>Confirmar Adopción Definitiva</em>.</td><td style="text-align:left">Confirma primero la adopción definitiva en la Sección 5 del expediente.</td></tr><tr><td style="text-align:left"><em>"Adjunta el archivo PDF/imagen del contrato firmado o ingresa su enlace."</em></td><td style="text-align:left">Se pulsó <em>Subir firmado</em> sin elegir archivo ni escribir URL.</td><td style="text-align:left">Selecciona el archivo escaneado o pega el enlace antes de enviar.</td></tr></tbody></table>
@@ -782,15 +832,17 @@
 <li>Presiona <strong>"Descargar plantilla oficial (.xlsx)"</strong> para obtener el archivo <code>Plantilla_Importacion_Felinos.xlsx</code> (hoja <code>Plantilla_Felinos</code>).</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/56_admin_importacion_inicial.png" alt="Figura 36: Pantalla inicial de Importación Masiva de Felinos mostrando la estructura oficial de columnas" />
-        <figcaption>Figura 36: Pantalla inicial de Importación Masiva de Felinos mostrando la estructura oficial de columnas</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/56_admin_importacion_inicial.png" alt="Figura 39: Pantalla inicial de Importación Masiva de Felinos mostrando la estructura oficial de columnas" />
+        <figcaption>Figura 39: Pantalla inicial de Importación Masiva de Felinos mostrando la estructura oficial de columnas</figcaption>
       </figure>
 <ol start="3">
 <li>Llena tus registros respetando exactamente los nombres de las <strong>10 columnas</strong>:</li>
 </ol>
 <table><thead><tr><th style="text-align:left">Columna</th><th style="text-align:center">Obligatoria</th><th style="text-align:left">Valores permitidos / Formato</th></tr></thead><tbody><tr><td style="text-align:left"><code>codigo_felino</code></td><td style="text-align:center"><strong>Sí</strong></td><td style="text-align:left">Código único (no puede repetirse dentro del Excel ni existir ya en la base de datos).</td></tr><tr><td style="text-align:left"><code>nombre</code></td><td style="text-align:center"><strong>Sí</strong></td><td style="text-align:left">Nombre del felino (no puede quedar vacío).</td></tr><tr><td style="text-align:left"><code>peso</code></td><td style="text-align:center"><strong>Sí</strong></td><td style="text-align:left">Número positivo mayor a <code>0</code> (ej. <code>3.8</code>).</td></tr><tr><td style="text-align:left"><code>edad_meses</code></td><td style="text-align:center"><strong>Sí</strong></td><td style="text-align:left">Número <strong>entero</strong> positivo mayor a <code>0</code> (ej. <code>12</code>).</td></tr><tr><td style="text-align:left"><code>sexo</code></td><td style="text-align:center">No</td><td style="text-align:left"><code>MACHO</code> o <code>HEMBRA</code> (o vacío).</td></tr><tr><td style="text-align:left"><code>estado</code></td><td style="text-align:center">No</td><td style="text-align:left"><code>CUARENTENA</code>, <code>DISPONIBLE</code>, <code>ADOPCION</code> o <code>ADOPTADO</code>. <em>Si se deja vacío, el sistema asigna <code>DISPONIBLE</code>.</em></td></tr><tr><td style="text-align:left"><code>talla</code></td><td style="text-align:center">No</td><td style="text-align:left">Ej. <code>Pequeño</code>, <code>Mediano</code>, <code>Grande</code>.</td></tr><tr><td style="text-align:left"><code>color_pelaje</code></td><td style="text-align:center">No</td><td style="text-align:left">Texto libre.</td></tr><tr><td style="text-align:left"><code>temperamento</code></td><td style="text-align:center">No</td><td style="text-align:left">Texto libre.</td></tr><tr><td style="text-align:left"><code>esterilizado</code></td><td style="text-align:center">No</td><td style="text-align:left"><code>SI</code>, <code>SÍ</code>, <code>TRUE</code> o <code>1</code> para marcar como esterilizado; cualquier otro valor o vacío queda en <em>No</em>.</td></tr></tbody></table>
 <p><em>(Las filas completamente vacías se ignoran automáticamente).</em></p>
+<h4>Ejemplo de filas válidas listas para tu hoja Excel</h4>
+<table class="table-dense"><thead><tr><th style="text-align:left"><code>codigo_felino</code></th><th style="text-align:left"><code>nombre</code></th><th style="text-align:center"><code>peso</code></th><th style="text-align:center"><code>edad_meses</code></th><th style="text-align:center"><code>sexo</code></th><th style="text-align:center"><code>estado</code></th><th style="text-align:center"><code>talla</code></th><th style="text-align:left"><code>color_pelaje</code></th><th style="text-align:left"><code>temperamento</code></th><th style="text-align:center"><code>esterilizado</code></th></tr></thead><tbody><tr><td style="text-align:left"><code>CAT-TEO-101</code></td><td style="text-align:left">Canela</td><td style="text-align:center"><code>3.4</code></td><td style="text-align:center"><code>14</code></td><td style="text-align:center"><code>HEMBRA</code></td><td style="text-align:center"><code>DISPONIBLE</code></td><td style="text-align:center"><code>Mediano</code></td><td style="text-align:left">Naranja atigrado</td><td style="text-align:left">Cariñosa y tranquila</td><td style="text-align:center"><code>SI</code></td></tr><tr><td style="text-align:left"><code>CAT-TEO-102</code></td><td style="text-align:left">Michi</td><td style="text-align:center"><code>2.1</code></td><td style="text-align:center"><code>5</code></td><td style="text-align:center"><code>MACHO</code></td><td style="text-align:center"><code>CUARENTENA</code></td><td style="text-align:center"><code>Pequeño</code></td><td style="text-align:left">Blanco con gris</td><td style="text-align:left">Juguetón y curioso</td><td style="text-align:center"><code>NO</code></td></tr></tbody></table>
 <h3>Paso 2: Subir y Procesar el Lote</h3>
 <ol>
 <li>Arrastra tu archivo <code>.xlsx</code> (máximo <strong>10 MB</strong>) al recuadro punteado o haz clic para seleccionarlo desde tu equipo.</li>
@@ -799,16 +851,16 @@
 <h3>Paso 3A: Lote Rechazado con Rollback (Si existe algún error)</h3>
 <div class="callout-box callout-rule"><strong>Regla automática — Integridad Todo o Nada:</strong> Si <strong>aunque sea una sola fila</strong> contiene un error (un código repetido, un peso negativo, una edad en cero, un estado no válido o un código que ya existe en el sistema), <strong>no se guarda ningún registro del archivo</strong>. En su lugar, aparecerá un recuadro rojo con la tabla exacta indicando <strong>Fila Excel</strong>, <strong>Columna</strong> y <strong>Detalle del error</strong> para que corrijas tu planilla y la vuelvas a subir.</div>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/57_admin_importacion_errores_rollback.png" alt="Figura 37: Ejemplo real de lote rechazado mostrando el rollback aplicado y la tabla detallada de errores por fila" />
-        <figcaption>Figura 37: Ejemplo real de lote rechazado mostrando el rollback aplicado y la tabla detallada de errores por fila</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/57_admin_importacion_errores_rollback.png" alt="Figura 40: Ejemplo real de lote rechazado mostrando el rollback aplicado y la tabla detallada de errores por fila" />
+        <figcaption>Figura 40: Ejemplo real de lote rechazado mostrando el rollback aplicado y la tabla detallada de errores por fila</figcaption>
       </figure>
 <h3>Paso 3B: Importación Exitosa</h3>
 <p>Cuando todas las filas cumplen las reglas, aparece el recuadro verde confirmando cuántos felinos se insertaron, los <strong>códigos asignados</strong> y accesos rápidos para <strong>"Importar otro lote"</strong> o <strong>"Ver felinos registrados"</strong>.</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/58_admin_importacion_exitosa.png" alt="Figura 38: Resultado exitoso de importación masiva mostrando los códigos asignados en el lote" />
-        <figcaption>Figura 38: Resultado exitoso de importación masiva mostrando los códigos asignados en el lote</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/58_admin_importacion_exitosa.png" alt="Figura 41: Resultado exitoso de importación masiva mostrando los códigos asignados en el lote" />
+        <figcaption>Figura 41: Resultado exitoso de importación masiva mostrando los códigos asignados en el lote</figcaption>
       </figure>
 <h3>Excepciones Adicionales del Módulo</h3>
 <ul>
@@ -826,25 +878,25 @@
 <li>Haz clic en <strong>Adopta</strong> (o en <strong>"Ver gatitos disponibles"</strong>) para abrir el <strong>Catálogo en Adopción</strong>.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/01_inicio_publico.png" alt="Figura 39: Página de inicio pública de Proyecto Teo &amp; Teo Cat Café" />
-        <figcaption>Figura 39: Página de inicio pública de Proyecto Teo &amp; Teo Cat Café</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/01_inicio_publico.png" alt="Figura 42: Página de inicio pública de Proyecto Teo &amp; Teo Cat Café" />
+        <figcaption>Figura 42: Página de inicio pública de Proyecto Teo &amp; Teo Cat Café</figcaption>
       </figure>
 <ol start="3">
 <li>En el catálogo verás únicamente a los felinos en estado <strong>Disponible</strong> (los felinos en <em>Cuarentena</em> o ya <em>Adoptados</em> no aparecen aquí). Cada tarjeta muestra su foto, código único, sexo, edad, peso/talla, temperamento, color de pelaje e historia.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/02_catalogo_completo.png" alt="Figura 40: Catálogo público de felinos disponibles para adopción" />
-        <figcaption>Figura 40: Catálogo público de felinos disponibles para adopción</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/02_catalogo_completo.png" alt="Figura 43: Catálogo público de felinos disponibles para adopción" />
+        <figcaption>Figura 43: Catálogo público de felinos disponibles para adopción</figcaption>
       </figure>
 <ol start="4">
 <li>Usa la barra de búsqueda superior para filtrar en tiempo real por <strong>nombre, código felino, temperamento o color de pelaje</strong> (el contador a la derecha indica cuántos coinciden).</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/03_catalogo_busqueda.png" alt="Figura 41: Catálogo filtrado en tiempo real mediante el buscador" />
-        <figcaption>Figura 41: Catálogo filtrado en tiempo real mediante el buscador</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/03_catalogo_busqueda.png" alt="Figura 44: Catálogo filtrado en tiempo real mediante el buscador" />
+        <figcaption>Figura 44: Catálogo filtrado en tiempo real mediante el buscador</figcaption>
       </figure>
 <ol start="5">
 <li>Al presionar <strong>"Quiero Adoptar"</strong> en la tarjeta del gatito que elegiste, irás al asistente de postulación. <em>(Si aún no iniciaste sesión, el sistema te redirigirá primero a la pantalla de acceso).</em></li>
@@ -858,30 +910,35 @@
 <li>A la derecha se mostrarán todos los turnos programados para ese día con su estado:<ul><li><strong>Disponible (verde):</strong> Muestra cuántos cupos quedan de su aforo máximo (ej. <em>8 de 8 cupos disponibles</em>).</li><li><strong>Agotado (rojo):</strong> No quedan cupos libres para ese horario.</li><li><strong>Bloqueado (ámbar):</strong> Turno cerrado temporalmente, mostrando el motivo definido por el local (ej. <em>"Jornada veterinaria de vacunación"</em>).</li></ul></li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/08_visita_calendario_disponible.png" alt="Figura 42: Calendario de visitas mostrando turnos disponibles y cupos restantes" />
-        <figcaption>Figura 42: Calendario de visitas mostrando turnos disponibles y cupos restantes</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/08_visita_calendario_disponible.png" alt="Figura 45: Calendario de visitas mostrando turnos disponibles y cupos restantes" />
+        <figcaption>Figura 45: Calendario de visitas mostrando turnos disponibles y cupos restantes</figcaption>
       </figure>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/09_visita_turno_bloqueado.png" alt="Figura 43: Ejemplo de turno bloqueado mostrando al cliente el motivo configurado por el local" />
-        <figcaption>Figura 43: Ejemplo de turno bloqueado mostrando al cliente el motivo configurado por el local</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/09_visita_turno_bloqueado.png" alt="Figura 46: Ejemplo de turno bloqueado mostrando al cliente el motivo configurado por el local" />
+        <figcaption>Figura 46: Ejemplo de turno bloqueado mostrando al cliente el motivo configurado por el local</figcaption>
       </figure>
 <ol start="4">
 <li>Haz clic en un turno <strong>Disponible</strong>, despliega <strong>Cantidad de personas</strong> (solo permite elegir hasta el número de cupos libres) y presiona <strong>"Continuar con la reserva"</strong>. <em>(Si no has iniciado sesión, aparecerá un recuadro con botón directo a Iniciar sesión).</em></li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/10_visita_seleccion_personas.png" alt="Figura 44: Selección de turno y cantidad de visitantes" />
-        <figcaption>Figura 44: Selección de turno y cantidad de visitantes</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/10_visita_seleccion_personas.png" alt="Figura 47: Selección de turno y cantidad de visitantes" />
+        <figcaption>Figura 47: Selección de turno y cantidad de visitantes</figcaption>
       </figure>
 <ol start="5">
 <li>Revisa el <strong>Resumen de tu reserva</strong> (Fecha, Horario y Visitantes). Puedes pulsar <strong>"Modificar"</strong> para cambiar la cantidad o <strong>"Confirmar reserva"</strong> para finalizar. Al confirmarse, verás el aviso verde de éxito con los cupos restantes actualizados y un botón directo a <strong>"Ver mis reservas"</strong>.</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/11_visita_resumen_confirmar.png" alt="Figura 45: Resumen previo a la confirmación definitiva de la reserva" />
-        <figcaption>Figura 45: Resumen previo a la confirmación definitiva de la reserva</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/11_visita_resumen_confirmar.png" alt="Figura 48: Resumen previo a la confirmación definitiva de la reserva" />
+        <figcaption>Figura 48: Resumen previo a la confirmación definitiva de la reserva</figcaption>
+      </figure>
+
+      <figure class="figure-card   figure-mobile">
+        <img src="./capturas/62_movil_visita_reservas.png" alt="Figura 49: Vista móvil adaptable de la pantalla de reservas de visita desde un teléfono celular" />
+        <figcaption>Figura 49: Vista móvil adaptable de la pantalla de reservas de visita desde un teléfono celular</figcaption>
       </figure>
 <h3>Excepciones y Reglas de Control de Aforo</h3>
 <ul>
@@ -906,16 +963,16 @@
 <li><strong>Dirección del domicilio (*):</strong> Dirección completa (mínimo 5 caracteres).</li>
 </ul>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/12_postulacion_paso1_datos.png" alt="Figura 46: Asistente de adopción — Paso 1 (Datos del postulante)" />
-        <figcaption>Figura 46: Asistente de adopción — Paso 1 (Datos del postulante)</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/12_postulacion_paso1_datos.png" alt="Figura 50: Asistente de adopción — Paso 1 (Datos del postulante)" />
+        <figcaption>Figura 50: Asistente de adopción — Paso 1 (Datos del postulante)</figcaption>
       </figure>
 <h3>Paso 2 — Vivienda y tenencia responsable</h3>
 <p>Responde <strong>Sí</strong> o <strong>No</strong> a las 3 preguntas obligatorias (<code>*</code>): mallas de protección en ventanas/balcones, permiso del propietario o reglamento del edificio, y compromiso de tenencia responsable (esterilización, vacunas y no abandono). Opcionalmente indica si tienes otros animales en casa y cuántas horas al día estaría solo el gatito (de <code>0</code> a <code>24</code>). Pulsa <strong>"Siguiente"</strong>.</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/13_postulacion_paso2_vivienda.png" alt="Figura 47: Asistente de adopción — Paso 2 (Vivienda y tenencia responsable)" />
-        <figcaption>Figura 47: Asistente de adopción — Paso 2 (Vivienda y tenencia responsable)</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/13_postulacion_paso2_vivienda.png" alt="Figura 51: Asistente de adopción — Paso 2 (Vivienda y tenencia responsable)" />
+        <figcaption>Figura 51: Asistente de adopción — Paso 2 (Vivienda y tenencia responsable)</figcaption>
       </figure>
 <h3>Paso 3 — Carga de documentos de respaldo</h3>
 <p>Arrastra cada archivo sobre su zona punteada o haz clic para buscarlo.</p>
@@ -924,21 +981,21 @@
 <li>Si intentas subir un formato no permitido (como <code>.txt</code>, <code>.docx</code> o <code>.heic</code>) o un archivo mayor a <strong>5 MB</strong>, aparecerá de inmediato un aviso rojo debajo de ese recuadro sin perder lo que ya cargaste.</li>
 </ul>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/14_postulacion_paso3_docs_parcial.png" alt="Figura 48: Paso 3 mostrando un documento cargado, uno pendiente y un ejemplo de error por formato no válido" />
-        <figcaption>Figura 48: Paso 3 mostrando un documento cargado, uno pendiente y un ejemplo de error por formato no válido</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/14_postulacion_paso3_docs_parcial.png" alt="Figura 52: Paso 3 mostrando un documento cargado, uno pendiente y un ejemplo de error por formato no válido" />
+        <figcaption>Figura 52: Paso 3 mostrando un documento cargado, uno pendiente y un ejemplo de error por formato no válido</figcaption>
       </figure>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/15_postulacion_paso3_docs_completos.png" alt="Figura 49: Paso 3 con los tres documentos obligatorios cargados correctamente (3/3)" />
-        <figcaption>Figura 49: Paso 3 con los tres documentos obligatorios cargados correctamente (3/3)</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/15_postulacion_paso3_docs_completos.png" alt="Figura 53: Paso 3 con los tres documentos obligatorios cargados correctamente (3/3)" />
+        <figcaption>Figura 53: Paso 3 con los tres documentos obligatorios cargados correctamente (3/3)</figcaption>
       </figure>
 <h3>Paso 4 — Revisión y confirmación</h3>
 <p>Verifica todos tus datos, respuestas y los 3 archivos adjuntos (puedes usar <strong>"Anterior"</strong> para corregir cualquier paso). Al pulsar <strong>"Confirmar y enviar postulación"</strong>, el sistema registra tu solicitud, cifra tus documentos (AES-256) y muestra la pantalla final de confirmación.</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/16_postulacion_paso4_revision.png" alt="Figura 50: Paso 4 — Resumen completo previo al envío definitivo de la postulación" />
-        <figcaption>Figura 50: Paso 4 — Resumen completo previo al envío definitivo de la postulación</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/16_postulacion_paso4_revision.png" alt="Figura 54: Paso 4 — Resumen completo previo al envío definitivo de la postulación" />
+        <figcaption>Figura 54: Paso 4 — Resumen completo previo al envío definitivo de la postulación</figcaption>
       </figure>
 <div class="callout-box callout-rule"><strong>Regla automática — Inmutabilidad y exclusión:</strong> Una vez enviada, la solicitud queda <strong>cerrada y no admite modificaciones posteriores</strong>. Además, solo es posible postular a felinos que sigan en estado <code>DISPONIBLE</code> al momento del envío; si el felino cambió de estado antes de confirmar, el sistema avisará: <em>"El felino ... no se encuentra disponible."</em></div>
 <h2 id="16-uso-de-mi-perfil-reservas-postulaciones-carnet-y-seguimiento" class="chapter-title ">16. Uso de "Mi Perfil" (Reservas, Postulaciones, Carnet y Seguimiento)</h2>
@@ -946,16 +1003,16 @@
 <h3>16.1 Pestaña "Mis reservas"</h3>
 <p>Muestra el historial de todas tus visitas agendadas con fecha, horario, cantidad de personas, estado (<em>Confirmada</em>, <em>Completada</em>, <em>Cancelada</em>, <em>No asistió</em>) y el botón <strong>"Agendar visita"</strong>.</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/17_perfil_mis_reservas.png" alt="Figura 51: Mi Perfil — Pestaña Mis reservas" />
-        <figcaption>Figura 51: Mi Perfil — Pestaña Mis reservas</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/17_perfil_mis_reservas.png" alt="Figura 55: Mi Perfil — Pestaña Mis reservas" />
+        <figcaption>Figura 55: Mi Perfil — Pestaña Mis reservas</figcaption>
       </figure>
 <h3>16.2 Pestaña "Mis postulaciones"</h3>
 <p>Permite seguir en tiempo real el estado de todas tus solicitudes de adopción y la verificación de tus documentos (<code>Documentación completa (3/3)</code>).</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/18_perfil_mis_postulaciones.png" alt="Figura 52: Mi Perfil — Pestaña Mis postulaciones con seguimiento de estados" />
-        <figcaption>Figura 52: Mi Perfil — Pestaña Mis postulaciones con seguimiento de estados</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/18_perfil_mis_postulaciones.png" alt="Figura 56: Mi Perfil — Pestaña Mis postulaciones con seguimiento de estados" />
+        <figcaption>Figura 56: Mi Perfil — Pestaña Mis postulaciones con seguimiento de estados</figcaption>
       </figure>
 <h4>Subsanación de adecuaciones domiciliarias</h4>
 <p>Si tu solicitud pasa a estado <strong><code>Pendiente de adecuaciones</code></strong>, dentro de su tarjeta se abrirá el recuadro <strong>Adecuaciones requeridas en domicilio</strong>, indicando la <strong>fecha límite</strong> y las observaciones exactas de la visita.</p>
@@ -964,31 +1021,31 @@
 <li>Presiona <strong>"Guardar evidencias"</strong>. Las fotos quedarán visibles en tu galería y en el expediente del administrador para su nueva evaluación.</li>
 </ol>
 
-      <figure class="figure-card  figure-compact">
-        <img src="./capturas/19_perfil_subsanacion_adecuaciones.png" alt="Figura 53: Recuadro de Subsanación de Adecuaciones con fecha límite y registro de evidencias fotográficas" />
-        <figcaption>Figura 53: Recuadro de Subsanación de Adecuaciones con fecha límite y registro de evidencias fotográficas</figcaption>
+      <figure class="figure-card  figure-compact ">
+        <img src="./capturas/19_perfil_subsanacion_adecuaciones.png" alt="Figura 57: Recuadro de Subsanación de Adecuaciones con fecha límite y registro de evidencias fotográficas" />
+        <figcaption>Figura 57: Recuadro de Subsanación de Adecuaciones con fecha límite y registro de evidencias fotográficas</figcaption>
       </figure>
 <div class="callout-box callout-error"><strong>Excepción por plazo vencido:</strong> Si llega una fecha posterior a la <strong>fecha límite de subsanación</strong>, el formulario se bloquea automáticamente y muestra el aviso rojo: <em>"El plazo de subsanación venció el YYYY-MM-DD. Ya no es posible registrar nuevas evidencias."</em> Tampoco se permiten enlaces duplicados ni formatos de URL inválidos.</div>
 <h4>Cancelar una solicitud de adopción</h4>
 <p>Si cambian tus planes mientras tu solicitud aún no ha sido formalizada, pulsa <strong>"Cancelar solicitud"</strong> en la tarjeta, escribe el <strong>Motivo de cancelación (*)</strong> (máximo 300 caracteres) y pulsa <strong>"Confirmar cancelación"</strong>. La acción es irreversible y devuelve inmediatamente al felino al catálogo público.</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/20_perfil_modal_cancelar.png" alt="Figura 54: Ventana de confirmación para cancelar una solicitud de adopción" />
-        <figcaption>Figura 54: Ventana de confirmación para cancelar una solicitud de adopción</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/20_perfil_modal_cancelar.png" alt="Figura 58: Ventana de confirmación para cancelar una solicitud de adopción" />
+        <figcaption>Figura 58: Ventana de confirmación para cancelar una solicitud de adopción</figcaption>
       </figure>
 <h3>16.3 Pestaña "Mis adopciones" (Carnet Médico PDF y Bitácora)</h3>
 <p>Cuando tu adopción sea formalizada, aparecerá aquí cada felino adoptado con dos botones exclusivos:</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/21_perfil_mis_adopciones.png" alt="Figura 55: Mi Perfil — Pestaña Mis adopciones con botones de Seguimiento y Carnet Sanitario" />
-        <figcaption>Figura 55: Mi Perfil — Pestaña Mis adopciones con botones de Seguimiento y Carnet Sanitario</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/21_perfil_mis_adopciones.png" alt="Figura 59: Mi Perfil — Pestaña Mis adopciones con botones de Seguimiento y Carnet Sanitario" />
+        <figcaption>Figura 59: Mi Perfil — Pestaña Mis adopciones con botones de Seguimiento y Carnet Sanitario</figcaption>
       </figure>
 <h4>Ver y descargar el Carnet Sanitario PDF</h4>
 <p>Haz clic en <strong>"Ver carnet sanitario"</strong> para abrir el documento oficial con el estado de castración, resultados VIF/ViLeF, tabla de vacunas aplicadas con próximos refuerzos, desparasitaciones y recomendaciones de cuidado. Presiona <strong>"Descargar Carnet PDF"</strong> para guardar el archivo en tu dispositivo.</p>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/22_perfil_carnet_medico_lleno.png" alt="Figura 56: Vista previa completa del Carnet Médico Oficial con botón de descarga PDF" />
-        <figcaption>Figura 56: Vista previa completa del Carnet Médico Oficial con botón de descarga PDF</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/22_perfil_carnet_medico_lleno.png" alt="Figura 60: Vista previa completa del Carnet Médico Oficial con botón de descarga PDF" />
+        <figcaption>Figura 60: Vista previa completa del Carnet Médico Oficial con botón de descarga PDF</figcaption>
       </figure>
 <h4>Registrar controles en la Bitácora de Seguimiento Post-Adopción</h4>
 <p>Haz clic en <strong>"Seguimiento"</strong> para abrir la bitácora de tu gatito:</p>
@@ -999,14 +1056,14 @@
 <li>Presiona <strong>"Enviar reporte de seguimiento"</strong>. Tu reporte se añadirá al <strong>Historial cronológico de controles</strong> en estado <em>Pendiente de revisión</em>, y cuando el equipo de Teo Cat Café lo revise verás su calificación (<strong><code>Satisfactorio</code></strong> o <strong><code>Con observación</code></strong>).</li>
 </ol>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/23_perfil_bitacora_formulario.png" alt="Figura 57: Bitácora de Seguimiento Post-Adopción — Formulario de registro con fotografía cargada" />
-        <figcaption>Figura 57: Bitácora de Seguimiento Post-Adopción — Formulario de registro con fotografía cargada</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/23_perfil_bitacora_formulario.png" alt="Figura 61: Bitácora de Seguimiento Post-Adopción — Formulario de registro con fotografía cargada" />
+        <figcaption>Figura 61: Bitácora de Seguimiento Post-Adopción — Formulario de registro con fotografía cargada</figcaption>
       </figure>
 
-      <figure class="figure-card  ">
-        <img src="./capturas/24_perfil_bitacora_historial.png" alt="Figura 58: Bitácora de Seguimiento Post-Adopción — Historial cronológico con calificaciones" />
-        <figcaption>Figura 58: Bitácora de Seguimiento Post-Adopción — Historial cronológico con calificaciones</figcaption>
+      <figure class="figure-card   ">
+        <img src="./capturas/24_perfil_bitacora_historial.png" alt="Figura 62: Bitácora de Seguimiento Post-Adopción — Historial cronológico con calificaciones" />
+        <figcaption>Figura 62: Bitácora de Seguimiento Post-Adopción — Historial cronológico con calificaciones</figcaption>
       </figure>
 <div class="callout-box callout-error"><strong>Excepciones en Bitácora:</strong> Si intentas enviar sin foto o sin observación, el sistema lo bloqueará. Si la foto supera <strong>10 MB</strong> o no es una imagen válida, mostrará un aviso de error. El formulario de registro solo está habilitado mientras el vínculo legal de adopción se encuentre en estado <code>VIGENTE</code>.</div>
 <div class="part-banner"><h1>PARTE III — GUÍAS RÁPIDAS DEL MOSTRADOR, EXCEPCIONES, FAQ Y SOPORTE</h1></div>
@@ -1111,10 +1168,10 @@
 <h2 id="22-contacto-y-soporte-del-local" class="chapter-title ">22. Contacto y Soporte del Local</h2>
 <ul>
 <li><strong>Establecimiento:</strong> Teo Cat Café — Proyecto Teo</li>
-<li><strong>Dirección del local:</strong> <em>(Completar con la dirección física del establecimiento)</em></li>
-<li><strong>Teléfono / WhatsApp de atención:</strong> <em>(Completar con el número oficial de contacto)</em></li>
-<li><strong>Horario de atención:</strong> <em>(Completar con los días y horarios de apertura)</em></li>
-<li><strong>Correo / Contacto de soporte técnico:</strong> <em>(Completar con el contacto del responsable técnico)</em></li>
+<li><strong>Dirección del local:</strong> Calle Montevideo N° 226, esquina Av. Capitán Ravelo (Sopocachi / Centro), La Paz, Bolivia</li>
+<li><strong>Teléfono / WhatsApp de atención:</strong> <code>+591 62379506</code></li>
+<li><strong>Horario de atención:</strong> Lunes a domingo, de 09:00 a 21:00</li>
+<li><strong>Redes sociales oficiales:</strong> Facebook, Instagram y TikTok (<em>Teo Cat Café</em>)</li>
 </ul>
 
   </main>
