@@ -1,8 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Award, FileCheck2, Search } from 'lucide-react'
+import { Award, FileCheck2, Search, Stethoscope, X, HeartPulse } from 'lucide-react'
 import TarjetaPropietarioLegal from '../../components/TarjetaPropietarioLegal'
+import CarnetMedicoPreview from '../../components/CarnetMedicoPreview'
+import BitacoraSeguimientoModal from '../../components/BitacoraSeguimientoModal'
+import PanelExportarExcel from '../../components/PanelExportarExcel'
+import { obtenerResumenCarnetMedico } from '../../services/carnetMedicoService'
 import { listarAdopcionesFormales } from '../../services/adopcionesService'
 import type { AdopcionFormalItem } from '../../types/adopcion'
+import type { CarnetMedicoResumenDto } from '../../types/carnetMedico'
 
 export default function DirectorioAdoptantes() {
     const [adopciones, setAdopciones] = useState<AdopcionFormalItem[]>([])
@@ -11,6 +16,26 @@ export default function DirectorioAdoptantes() {
 
     const [busqueda, setBusqueda] = useState('')
     const [filtroContrato, setFiltroContrato] = useState<'TODOS' | 'FIRMADOS' | 'PENDIENTES'>('TODOS')
+
+    const [carnetActivo, setCarnetActivo] = useState<CarnetMedicoResumenDto | null>(null)
+    const [cargandoCarnet, setCargandoCarnet] = useState(false)
+
+    const [adopcionSeguimiento, setAdopcionSeguimiento] = useState<AdopcionFormalItem | null>(null)
+
+    async function abrirVistaPreviaCarnet(item: AdopcionFormalItem) {
+        setCargandoCarnet(true)
+        try {
+            const resumen = await obtenerResumenCarnetMedico(item.adopcionId, {
+                felinoNombre: item.gatoNombre,
+                codigoFelino: item.codigoFelino,
+                adoptanteNombre: item.nombreCompleto,
+                fechaAdopcion: item.fechaAdopcion,
+            })
+            setCarnetActivo(resumen)
+        } finally {
+            setCargandoCarnet(false)
+        }
+    }
 
     function cargarAdopciones() {
         setCargando(true)
@@ -71,6 +96,17 @@ export default function DirectorioAdoptantes() {
                     <span>{adopciones.length} adopciones formalizadas</span>
                 </div>
             </header>
+
+            {/* Exportación operativa a Excel (.xlsx) */}
+            <PanelExportarExcel
+                modulo="adopciones"
+                tituloModulo="Adopciones"
+                etiquetaFecha="Fecha adopción"
+                opcionesEstado={[
+                    { valor: 'VIGENTE', etiqueta: 'Vínculo vigente' },
+                    { valor: 'REVOCADO', etiqueta: 'Vínculo revocado' },
+                ]}
+            />
 
             {/* Barra de búsqueda y filtro */}
             <div className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-[0_10px_30px_rgba(23,38,65,0.05)] ring-1 ring-beige/70 sm:flex-row sm:items-center sm:justify-between">
@@ -136,21 +172,86 @@ export default function DirectorioAdoptantes() {
             ) : (
                 <div className="space-y-4">
                     {adopcionesFiltradas.map((item) => (
-                        <TarjetaPropietarioLegal
-                            key={item.adopcionId}
-                            propietario={item}
-                            codigoFelino={item.codigoFelino}
-                            gatoNombre={item.gatoNombre}
-                            onContratoActualizado={(cambios) =>
-                                setAdopciones((prev) =>
-                                    prev.map((a) =>
-                                        a.adopcionId === item.adopcionId ? { ...a, ...cambios } : a
+                        <div key={item.adopcionId} className="space-y-2">
+                            <div className="flex flex-wrap justify-end gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setAdopcionSeguimiento(item)}
+                                    className="inline-flex items-center gap-1.5 rounded-xl bg-crema px-3.5 py-2 font-semibold text-marino ring-1 ring-beige transition hover:bg-celeste/30 cursor-pointer"
+                                >
+                                    <HeartPulse className="h-3.5 w-3.5 text-cafe" />
+                                    <span>Seguimiento Post-Adopción</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => abrirVistaPreviaCarnet(item)}
+                                    className="inline-flex items-center gap-1.5 rounded-xl bg-marino px-3.5 py-2 text-xs font-semibold text-crema shadow-xs transition hover:bg-marino/90 cursor-pointer"
+                                >
+                                    <Stethoscope className="h-3.5 w-3.5" />
+                                    <span>Ver Carnet Sanitario PDF</span>
+                                </button>
+                            </div>
+
+                            <TarjetaPropietarioLegal
+                                propietario={item}
+                                codigoFelino={item.codigoFelino}
+                                gatoNombre={item.gatoNombre}
+                                onContratoActualizado={(cambios) =>
+                                    setAdopciones((prev) =>
+                                        prev.map((a) =>
+                                            a.adopcionId === item.adopcionId ? { ...a, ...cambios } : a
+                                        )
                                     )
-                                )
-                            }
-                        />
+                                }
+                            />
+                        </div>
                     ))}
                 </div>
+            )}
+
+            {/* Modal Vista Previa del Carnet Sanitario */}
+            {(carnetActivo || cargandoCarnet) && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-marino/60 p-4 backdrop-blur-xs"
+                    role="dialog"
+                    aria-modal="true"
+                >
+                    <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl bg-crema p-4 shadow-2xl sm:p-6">
+                        <div className="mb-3 flex items-center justify-between">
+                            <span className="text-xs font-bold uppercase tracking-wider text-marino/70">
+                                Vista previa del carnet médico resumido
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => setCarnetActivo(null)}
+                                className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-marino ring-1 ring-beige hover:bg-marino hover:text-crema cursor-pointer"
+                            >
+                                <X className="h-3.5 w-3.5" />
+                                <span>Cerrar</span>
+                            </button>
+                        </div>
+
+                        {carnetActivo && (
+                            <CarnetMedicoPreview
+                                carnet={carnetActivo}
+                                cargando={cargandoCarnet}
+                                onClose={() => setCarnetActivo(null)}
+                            />
+                        )}
+                    </div>
+                </div>
+            )}
+            {/* Modal de Bitácora de Seguimiento Post-Adopción */}
+            {adopcionSeguimiento && (
+                <BitacoraSeguimientoModal
+                    abierto={Boolean(adopcionSeguimiento)}
+                    onCerrar={() => setAdopcionSeguimiento(null)}
+                    adopcionId={adopcionSeguimiento.adopcionId}
+                    felinoNombre={adopcionSeguimiento.gatoNombre}
+                    codigoFelino={adopcionSeguimiento.codigoFelino}
+                    adoptanteNombre={adopcionSeguimiento.nombreCompleto}
+                    rolVista="ADMIN"
+                />
             )}
         </div>
     )

@@ -13,6 +13,9 @@ import inmunizacionesRoutes from './routes/inmunizaciones.routes';
 import historialClinicoRoutes from './routes/historialClinico.routes';
 import visitasDomiciliariasRoutes from './routes/visitasDomiciliarias.routes';
 import adopcionesFormalesRoutes from './routes/adopcionesFormales.routes';
+import alertasSanitariasRoutes from './routes/alertasSanitarias.routes';
+import analyticsRoutes from './routes/analytics.routes';
+import reportesExcelRoutes from './routes/reportesExcel.routes';
 import { publicRoutes } from './routes/public.routes';
 
 
@@ -35,6 +38,9 @@ app.use('/api', inmunizacionesRoutes);
 app.use('/api', historialClinicoRoutes);
 app.use('/api', visitasDomiciliariasRoutes);
 app.use('/api', adopcionesFormalesRoutes);
+app.use('/api', alertasSanitariasRoutes);
+app.use('/api', analyticsRoutes);
+app.use('/api', reportesExcelRoutes);
 
 
 app.use('/api/public', publicRoutes);
