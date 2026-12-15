@@ -263,3 +263,94 @@ CREATE TABLE IF NOT EXISTS public.seguimientos_post_adopcion (
 );
 
 CREATE INDEX IF NOT EXISTS idx_seguimientos_adopcion_id ON public.seguimientos_post_adopcion(adopcion_id);
+-- 3. Inmutabilidad histórica: impedir alteración de gato_id, adoptante_id, postulacion_id o fecha_adopcion
+CREATE OR REPLACE FUNCTION public.proteger_inmutabilidad_adopcion()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.gato_id <> OLD.gato_id
+       OR NEW.adoptante_id <> OLD.adoptante_id
+       OR NEW.postulacion_id <> OLD.postulacion_id
+       OR NEW.fecha_adopcion <> OLD.fecha_adopcion THEN
+        RAISE EXCEPTION 'El vínculo histórico de adopción es inmutable y no permite modificar sus claves o fecha original.';
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_inmutabilidad_adopcion ON public.adopciones_formales;
+CREATE TRIGGER trg_inmutabilidad_adopcion
+BEFORE UPDATE ON public.adopciones_formales
+FOR EACH ROW
+EXECUTE FUNCTION public.proteger_inmutabilidad_adopcion();
+
+-- 1. Añadir columnas de control de firma en adopciones_formales
+ALTER TABLE public.adopciones_formales
+ADD COLUMN IF NOT EXISTS contrato_generado_at TIMESTAMP WITH TIME ZONE,
+ADD COLUMN IF NOT EXISTS contrato_firmado_url TEXT;
+
+-- 2. Asegurar columna ci en usuarios si aún no existe
+ALTER TABLE public.usuarios
+ADD COLUMN IF NOT EXISTS ci VARCHAR(30);
+
+-- Ampliar longitud de estado en postulaciones_adopcion para soportar PENDIENTE_ADECUACIONES (22 chars)
+ALTER TABLE public.postulaciones_adopcion
+ALTER COLUMN estado TYPE VARCHAR(40);
+
+-- Evitar fallo NOT NULL en registros antiguos de ingresos que no envían codigo_felino explícito
+ALTER TABLE public.gatos
+ALTER COLUMN codigo_felino SET DEFAULT ('CAT-' || UPPER(SUBSTRING(REPLACE(gen_random_uuid()::text, '-', ''), 1, 8)));
+
+
+-- Usuario cliente de prueba esperado por las suites de integración (password: TeoCat2026*)
+INSERT INTO public.usuarios (nombre_completo, email, password_hash, rol_id, activo)
+SELECT
+  'Cliente Prueba TeoCat',
+  'cliente@teocatcafe.bo',
+  password_hash,
+  id,
+  TRUE
+FROM public.roles,
+  (SELECT '$2b$10$QZg4MaAjTR60ufBVtFKCCeRg3iS.9e3YxodK.4veuQUIkp7e9JAmy' AS password_hash) h
+WHERE nombre IN ('USUARIO', 'CLIENTE')
+LIMIT 1
+ON CONFLICT (email) DO UPDATE
+SET activo = TRUE;
+
+INSERT INTO public.usuarios (nombre_completo, email, password_hash, activo, rol_id)
+SELECT 'Hans Cliente', 'hans.cliente@ejemplo.com', '$2b$10$QZg4MaAjTR60ufBVtFKCCeRg3iS.9e3YxodK.4veuQUIkp7e9JAmy', true, id
+FROM public.roles WHERE nombre = 'USUARIO'
+ON CONFLICT (email) DO NOTHING;
+
+
+-- Vista consolidada de resumen sanitario por felino (SCRUM-98 / SCRUM-99)
+CREATE OR REPLACE VIEW public.vw_resumen_sanitario_felino AS
+SELECT
+    g.id AS gato_id,
+    g.nombre AS gato_nombre,
+    g.codigo_felino,
+    COALESCE(g.esterilizado, FALSE) AS esterilizado,
+    (
+        SELECT tc.fecha_registro::date
+        FROM public.tratamientos_clinicos tc
+        WHERE tc.gato_id = g.id AND tc.es_esterilizacion = TRUE
+        ORDER BY tc.fecha_registro DESC
+        LIMIT 1
+    ) AS fecha_castracion,
+    g.resultado_vif,
+    g.resultado_vilef
+FROM public.gatos g;
+
+
+
+
+CREATE INDEX IF NOT EXISTS idx_seguimientos_adopcion_id ON public.seguimientos_post_adopcion(adopcion_id);
+
+-- 16. Sprint 4 (SCRUM-111): Índices de optimización para alertas sanitarias
+ALTER TABLE public.gatos ADD COLUMN IF NOT EXISTS fecha_programada_castracion DATE;
+
+CREATE INDEX IF NOT EXISTS idx_controles_inmunologicos_proximo_refuerzo
+    ON public.controles_inmunologicos(fecha_proximo_refuerzo);
+
+CREATE INDEX IF NOT EXISTS idx_gatos_fecha_programada_castracion
+    ON public.gatos(fecha_programada_castracion)
+    WHERE COALESCE(esterilizado, FALSE) = FALSE;

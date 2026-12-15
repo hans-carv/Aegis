@@ -9,11 +9,16 @@ import {
   descargarContratoPdfController,
   subirContratoFirmadoController,
 } from '../controllers/contratoAdopcion.controller';
-import { descargarCarnetMedicoPdfController } from '../controllers/carnetMedico.controller';
+import {
+  descargarCarnetMedicoPdfController,
+  obtenerResumenCarnetMedicoController,
+  listarMisAdopcionesCarnetController,
+} from '../controllers/carnetMedico.controller';
 import {
   registrarSeguimientoController,
   listarSeguimientosController,
   calificarSeguimientoController,
+  obtenerEvidenciaSeguimientoController,
 } from '../controllers/seguimiento.controller';
 import { authenticateJWT, authorizeRole } from '../middlewares/auth.middleware';
 
@@ -60,6 +65,18 @@ router.post(
 );
 
 router.get(
+  '/adopciones/mias',
+  authenticateJWT,
+  listarMisAdopcionesCarnetController
+);
+
+router.get(
+  '/adopciones/:id/carnet-medico',
+  authenticateJWT,
+  obtenerResumenCarnetMedicoController
+);
+
+router.get(
   '/adopciones/:id/carnet-medico-pdf',
   authenticateJWT,
   descargarCarnetMedicoPdfController
@@ -76,6 +93,12 @@ router.get(
   '/adopciones/:id/seguimientos',
   authenticateJWT,
   listarSeguimientosController
+);
+
+router.get(
+  '/seguimientos/:id/evidencia',
+  authenticateJWT,
+  obtenerEvidenciaSeguimientoController
 );
 
 router.patch(

@@ -104,3 +104,35 @@ export const calificarSeguimientoController = async (
     res.status(500).json({ message: error.message || 'Error interno al calificar el seguimiento.' });
   }
 };
+
+export const obtenerEvidenciaSeguimientoController = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({ message: 'No autenticado.' });
+      return;
+    }
+
+    const seguimientoId = Array.isArray(req.params.id)
+      ? req.params.id[0]
+      : (req.params.id as string);
+
+    const { buffer, mimeType } = await SeguimientoService.obtenerEvidenciaDescifrada(
+      seguimientoId,
+      { id: req.user.id, rol: req.user.rol }
+    );
+
+    res.setHeader('Content-Type', mimeType);
+    res.setHeader('Content-Length', buffer.length);
+    res.status(200).send(buffer);
+  } catch (error: any) {
+    if (error.status) {
+      res.status(error.status).json({ message: error.message });
+      return;
+    }
+    console.error('ERROR EN OBTENER EVIDENCIA SEGUIMIENTO:', error);
+    res.status(500).json({ message: error.message || 'Error al obtener la imagen de evidencia.' });
+  }
+};

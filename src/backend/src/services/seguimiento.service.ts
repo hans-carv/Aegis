@@ -1,3 +1,4 @@
+import fs from 'fs';
 import { query } from '../config/db';
 import { FileEncryptionService } from './fileEncryption.service';
 
@@ -61,7 +62,8 @@ export class SeguimientoService {
     if (!observacion || (!file && !evidenciaUrlInput)) {
       throw {
         status: 400,
-        message: 'Se requiere una observación y evidencia fotográfica (archivo o URL) para registrar el seguimiento.',
+        message:
+          'Se requiere una observación y evidencia fotográfica (archivo o URL) para registrar el seguimiento.',
       };
     }
 
@@ -76,7 +78,8 @@ export class SeguimientoService {
     let evidenciaFinal = evidenciaUrlInput || '';
     if (file) {
       const stored = FileEncryptionService.encryptAndStore(file.buffer, file.originalname);
-      evidenciaFinal = stored.rutaCifrada;
+      const mime = file.mimetype || 'image/jpeg';
+      evidenciaFinal = `${stored.rutaCifrada}::${stored.iv}::${mime}`;
     }
 
     const fechaControl = input.fechaControl ? new Date(input.fechaControl) : new Date();
@@ -132,6 +135,41 @@ export class SeguimientoService {
     );
 
     return res.rows;
+  }
+
+  static async obtenerEvidenciaDescifrada(
+    seguimientoId: string,
+    usuario: { id: string; rol: string }
+  ): Promise<{ buffer: Buffer; mimeType: string }> {
+    const res = await query(
+      `SELECT s.id, s.adopcion_id, s.evidencia_url
+       FROM public.seguimientos_post_adopcion s
+       WHERE s.id = $1
+       LIMIT 1`,
+      [seguimientoId]
+    );
+
+    if (res.rows.length === 0) {
+      throw { status: 404, message: 'Registro de seguimiento no encontrado.' };
+    }
+
+    const seg = res.rows[0];
+    await this.verificarAccesoAdopcion(seg.adopcion_id, usuario);
+
+    const rawUrl: string = seg.evidencia_url || '';
+    const partes = rawUrl.split('::');
+
+    if (partes.length >= 2) {
+      const [rutaCifrada, ivHex, mimeType] = partes;
+      const buffer = FileEncryptionService.decryptFile(rutaCifrada, ivHex);
+      return { buffer, mimeType: mimeType || 'image/jpeg' };
+    }
+
+    if (fs.existsSync(rawUrl)) {
+      return { buffer: fs.readFileSync(rawUrl), mimeType: 'image/jpeg' };
+    }
+
+    throw { status: 404, message: 'No hay archivo binario local asociado a este seguimiento.' };
   }
 
   static async calificarSeguimiento(

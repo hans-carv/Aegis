@@ -27,15 +27,59 @@ export interface CarnetMedicoResumenDto {
   recomendacionesCuidado: string[];
 }
 
+export interface AdopcionConCarnetResumen {
+  adopcionId: string;
+  gatoId: string;
+  felinoNombre: string;
+  codigoFelino: string;
+  fechaAdopcion: string;
+  adoptanteNombre: string;
+  adoptanteEmail: string;
+}
+
 export class CarnetMedicoService {
-  static async generarCarnetMedicoPdf(
+  static async listarAdopcionesDeUsuario(
+    usuarioId: string
+  ): Promise<AdopcionConCarnetResumen[]> {
+    const res = await query(
+      `SELECT
+         af.id AS adopcion_id,
+         af.gato_id,
+         g.nombre AS felino_nombre,
+         g.codigo_felino,
+         af.fecha_adopcion,
+         u.nombre_completo AS adoptante_nombre,
+         u.email AS adoptante_email
+       FROM public.adopciones_formales af
+       JOIN public.gatos g ON af.gato_id = g.id
+       JOIN public.usuarios u ON af.adoptante_id = u.id
+       WHERE af.adoptante_id = $1
+         AND af.estado_vinculo = 'VIGENTE'
+       ORDER BY af.fecha_adopcion DESC`,
+      [usuarioId]
+    );
+
+    return res.rows.map((row: any) => {
+      const fecha = row.fecha_adopcion ? new Date(row.fecha_adopcion) : null;
+      return {
+        adopcionId: row.adopcion_id,
+        gatoId: row.gato_id,
+        felinoNombre: row.felino_nombre,
+        codigoFelino: row.codigo_felino,
+        fechaAdopcion:
+          fecha && !Number.isNaN(fecha.getTime())
+            ? fecha.toISOString().slice(0, 10)
+            : String(row.fecha_adopcion || ''),
+        adoptanteNombre: row.adoptante_nombre,
+        adoptanteEmail: row.adoptante_email,
+      };
+    });
+  }
+
+  static async obtenerResumenCarnetMedico(
     identificadorId: string,
     usuarioAutenticado: { id: string; rol: string }
-  ): Promise<{
-    buffer: Buffer;
-    filename: string;
-    dto: CarnetMedicoResumenDto;
-  }> {
+  ): Promise<CarnetMedicoResumenDto> {
     const res = await query(
       `SELECT
          af.id AS adopcion_id,
@@ -67,11 +111,11 @@ export class CarnetMedicoService {
     if (!esAdmin && !esAdoptanteLegitimo) {
       throw {
         status: 403,
-        message: 'Acceso denegado: solo la administración o el adoptante legítimo pueden descargar este carnet médico.',
+        message:
+          'Acceso denegado: solo la administración o el adoptante legítimo pueden acceder a este carnet médico.',
       };
     }
 
-    // Solo seleccionamos campos sanitarios públicos (sin observaciones internas ni costos)
     const controlesRes = await query(
       `SELECT
          tipo_control,
@@ -102,7 +146,7 @@ export class CarnetMedicoService {
     const vacunas = controles.filter((c) => c.tipo_control === 'VACUNA');
     const desparasitaciones = controles.filter((c) => c.tipo_control === 'DESPARASITACION');
 
-    const dto: CarnetMedicoResumenDto = {
+    return {
       adopcionId: exp.adopcion_id,
       fechaAdopcion: formatearFecha(exp.fecha_adopcion),
       adoptanteNombre: exp.adoptante_nombre,
@@ -125,7 +169,17 @@ export class CarnetMedicoService {
         'Acudir a controles veterinarios preventivos anuales o ante cualquier cambio de apetito/ánimo.',
       ],
     };
+  }
 
+  static async generarCarnetMedicoPdf(
+    identificadorId: string,
+    usuarioAutenticado: { id: string; rol: string }
+  ): Promise<{
+    buffer: Buffer;
+    filename: string;
+    dto: CarnetMedicoResumenDto;
+  }> {
+    const dto = await this.obtenerResumenCarnetMedico(identificadorId, usuarioAutenticado);
     const buffer = await this.construirBufferPdf(dto);
     const filename = `Carnet_Medico_${dto.felino.codigoFelino}_${dto.adopcionId.slice(0, 8)}.pdf`;
 
@@ -174,8 +228,14 @@ export class CarnetMedicoService {
           .text(`Nombre del Felino: ${dto.felino.nombre} (${dto.felino.codigoFelino})`)
           .text(`Adoptante Responsable: ${dto.adoptanteNombre}`)
           .text(`Fecha de Adopción: ${dto.fechaAdopcion}`)
-          .text(`Estado de Esterilización / Castración: ${dto.felino.esterilizado ? 'Esterilizado/a' : 'Pendiente'}`)
-          .text(`Pruebas Virales: VIF (${dto.felino.resultadoVif}) | ViLEF (${dto.felino.resultadoVilef})`)
+          .text(
+            `Estado de Esterilización / Castración: ${
+              dto.felino.esterilizado ? 'Esterilizado/a' : 'Pendiente'
+            }`
+          )
+          .text(
+            `Pruebas Virales: VIF (${dto.felino.resultadoVif}) | ViLEF (${dto.felino.resultadoVilef})`
+          )
           .moveDown(1);
 
         doc.fontSize(11).font('Helvetica-Bold').text('II. ESQUEMA DE VACUNACIÓN').moveDown(0.4);
